@@ -97,7 +97,7 @@
     .hero p.sub { margin-top: 14px; color: var(--muted); font-size: 15px; max-width: 34ch; }
 
     .stage {
-      position: relative; height: 340px; margin-top: 10px;
+      position: relative; height: 470px; margin-top: 4px;
       display: grid; place-items: center;
     }
     .halo {
@@ -107,72 +107,60 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Cold coffee glass */
-    .glass {
-      position: relative; width: 150px; height: 230px;
-      border-radius: 14px 14px 40px 40px / 14px 14px 30px 30px;
-      background: linear-gradient(90deg, rgba(255,255,255,0.18), rgba(255,255,255,0.04) 30%, rgba(255,255,255,0.02) 70%, rgba(255,255,255,0.14));
-      border: 1.5px solid rgba(255,255,255,0.28);
-      overflow: hidden; transform: rotate(-4deg);
-      box-shadow: inset 0 0 30px rgba(255,255,255,0.06), 0 40px 60px -20px rgba(0,0,0,0.7);
-      animation: float 6s ease-in-out infinite;
+    @keyframes float { 50% { transform: translateY(-10px); } }
+
+    /* Milk bottle */
+    .bottle-wrap {
+      position: relative; display: flex; flex-direction: column; align-items: center;
+      cursor: pointer; -webkit-tap-highlight-color: transparent; border-radius: 24px;
     }
-    @keyframes float { 50% { transform: rotate(-2deg) translateY(-10px); } }
-    .liquid {
-      position: absolute; left: 0; right: 0; bottom: 0; height: 82%;
-      background: linear-gradient(180deg, #f3dcc0 0%, #e2b98d 12%, #a8693f 38%, #6b3a1f 75%, #4a2614 100%);
+    .bottle-wrap:focus-visible { outline: 2px solid var(--crema); outline-offset: 8px; }
+    .bottle {
+      position: relative; z-index: 1; width: 158px; height: auto; overflow: visible;
+      transform-origin: 50% 100%;
+      filter: drop-shadow(0 26px 30px rgba(0,0,0,0.55));
+      animation: hover 6s ease-in-out infinite;
     }
-    .wave {
-      position: absolute; top: -10px; left: 0; width: 200%; height: 20px;
-      animation: wave 4s linear infinite;
+    @keyframes hover { 50% { transform: translateY(-8px) rotate(1.2deg); } }
+    .bottle-wrap.shake .bottle { animation: shake 0.9s var(--ease); }
+    @keyframes shake {
+      15% { transform: rotate(-9deg); }
+      35% { transform: rotate(7deg); }
+      55% { transform: rotate(-4deg); }
+      75% { transform: rotate(2deg); }
+      100% { transform: rotate(0); }
     }
-    .wave svg { width: 100%; height: 100%; display: block; }
-    @keyframes wave { to { transform: translateX(-50%); } }
-    .swirl {
-      position: absolute; left: 10%; right: 10%; top: 20%; height: 40%;
-      background: radial-gradient(ellipse at 40% 30%, rgba(243,220,192,0.6), transparent 60%);
-      filter: blur(8px); animation: swirl 7s ease-in-out infinite alternate;
+    .bottle .liquid { transform: translateY(330px); animation: fill 2.6s var(--ease) 0.5s forwards; }
+    @keyframes fill { to { transform: translateY(0); } }
+    .bottle .wave { animation: wave 3.2s linear infinite; }
+    .bottle .wave.back { animation-duration: 4.6s; animation-direction: reverse; opacity: 0.55; }
+    .bottle-wrap.shake .wave { animation-duration: 0.7s; }
+    @keyframes wave { to { transform: translateX(-100px); } }
+    .bottle .foam circle { animation: pop 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes pop { 50% { transform: scale(0.75); } }
+    .bottle .rise { animation: rise 4.5s linear infinite; }
+    @keyframes rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 0.8; } 100% { transform: translateY(-280px); opacity: 0; } }
+    .bottle .drip { animation: drip 5s ease-in infinite; }
+    @keyframes drip { 0%, 70% { transform: translateY(0); opacity: 0.75; } 100% { transform: translateY(46px); opacity: 0; } }
+    .bottle .print { opacity: 0; animation: ink 1.2s var(--ease) 1.6s forwards; }
+    @keyframes ink { to { opacity: 0.9; } }
+
+    .board {
+      position: relative; width: 250px; height: 30px; margin-top: -16px; border-radius: 8px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.22), transparent 40%, rgba(0,0,0,0.25)),
+        repeating-linear-gradient(90deg, #c4925c 0 2px, #d6a875 2px 9px, #cb9a64 9px 11px, #ddb282 11px 19px);
+      transform: perspective(260px) rotateX(38deg);
+      box-shadow: 0 16px 28px -8px rgba(0,0,0,0.7);
     }
-    @keyframes swirl { to { transform: translate(14px, 18px) scale(1.2); } }
-    .ice {
-      position: absolute; width: 44px; height: 40px; border-radius: 9px;
-      background: linear-gradient(135deg, rgba(255,255,255,0.55), rgba(255,255,255,0.12));
-      border: 1px solid rgba(255,255,255,0.5);
-      box-shadow: inset 0 0 10px rgba(255,255,255,0.4);
-      animation: bob 5s ease-in-out infinite;
+    .tap-hint {
+      position: absolute; left: 50%; bottom: -34px; transform: translateX(-50%);
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+      animation: nudge 2.4s ease-in-out infinite;
     }
-    .ice.i1 { top: 16%; left: 14%; transform: rotate(14deg); }
-    .ice.i2 { top: 13%; right: 12%; transform: rotate(-18deg); animation-delay: -1.5s; width: 38px; height: 36px; }
-    .ice.i3 { top: 30%; left: 38%; transform: rotate(32deg); animation-delay: -3s; width: 34px; height: 32px; opacity: 0.8; }
-    @keyframes bob { 50% { translate: 0 6px; } }
-    .bubble {
-      position: absolute; bottom: -10px; width: 6px; height: 6px; border-radius: 50%;
-      background: rgba(255,255,255,0.45); animation: rise 5s linear infinite;
-    }
-    .bubble:nth-child(1) { left: 20%; animation-delay: 0s; }
-    .bubble:nth-child(2) { left: 45%; animation-delay: 1.4s; width: 4px; height: 4px; }
-    .bubble:nth-child(3) { left: 70%; animation-delay: 2.6s; }
-    .bubble:nth-child(4) { left: 58%; animation-delay: 3.8s; width: 3px; height: 3px; }
-    @keyframes rise { to { transform: translateY(-190px); opacity: 0; } }
-    .shine {
-      position: absolute; top: 8%; left: 12%; width: 10px; height: 70%; border-radius: 10px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.5), transparent); filter: blur(1px);
-    }
-    .straw {
-      position: absolute; width: 12px; height: 240px; top: -40px; left: calc(50% + 18px);
-      border-radius: 6px; transform: rotate(12deg); transform-origin: bottom;
-      background: repeating-linear-gradient(180deg, var(--berry) 0 18px, #fff 18px 36px);
-      box-shadow: inset -3px 0 0 rgba(0,0,0,0.12); z-index: -1;
-      animation: float 6s ease-in-out infinite;
-    }
-    .drop {
-      position: absolute; width: 5px; height: 8px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-      background: rgba(255,255,255,0.5);
-      animation: drip 4s ease-in infinite;
-    }
-    .drop.d1 { left: 30%; top: 50%; }
-    .drop.d2 { right: 24%; top: 62%; animation-delay: 2s; }
-    @keyframes drip { 0%, 60% { transform: translateY(0); opacity: 0.7; } 100% { transform: translateY(40px); opacity: 0; } }
+    .tap-hint svg { width: 14px; height: 14px; color: var(--crema); }
+    @keyframes nudge { 50% { transform: translateX(-50%) translateY(-3px); } }
 
     .float-chip {
       position: absolute; padding: 9px 12px; border-radius: 14px;
@@ -183,8 +171,9 @@
     }
     .float-chip small { display: block; font-size: 10px; font-weight: 600; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
     .float-chip .dot { width: 26px; height: 26px; border-radius: 9px; display: grid; place-items: center; background: rgba(232,195,154,0.15); color: var(--crema); }
-    .float-chip.c1 { left: 0; top: 64px; animation-delay: -2s; }
-    .float-chip.c2 { right: 0; bottom: 58px; animation-delay: -4s; }
+    .float-chip { z-index: 2; }
+    .float-chip.c1 { left: 0; top: 60px; animation-delay: -2s; }
+    .float-chip.c2 { right: 0; top: 118px; animation-delay: -4s; }
 
     /* Sticky nav */
     .nav-wrap {
@@ -398,7 +387,8 @@
       .left { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; padding-bottom: 30px; }
       .hero { flex: 1; display: flex; flex-direction: column; justify-content: center; }
       .hero h1 { font-size: 88px; }
-      .stage { height: 380px; }
+      .stage { height: 500px; }
+      .bottle { width: 172px; }
       .right { padding-top: 24px; }
       .nav-wrap { margin: 0 0 0; padding: 14px 0; }
       .dock { display: none; }
@@ -407,6 +397,8 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .reveal, .card { opacity: 1; transform: none; }
+      .bottle .liquid { transform: none; }
+      .bottle .print { opacity: 0.9; }
     }
   </style>
 </head>
@@ -432,35 +424,95 @@
         <h1 class="reveal d2">Brewed cold.<br /><em>Labelled honest.</em></h1>
         <p class="sub reveal d3">Who makes it, where, and how to reach us. Everything about the bottle in your hand.</p>
 
-        <div class="stage reveal d4" aria-hidden="true">
-          <div class="halo"></div>
-          <div style="position: relative;">
-            <div class="straw"></div>
-            <div class="glass">
-              <div class="liquid">
-                <div class="wave">
-                  <svg viewBox="0 0 300 20" preserveAspectRatio="none">
-                    <path d="M0 10 Q 37.5 0 75 10 T 150 10 T 225 10 T 300 10 V20 H0 Z" fill="#f3dcc0" />
-                  </svg>
-                </div>
-                <div class="swirl"></div>
-                <span class="bubble"></span><span class="bubble"></span><span class="bubble"></span><span class="bubble"></span>
-              </div>
-              <div class="ice i1"></div>
-              <div class="ice i2"></div>
-              <div class="ice i3"></div>
-              <div class="shine"></div>
-              <div class="drop d1"></div>
-              <div class="drop d2"></div>
-            </div>
+        <div class="stage reveal d4">
+          <div class="halo" aria-hidden="true"></div>
+          <div class="bottle-wrap" role="button" tabindex="0" aria-label="Aera Café cold coffee bottle. Tap to shake.">
+            <svg class="bottle" viewBox="0 0 200 440" aria-hidden="true">
+              <defs>
+                <clipPath id="bottle-clip">
+                  <path d="M68 44H132V64C132 76 136 84 142 94C164 128 180 146 180 186V402C180 422 166 434 146 434H54C34 434 20 422 20 402V186C20 146 36 128 58 94C64 84 68 76 68 64Z" />
+                </clipPath>
+                <linearGradient id="coffee" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f6ead2" />
+                  <stop offset="0.12" stop-color="#efdcb8" />
+                  <stop offset="0.45" stop-color="#e6cb9c" />
+                  <stop offset="1" stop-color="#d4b07c" />
+                </linearGradient>
+                <linearGradient id="body-shade" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#7a5434" stop-opacity="0.35" />
+                  <stop offset="0.22" stop-color="#7a5434" stop-opacity="0" />
+                  <stop offset="0.78" stop-color="#7a5434" stop-opacity="0" />
+                  <stop offset="1" stop-color="#7a5434" stop-opacity="0.4" />
+                </linearGradient>
+                <linearGradient id="cap-grad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#050505" />
+                  <stop offset="0.35" stop-color="#2a2a2a" />
+                  <stop offset="0.6" stop-color="#111" />
+                  <stop offset="1" stop-color="#030303" />
+                </linearGradient>
+                <linearGradient id="hl" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff" stop-opacity="0.65" />
+                  <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                </linearGradient>
+                <path id="label-arc" d="M44 270A56 56 0 0 1 156 270" />
+              </defs>
+
+              <g clip-path="url(#bottle-clip)">
+                <rect x="0" y="0" width="200" height="440" fill="rgba(255,255,255,0.05)" />
+                <g class="liquid">
+                  <rect x="0" y="62" width="200" height="380" fill="url(#coffee)" />
+                  <g class="wave back">
+                    <path d="M0 60q25 -6 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0V80H0Z" fill="#f2e3c6" />
+                  </g>
+                  <g class="wave">
+                    <path d="M0 58q25 7 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0V80H0Z" fill="#f8eedb" />
+                  </g>
+                  <g class="foam" id="foam"></g>
+                  <g id="rising"></g>
+                </g>
+                <rect x="0" y="0" width="200" height="440" fill="url(#body-shade)" />
+                <rect x="30" y="176" width="9" height="226" rx="4.5" fill="url(#hl)" opacity="0.7" />
+                <rect x="166" y="190" width="4" height="190" rx="2" fill="#fff" opacity="0.22" />
+                <rect x="74" y="50" width="4" height="40" rx="2" fill="#fff" opacity="0.45" />
+                <rect x="20" y="420" width="160" height="16" fill="#fff" opacity="0.1" />
+              </g>
+
+              <path d="M68 44H132V64C132 76 136 84 142 94C164 128 180 146 180 186V402C180 422 166 434 146 434H54C34 434 20 422 20 402V186C20 146 36 128 58 94C64 84 68 76 68 64Z" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" />
+
+              <g class="print" fill="#2b1a10" font-family="Manrope, sans-serif">
+                <text font-size="10.5" font-weight="800" letter-spacing="4.2">
+                  <textPath href="#label-arc" startOffset="50%" text-anchor="middle">COLD COFFEE</textPath>
+                </text>
+                <text x="100" y="262" font-size="9" text-anchor="middle" letter-spacing="3">★★★</text>
+                <path d="M32 278H52M148 278H168" stroke="#2b1a10" stroke-width="2" stroke-linecap="round" />
+                <text x="100" y="306" font-size="36" font-weight="800" text-anchor="middle" letter-spacing="-0.5">AERA</text>
+                <text x="100" y="346" font-size="36" font-weight="800" text-anchor="middle" letter-spacing="-0.5">CAFÉ</text>
+                <path d="M34 366H54M146 366H166" stroke="#2b1a10" stroke-width="1.6" stroke-linecap="round" />
+                <text x="100" y="370" font-size="16" font-family="Instrument Serif, serif" font-style="italic" text-anchor="middle">#brewedcold</text>
+              </g>
+
+              <g id="drops"></g>
+
+              <rect x="60" y="6" width="80" height="42" rx="9" fill="url(#cap-grad)" />
+              <rect x="64" y="9" width="72" height="4" rx="2" fill="#fff" opacity="0.14" />
+              <g stroke="#000" stroke-width="1.2" opacity="0.7">
+                <path d="M68 32V46M74 32V46M80 32V46M86 32V46M92 32V46M98 32V46M104 32V46M110 32V46M116 32V46M122 32V46M128 32V46M134 32V46" />
+              </g>
+              <text x="100" y="25" font-size="6.5" font-weight="700" letter-spacing="1.6" fill="#8a8a8a" text-anchor="middle" font-family="Manrope, sans-serif">AERA</text>
+            </svg>
+            <div class="board" aria-hidden="true"></div>
+            <span class="tap-hint" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v5"/><path d="M13 10V8.5a2 2 0 0 1 4 0V11"/><path d="M17 10.5a2 2 0 0 1 4 0V15a7 7 0 0 1-7 7h-1.5a7 7 0 0 1-5.6-2.8L4 15.5a2 2 0 0 1 3.2-2.4L9 15"/></svg>
+              Tap to shake
+            </span>
           </div>
-          <div class="float-chip c1">
+          <div class="float-chip c1" aria-hidden="true">
             <span class="dot">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>
             </span>
             <span><small>Serve</small>Chilled</span>
           </div>
-          <div class="float-chip c2">
+          <div class="float-chip c2" aria-hidden="true">
             <span class="dot">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12"/></svg>
             </span>
@@ -654,6 +706,80 @@
       bar.style.width = w + "px";
       bar.style.opacity = i % 2 ? "0" : "1";
       barcode.appendChild(bar);
+    });
+
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const svgEl = (tag, attrs) => {
+      const el = document.createElementNS(SVG_NS, tag);
+      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+      return el;
+    };
+    const rand = (min, max) => min + Math.random() * (max - min);
+
+    const foam = document.getElementById("foam");
+    for (let i = 0; i < 46; i++) {
+      const c = svgEl("circle", {
+        cx: rand(20, 180).toFixed(1),
+        cy: rand(66, 104).toFixed(1),
+        r: rand(1.2, 4.2).toFixed(1),
+        fill: "none",
+        stroke: "rgba(160, 120, 80, 0.35)",
+        "stroke-width": "0.7",
+      });
+      c.style.animationDelay = `${rand(-3, 0).toFixed(2)}s`;
+      foam.appendChild(c);
+    }
+
+    const rising = document.getElementById("rising");
+    const addBubble = (delay, burst = false) => {
+      const c = svgEl("circle", {
+        cx: rand(30, 170).toFixed(1),
+        cy: rand(360, 420).toFixed(1),
+        r: rand(1, burst ? 3.4 : 2.4).toFixed(1),
+        fill: "rgba(255, 255, 255, 0.7)",
+        class: "rise",
+      });
+      c.style.animationDelay = `${delay}s`;
+      if (burst) {
+        c.style.animationDuration = `${rand(1.2, 2).toFixed(2)}s`;
+        c.style.animationIterationCount = "1";
+        c.addEventListener("animationend", () => c.remove());
+      }
+      rising.appendChild(c);
+    };
+    for (let i = 0; i < 9; i++) addBubble(-rand(0, 4.5).toFixed(2));
+
+    const drops = document.getElementById("drops");
+    for (let i = 0; i < 22; i++) {
+      const x = rand(28, 172);
+      const y = rand(130, 410);
+      if (x > 40 && x < 160 && y > 236 && y < 372) continue;
+      const rx = rand(0.8, 2.2);
+      const d = svgEl("ellipse", {
+        cx: x.toFixed(1), cy: y.toFixed(1), rx: rx.toFixed(1), ry: (rx * 1.35).toFixed(1),
+        fill: "rgba(255, 255, 255, 0.55)",
+      });
+      if (i % 5 === 0) {
+        d.setAttribute("class", "drip");
+        d.style.animationDelay = `${rand(0, 5).toFixed(2)}s`;
+      }
+      drops.appendChild(d);
+    }
+
+    const bottleWrap = document.querySelector(".bottle-wrap");
+    const shake = () => {
+      bottleWrap.classList.remove("shake");
+      void bottleWrap.offsetWidth;
+      bottleWrap.classList.add("shake");
+      for (let i = 0; i < 14; i++) addBubble(rand(0, 0.4).toFixed(2), true);
+      if (navigator.vibrate) navigator.vibrate([10, 40, 10]);
+    };
+    bottleWrap.addEventListener("click", shake);
+    bottleWrap.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); shake(); }
+    });
+    bottleWrap.addEventListener("animationend", (e) => {
+      if (e.animationName === "shake") bottleWrap.classList.remove("shake");
     });
 
     const cards = document.querySelectorAll(".card");
