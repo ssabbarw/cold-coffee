@@ -246,18 +246,6 @@
       border: 1px dashed rgba(139,227,196,0.35); color: var(--mint); font-size: 13px; font-weight: 600;
     }
     .same svg { width: 18px; height: 18px; flex-shrink: 0; }
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      min-height: 48px; padding: 0 16px; border-radius: 14px; font-size: 14px; font-weight: 700;
-      background: rgba(255,240,225,0.07); border: 1px solid var(--glass-line);
-      transition: transform 0.2s var(--ease), background 0.3s;
-    }
-    .btn:active { transform: scale(0.97); }
-    .btn:hover { background: rgba(255,240,225,0.12); }
-    .btn svg { width: 17px; height: 17px; }
-    .btn.primary { background: linear-gradient(140deg, var(--crema-2), var(--crema)); color: var(--espresso); border: 0; }
-
     /* Licence */
     .licence {
       margin-top: 18px; padding: 20px 18px; border-radius: var(--r-md); position: relative; overflow: hidden;
@@ -566,17 +554,6 @@
           <div class="same">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/></svg>
             Manufacturing unit is at the same address as the registered office.
-          </div>
-
-          <div class="btn-row">
-            <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=Khasra+753+Siraspur+Delhi+110042" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>
-              Directions
-            </a>
-            <button class="btn" type="button" data-copy="Pole no 36, Khasra no 753, Shed no 36, near railway crossing, Siraspur, Delhi 110042" data-toast="Address copied">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-              Copy
-            </button>
           </div>
         </article>
       </section>
