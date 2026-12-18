@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#140b07" />
+  <title>Go OFFSCRIPT — Make it your kind of cold</title>
+  <meta name="description" content="Build your signature cold coffee in the OFFSCRIPT Lab. Intensity, milk, sweetness, and a flavour note — your rules." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --espresso: #140b07;
+      --crema: #e8c39a;
+      --crema-2: #f3dcc0;
+      --milk: #fbf4ec;
+      --text: #fbf4ec;
+      --muted: rgba(251, 244, 236, 0.62);
+      --glass-line: rgba(255, 235, 215, 0.12);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --safe-b: env(safe-area-inset-bottom, 0px);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Manrope", system-ui, sans-serif;
+      background: var(--espresso);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; color: inherit; }
+    button { background: none; border: 0; cursor: pointer; }
+    .ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+    .ambient .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.55; }
+    .blob.b1 { width: 70vmax; height: 70vmax; background: radial-gradient(circle, #6b3a1f 0%, transparent 65%); top: -30vmax; left: -25vmax; }
+    .blob.b2 { width: 55vmax; height: 55vmax; background: radial-gradient(circle, rgba(255, 92, 122, 0.35) 0%, transparent 65%); bottom: -25vmax; right: -20vmax; }
+    .shell { width: 100%; max-width: 520px; margin: 0 auto; padding: 0 18px calc(28px + var(--safe-b)); }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 0 8px;
+    }
+    .back {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 12px 8px 10px; border-radius: 999px;
+      background: rgba(255, 240, 225, 0.06); border: 1px solid var(--glass-line);
+      font-size: 13px; font-weight: 700;
+    }
+    .back svg { width: 16px; height: 16px; }
+    .brand-logo { width: 52px; height: 52px; object-fit: cover; border-radius: 16px; box-shadow: 0 10px 24px rgba(0,0,0,0.35); }
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--crema);
+    }
+    h1 {
+      font-family: "Instrument Serif", serif; font-weight: 400;
+      font-size: clamp(40px, 11vw, 58px); line-height: 0.95; letter-spacing: -0.03em; margin: 10px 0 12px;
+    }
+    h1 em { color: var(--crema); }
+    .lede { color: var(--muted); font-size: 15px; max-width: 34ch; margin-bottom: 18px; }
+    .stage {
+      position: relative; min-height: 280px; border-radius: 24px; overflow: hidden;
+      display: grid; place-items: center;
+      background:
+        radial-gradient(ellipse at 50% 70%, rgba(182, 125, 76, 0.35), transparent 62%),
+        url("https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=1000&q=80") center / cover;
+    }
+    .stage::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(20, 11, 7, 0.82)); }
+    .glass {
+      position: relative; z-index: 1; width: 132px; height: 210px;
+      border: 2px solid rgba(255,255,255,0.66); border-top: 5px solid rgba(255,255,255,0.85);
+      border-radius: 12px 12px 32px 32px; overflow: hidden;
+      background: rgba(255,255,255,0.08);
+      box-shadow: inset 12px 0 18px rgba(255,255,255,0.2), 16px 22px 36px rgba(0,0,0,0.45);
+      transform: rotate(-3deg);
+    }
+    .liquid { position: absolute; inset: 26% 0 0; transition: background 0.35s var(--ease), opacity 0.35s var(--ease); }
+    .foam { position: absolute; top: 18%; left: 6%; width: 88%; height: 14%; border-radius: 50%; background: linear-gradient(#fff4e2, #c9a27c); z-index: 2; }
+    .ice {
+      position: absolute; z-index: 3; width: 28px; height: 34px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.66); background: linear-gradient(135deg, rgba(255,255,255,0.55), rgba(255,255,255,0.1));
+      top: 36%; left: 18%; transform: rotate(16deg);
+    }
+    .ice.two { top: 52%; left: 58%; transform: rotate(-12deg); }
+    .straw { position: absolute; z-index: 4; width: 7px; height: 108px; top: -36px; right: 26px; border-radius: 9px; transform: rotate(12deg); background: linear-gradient(90deg, #d78e71, #f6d5bd); }
+    .caption {
+      position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 16px; text-align: center;
+      font: 600 10px "JetBrains Mono", monospace; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .summary { margin: 14px 0 18px; color: var(--muted); font: 600 12px/1.5 "JetBrains Mono", monospace; }
+    .step { border-top: 1px solid rgba(255,255,255,0.12); padding: 14px 0 4px; }
+    .control-label { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 10px; font-size: 13px; font-weight: 800; }
+    .control-label small { color: var(--crema); font: 600 10px "JetBrains Mono", monospace; letter-spacing: 0.06em; }
+    input[type="range"] { width: 100%; accent-color: var(--crema); }
+    .choice-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .choice-chip {
+      padding: 9px 12px; border-radius: 999px; border: 1px solid rgba(232, 195, 154, 0.28);
+      background: transparent; color: var(--muted); font-size: 12px; font-weight: 700;
+    }
+    .choice-chip.active { background: var(--crema); border-color: var(--crema); color: var(--espresso); }
+    .builder-name {
+      width: 100%; margin-top: 16px; padding: 14px 14px; border-radius: 14px;
+      background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.16); outline: none;
+    }
+    .builder-name:focus { border-color: var(--crema); }
+    .play-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .play-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 12px 18px; border-radius: 999px;
+      background: linear-gradient(140deg, var(--crema-2), var(--crema)); color: var(--espresso);
+      font-weight: 800; font-size: 14px;
+    }
+    .play-btn.secondary { background: transparent; color: var(--crema); border: 1px solid rgba(232, 195, 154, 0.45); }
+    .also { display: block; margin-top: 22px; color: var(--muted); font-size: 13px; font-weight: 700; }
+    .also b { color: var(--crema); }
+    .toast {
+      position: fixed; left: 50%; top: calc(18px + env(safe-area-inset-top, 0px)); z-index: 40;
+      transform: translate(-50%, -150%); padding: 11px 16px; border-radius: 999px;
+      background: var(--milk); color: var(--espresso); font-size: 13px; font-weight: 800;
+      transition: transform 0.5s var(--ease);
+    }
+    .toast.show { transform: translate(-50%, 0); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div></div>
+  <div class="shell">
+    <header class="topbar">
+      <a class="back" id="back-link" href="../../">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+        Passport
+      </a>
+      <img class="brand-logo" src="../../media/logo.jpg" width="768" height="760" alt="Go Off Script" />
+    </header>
+
+    <p class="eyebrow">02 / The coffee studio</p>
+    <h1>Make it <em>your kind of cold.</em></h1>
+    <p class="lede">Build your signature sip, one decision at a time. There are no rules here — only very good taste.</p>
+
+    <div class="stage" aria-label="Your cold coffee preview">
+      <div class="glass" id="builder-glass">
+        <div class="liquid" id="builder-liquid"></div>
+        <div class="foam"></div>
+        <i class="ice"></i>
+        <i class="ice two"></i>
+        <i class="straw"></i>
+      </div>
+      <p class="caption" id="stage-caption">A little masterpiece in the making</p>
+    </div>
+    <p class="summary" id="builder-summary">Bold · Classic milk · Just right · Classic</p>
+
+    <div class="step">
+      <div class="control-label">01 — Coffee intensity <small id="intensity-value">BOLD</small></div>
+      <input id="coffee-intensity" type="range" min="1" max="5" value="4" aria-label="Coffee intensity" />
+    </div>
+    <div class="step">
+      <div class="control-label">02 — Your milk</div>
+      <div class="choice-row" data-group="milk">
+        <button class="choice-chip active" type="button" data-value="Classic milk">Classic</button>
+        <button class="choice-chip" type="button" data-value="Oat milk">Oat</button>
+        <button class="choice-chip" type="button" data-value="Almond milk">Almond</button>
+        <button class="choice-chip" type="button" data-value="No milk">Black</button>
+      </div>
+    </div>
+    <div class="step">
+      <div class="control-label">03 — Sweetness</div>
+      <div class="choice-row" data-group="sweet">
+        <button class="choice-chip" type="button" data-value="Zero sugar">No sugar</button>
+        <button class="choice-chip active" type="button" data-value="Just right">A little</button>
+        <button class="choice-chip" type="button" data-value="Extra sweet">Extra</button>
+      </div>
+    </div>
+    <div class="step">
+      <div class="control-label">04 — The flavour note</div>
+      <div class="choice-row" data-group="flavour">
+        <button class="choice-chip active" type="button" data-value="Classic">Classic</button>
+        <button class="choice-chip" type="button" data-value="Chocolate">Chocolate</button>
+        <button class="choice-chip" type="button" data-value="Caramel">Caramel</button>
+        <button class="choice-chip" type="button" data-value="Vanilla">Vanilla</button>
+      </div>
+    </div>
+    <input class="builder-name" id="coffee-name" maxlength="28" placeholder="Give your creation a name…" aria-label="Name your creation" />
+    <div class="play-actions">
+      <button class="play-btn secondary" id="reset-coffee" type="button">Start fresh</button>
+    </div>
+
+    <div id="story-slot"></div>
+
+    <a class="also" href="../alter-ego/">Or find out — <b>What's your coffee alter ego?</b></a>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite"><span class="toast-text">Copied</span></div>
+
+  <script src="../share-card.js"></script>
+  <script>
+    const back = document.getElementById("back-link");
+    if (document.referrer.includes("/bottle")) back.href = "../../bottle/";
+
+    const toast = document.querySelector(".toast");
+    let toastTimer;
+    const showToast = (msg) => {
+      toast.querySelector(".toast-text").textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+    };
+    const storyCard = createShareCard(document.getElementById("story-slot"), {
+      logoUrl: "../../media/logo.jpg",
+      onToast: showToast
+    });
+
+    const picks = { milk: "Classic milk", sweet: "Just right", flavour: "Classic" };
+    const levels = ["Mellow", "Light", "Balanced", "Bold", "Extra bold"];
+    const range = document.getElementById("coffee-intensity");
+    const colors = {
+      Classic: "linear-gradient(180deg,#e7c9a6,#b47a4d 45%,#4a2818)",
+      Chocolate: "linear-gradient(180deg,#b98768,#75432b 45%,#29150e)",
+      Caramel: "linear-gradient(180deg,#f2d09b,#c08343 45%,#633719)",
+      Vanilla: "linear-gradient(180deg,#f4dfc4,#d1ad83 45%,#79512f)"
+    };
+
+    const update = () => {
+      const level = Number(range.value);
+      document.getElementById("intensity-value").textContent = levels[level - 1].toUpperCase();
+      const liquid = document.getElementById("builder-liquid");
+      liquid.style.background = colors[picks.flavour];
+      liquid.style.opacity = String(0.68 + level * 0.065);
+      const summary = `${levels[level - 1]} · ${picks.milk} · ${picks.sweet} · ${picks.flavour}`;
+      document.getElementById("builder-summary").textContent = summary;
+      const name = document.getElementById("coffee-name").value.trim();
+      document.getElementById("stage-caption").textContent = name || "A little masterpiece in the making";
+      storyCard.set({
+        kicker: "Your kind of cold",
+        title: name || "My OFFSCRIPT Original",
+        body: summary,
+        foot: "Cold coffee",
+        tone: picks.flavour
+      });
+    };
+
+    document.querySelectorAll(".choice-row").forEach((row) => {
+      row.addEventListener("click", (event) => {
+        const button = event.target.closest("button");
+        if (!button) return;
+        row.querySelectorAll("button").forEach((chip) => chip.classList.toggle("active", chip === button));
+        picks[row.dataset.group] = button.dataset.value;
+        update();
+      });
+    });
+    range.addEventListener("input", update);
+    document.getElementById("coffee-name").addEventListener("input", update);
+    document.getElementById("reset-coffee").addEventListener("click", () => {
+      range.value = "4";
+      picks.milk = "Classic milk";
+      picks.sweet = "Just right";
+      picks.flavour = "Classic";
+      document.querySelectorAll(".choice-row").forEach((row) => {
+        row.querySelectorAll("button").forEach((chip) => {
+          chip.classList.toggle("active", chip.dataset.value === picks[row.dataset.group]);
+        });
+      });
+      document.getElementById("coffee-name").value = "";
+      update();
+    });
+    update();
+  </script>
+</body>
+</html>
