@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4eddf" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Catch the coffee — Go OFFSCRIPT</title>
+  <meta name="description" content="Catch the coffee and pour a one-time Go OFFSCRIPT fortune." />
+  <link rel="icon" href="../media/logo.jpg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="../media/logo.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Go OFFSCRIPT" />
+  <meta property="og:title" content="Catch the coffee — Go OFFSCRIPT" />
+  <meta property="og:description" content="Catch the coffee and pour a one-time Go OFFSCRIPT fortune." />
+  <meta property="og:url" content="https://ssabbarw.github.io/cold-coffee/play/" />
+  <meta property="og:image" content="https://ssabbarw.github.io/cold-coffee/media/logo.jpg" />
+  <meta property="og:image:secure_url" content="https://ssabbarw.github.io/cold-coffee/media/logo.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="768" />
+  <meta property="og:image:height" content="760" />
+  <meta property="og:image:alt" content="Go Off Script logo" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Catch the coffee — Go OFFSCRIPT" />
+  <meta name="twitter:description" content="Catch the coffee and pour a one-time Go OFFSCRIPT fortune." />
+  <meta name="twitter:image" content="https://ssabbarw.github.io/cold-coffee/media/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root { --ink: #211712; --cream: #f4eddf; --orange: #e77d4d; --safe-b: env(safe-area-inset-bottom, 0px); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--cream); color: var(--ink); }
+    body {
+      font-family: "DM Sans", sans-serif;
+      display: grid; place-items: center;
+      padding: 16px; padding-bottom: calc(16px + var(--safe-b));
+      overflow-x: hidden; overscroll-behavior: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; }
+    .shell { width: min(100%, 920px); }
+    .top {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-bottom: 12px; font: 11px "DM Mono", monospace; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+    .brand img { width: 36px; height: 36px; object-fit: cover; border-radius: 10px; }
+    .brand span { color: #d17d55; }
+    .tag { color: #88796a; }
+    .game {
+      background: #211712; border-radius: 8px; overflow: hidden; color: var(--cream);
+      position: relative; box-shadow: 0 24px 70px #35241725;
+    }
+    .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 25px 15px; border-bottom: 1px solid #ffffff1b; }
+    .eyebrow { font: 10px "DM Mono", monospace; letter-spacing: 0.18em; color: #c8a88b; text-transform: uppercase; }
+    .title { font: clamp(38px, 6vw, 58px) / 0.95 "Instrument Serif", serif; margin: 7px 0 0; font-weight: 400; }
+    .title em { color: #e99a70; font-style: italic; }
+    .stats { display: flex; gap: 22px; text-align: right; }
+    .stat small { display: block; font: 9px "DM Mono", monospace; letter-spacing: 0.13em; color: #b49d88; }
+    .stat strong { display: block; font: 22px "DM Mono", monospace; font-weight: 400; margin-top: 4px; }
+    .stage-wrap { padding: 14px 18px 18px; }
+    .stage {
+      height: min(60vh, 490px); min-height: 350px; position: relative; overflow: hidden; border-radius: 4px;
+      background: radial-gradient(ellipse at 50% 100%, #65402b, #39251c 48%, #2b1c16);
+      touch-action: none; cursor: grab; user-select: none;
+    }
+    .stage:before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, #ffffff08 1px, transparent 1px), linear-gradient(#ffffff08 1px, transparent 1px);
+      background-size: 48px 48px;
+      -webkit-mask-image: linear-gradient(transparent, #000); mask-image: linear-gradient(transparent, #000);
+    }
+    .glow {
+      position: absolute; width: 420px; height: 150px; bottom: -100px; left: 50%; transform: translateX(-50%);
+      background: #e88a5d55; filter: blur(55px); border-radius: 50%;
+    }
+    .drop {
+      position: absolute; top: -30px; width: 18px; height: 25px;
+      background: linear-gradient(135deg, #f7d4a4, #d9874e 48%, #71391f);
+      border-radius: 70% 30% 65% 35%;
+      filter: drop-shadow(0 2px 5px #10090680);
+      z-index: 7; pointer-events: none;
+    }
+    .bottle {
+      position: absolute; bottom: 16px; left: 50%; width: 108px; height: 166px;
+      transform: translateX(-50%); z-index: 5;
+      filter: drop-shadow(0 12px 14px #10090690); pointer-events: none;
+    }
+    .bottle.pop { animation: catchPop 0.18s ease-out; }
+    @keyframes catchPop { 40% { transform: translateX(-50%) scale(1.06); } }
+    .bottle-neck {
+      position: absolute; left: 36%; top: 0; width: 28%; height: 16%;
+      border: 3px solid #d8c8ae; border-bottom: 0; border-radius: 6px 6px 0 0; background: #ffffff12;
+    }
+    .bottle-cap {
+      position: absolute; left: 32%; top: -5%; width: 36%; height: 8%; border-radius: 3px;
+      background: repeating-linear-gradient(90deg, #e88a5c 0 3px, #c86b43 3px 5px);
+    }
+    .bottle-body {
+      position: absolute; left: 7%; right: 7%; top: 14%; bottom: 0;
+      border: 3px solid #e8ddc9; border-radius: 18px 18px 16px 16px; overflow: hidden;
+      background: linear-gradient(100deg, #ffffff38, #ffffff0a 45%, #ffffff20);
+      box-shadow: inset 5px 0 8px #ffffff20, inset -5px 0 8px #120b0825;
+    }
+    .bottle-body:before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, #ffffff20, transparent 28%, transparent 72%, #ffffff18); z-index: 2;
+    }
+    .bottle-fill {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 0;
+      background: linear-gradient(180deg, #e6ad73, #a85e37 60%, #5b2b1c); transition: height 0.18s;
+    }
+    .bottle-fill:before {
+      content: ""; position: absolute; top: -5px; left: 0; right: 0; height: 9px; border-radius: 50%; background: #edb47d;
+    }
+    .bottle-label {
+      position: absolute; z-index: 3; left: 50%; top: 46%; width: 74%; aspect-ratio: 1;
+      transform: translate(-50%, -50%) rotate(-3deg); border-radius: 8px; overflow: hidden;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.4), 0 5px 8px rgba(0,0,0,0.2);
+    }
+    .bottle-label img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .bottle-shine {
+      position: absolute; z-index: 4; left: 14%; top: 26%; width: 7%; height: 46%;
+      border-radius: 9px; background: #ffffff55; filter: blur(1px);
+    }
+    .progress { height: 5px; background: #ffffff20; margin: 0 18px 12px; border-radius: 9px; overflow: hidden; }
+    .progress span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #d77c50, #f4c58e); transition: width 0.2s; }
+    .hintline { text-align: center; color: #c8b5a2; font: 10px "DM Mono", monospace; letter-spacing: 0.08em; padding-bottom: 3px; }
+    .confetti {
+      position: absolute; z-index: 4; width: 9px; height: 13px; top: 46%; left: 50%; pointer-events: none;
+      animation: confettiFly var(--dur, 1.5s) cubic-bezier(0.12, 0.65, 0.25, 1) forwards;
+    }
+    @keyframes confettiFly { to { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.55); } }
+    .overlay {
+      position: absolute; inset: 0; z-index: 15; display: grid; place-items: center;
+      background: #1b120edb; text-align: center; padding: 24px;
+    }
+    .panel { max-width: 440px; }
+    .big { font: clamp(42px, 7vw, 64px) / 0.95 "Instrument Serif", serif; margin: 10px 0 14px; font-weight: 400; }
+    .panel p { color: #d4c2b1; font-size: 15px; line-height: 1.65; margin: 0 auto 22px; max-width: 34ch; }
+    .btn {
+      border: 0; background: #e98a5c; color: #26170f; padding: 14px 22px;
+      font: 700 11px "DM Mono", monospace; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; border-radius: 2px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .hint { margin-top: 14px; font: 10px "DM Mono", monospace; color: #bca995; line-height: 1.8; }
+    .bottom {
+      display: flex; justify-content: space-between; gap: 12px; padding: 0 25px 17px;
+      color: #b8a491; font: 10px "DM Mono", monospace; letter-spacing: 0.05em;
+    }
+    .bottom b { color: #e9a078; font-weight: 400; }
+    .fortune-card {
+      position: absolute; inset: 0; z-index: 25; display: none; place-items: center;
+      background: radial-gradient(ellipse at center, #4c3024, #1b120e 72%);
+      padding: 20px; text-align: center; overflow: auto;
+    }
+    .fortune-card.show { display: grid; }
+    .fortune-inner {
+      width: min(100%, 460px); position: relative; min-height: 300px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .fortune-kicker { font: 10px "DM Mono", monospace; letter-spacing: 0.18em; color: #e99a70; text-transform: uppercase; }
+    .cookie-stage { height: 170px; width: 240px; display: grid; place-items: center; position: relative; margin: 8px auto 4px; overflow: visible; }
+    .cookie {
+      font-size: 92px; line-height: 1; filter: drop-shadow(0 10px 22px #e9a35b55);
+      animation: cookieShine 1.8s ease-in-out infinite, cookieSpin 3.8s ease-in-out infinite;
+      cursor: pointer; user-select: none; background: none; border: 0; padding: 0;
+    }
+    .cookie-glint {
+      position: absolute; width: 150px; height: 90px; border-radius: 50%; background: #ffd89a55;
+      filter: blur(24px); animation: glowPulse 1.5s ease-in-out infinite; pointer-events: none;
+    }
+    @keyframes cookieShine {
+      0%, 100% { filter: drop-shadow(0 8px 16px #e9a35b55) brightness(1); }
+      50% { filter: drop-shadow(0 0 28px #ffd48b) brightness(1.35); }
+    }
+    @keyframes cookieSpin {
+      0%, 100% { transform: rotate(-9deg) scale(1); }
+      50% { transform: rotate(9deg) scale(1.08); }
+    }
+    @keyframes glowPulse { 50% { opacity: 0.45; transform: scale(1.25); } }
+    .cookie-instruction { font: clamp(23px, 4vw, 31px) / 1.1 "Instrument Serif", serif; color: #f6e9d8; margin: 4px 0 8px; }
+    .cookie-sub { font: 10px "DM Mono", monospace; color: #c6b29e; letter-spacing: 0.08em; }
+    .cookie-stage.is-cracking .cookie-glint { opacity: 0; }
+    .cookie-stage.is-cracking ~ .cookie-instruction,
+    .cookie-stage.is-cracking ~ .cookie-sub { opacity: 0; }
+    .cookie-split { position: absolute; inset: 0; pointer-events: none; }
+    .half {
+      position: absolute; left: 50%; top: 46%;
+      width: 0.5em; height: 1.05em; overflow: hidden;
+      font-size: 92px; line-height: 1;
+    }
+    .half-glyph { display: block; width: 1em; font-size: 1em; line-height: 1; }
+    .half.right .half-glyph { transform: translateX(-0.5em); }
+    .half.left { transform-origin: 100% 55%; animation: halfLeft 0.78s cubic-bezier(0.16, 0.82, 0.28, 1) forwards; }
+    .half.right { transform-origin: 0% 55%; animation: halfRight 0.78s cubic-bezier(0.16, 0.82, 0.28, 1) forwards; }
+    @keyframes halfLeft {
+      0% { transform: translate(-100%, -50%) rotate(0deg); }
+      16% { transform: translate(-100%, calc(-50% - 14px)) rotate(-7deg); }
+      100% { transform: translate(calc(-100% - 42px), calc(-50% + 24px)) rotate(-28deg); }
+    }
+    @keyframes halfRight {
+      0% { transform: translate(0, -50%) rotate(0deg); }
+      16% { transform: translate(0, calc(-50% - 16px)) rotate(6deg); }
+      100% { transform: translate(44px, calc(-50% + 20px)) rotate(26deg); }
+    }
+    .crumb {
+      position: absolute; top: 40%; z-index: 3; border-radius: 45%;
+      pointer-events: none; opacity: 0;
+      animation: crumbFall 1.05s cubic-bezier(0.15, 0.7, 0.3, 1) forwards;
+    }
+    @keyframes crumbFall {
+      0% { opacity: 1; transform: translate(-50%, -20%) scale(0.35) rotate(0deg); }
+      20% { opacity: 1; transform: translate(calc(-50% + var(--dx) * 0.3), calc(-50% - 20px)) scale(1) rotate(calc(var(--rot) * 0.2)); }
+      72% { opacity: 1; transform: translate(calc(-50% + var(--dx) * 0.86), calc(-50% + var(--dy) * 0.8)) rotate(var(--rot)); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.75) rotate(calc(var(--rot) * 1.3)); }
+    }
+    .paper {
+      display: none; width: min(100%, 390px); margin-top: 8px; padding: 27px 25px 24px; position: relative;
+      background:
+        radial-gradient(ellipse at 18% 22%, #fff4d7aa 0 2%, transparent 24%),
+        radial-gradient(ellipse at 82% 78%, #a8794322 0 3%, transparent 28%),
+        repeating-linear-gradient(7deg, #00000005 0 1px, transparent 1px 4px),
+        linear-gradient(105deg, #e8d3a8, #f5e7c6 22%, #dfc391 52%, #f1dfb8 78%, #d9bd8e);
+      color: #493020;
+      box-shadow: 0 14px 38px #09050385, inset 0 0 25px #9b70452b;
+      border: 1px solid #b18b5b; border-radius: 2px;
+      clip-path: polygon(1% 2%, 5% 1%, 9% 2%, 14% 0, 20% 2%, 27% 1%, 34% 2%, 42% 0, 49% 2%, 57% 1%, 64% 2%, 72% 0, 80% 2%, 88% 1%, 95% 2%, 99% 0, 98% 8%, 100% 15%, 98% 24%, 100% 33%, 98% 42%, 100% 51%, 98% 61%, 100% 70%, 98% 79%, 100% 88%, 98% 98%, 91% 97%, 84% 100%, 76% 98%, 68% 100%, 59% 98%, 50% 100%, 41% 98%, 32% 100%, 23% 98%, 14% 100%, 6% 98%, 1% 100%, 2% 90%, 0 81%, 2% 72%, 0 63%, 2% 54%, 0 45%, 2% 36%, 0 27%, 2% 18%, 0 9%);
+    }
+    .paper.show { display: block; animation: paperIn 0.7s cubic-bezier(0.16, 0.85, 0.24, 1); }
+    @keyframes paperIn { from { opacity: 0; transform: translateY(18px) scaleY(0.92); } to { opacity: 1; transform: none; } }
+    .paper:before { content: ""; position: absolute; inset: 8px; border: 1px solid #a17a4c88; pointer-events: none; }
+    .paper:after { content: "✦  ✦  ✦"; position: absolute; bottom: 9px; left: 0; right: 0; text-align: center; color: #a47b4e; font-size: 10px; letter-spacing: 0.55em; }
+    .paper-label { font: 9px "DM Mono", monospace; letter-spacing: 0.18em; text-transform: uppercase; color: #8b6540; }
+    .fortune-text { font: clamp(24px, 4.6vw, 34px) / 1.2 "Instrument Serif", serif; margin: 11px 0 16px; }
+    .coupon { display: none; margin: 4px 0 14px; padding: 12px 8px 4px; border-top: 1px dashed #9e7549; }
+    .coupon.show { display: block; }
+    .coupon-note { font: 12px "DM Sans", sans-serif; color: #80603e; margin-bottom: 8px; }
+    .coupon-code {
+      display: inline-block; border: 1px dashed #79502e; padding: 7px 14px;
+      font: 700 22px "DM Mono", monospace; letter-spacing: 0.08em; color: #56351f; background: #fff0cf88;
+    }
+    .coupon-caption { font: 8px "DM Mono", monospace; letter-spacing: 0.13em; color: #8b6540; margin-top: 7px; }
+    .fortune-actions { display: none; gap: 9px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+    .fortune-actions.show { display: flex; }
+    .fortune-actions .secondary { background: transparent; border: 1px solid #ffffff55; color: #f4eddf; }
+    .ended { padding: clamp(28px, 6vw, 56px) 22px calc(28px + var(--safe-b)); text-align: center; }
+    .ended .big { margin-top: 12px; }
+    .ended p { margin: 0 auto; max-width: 36ch; color: #d4c2b1; font-size: 16px; line-height: 1.65; }
+    .empty-cup { width: 74px; height: 108px; margin: 6px auto 18px; position: relative; }
+    .empty-cup i {
+      position: absolute; left: 16px; top: 0; width: 42px; height: 16px; border: 3px solid #e8ddc9; border-bottom: 0; border-radius: 6px 6px 0 0;
+    }
+    .empty-cup b {
+      position: absolute; left: 4px; right: 4px; top: 14px; bottom: 0; border: 3px solid #e8ddc9; border-radius: 8px 8px 18px 18px;
+      background: linear-gradient(180deg, #ffffff14, transparent 42%);
+    }
+    .quiet { margin-top: 22px; font: 10px "DM Mono", monospace; letter-spacing: 0.12em; text-transform: uppercase; color: #bca995; }
+    #live:not([hidden]) { display: flex; flex-direction: column; }
+    #live[hidden], #ended[hidden] { display: none !important; }
+    @media (max-width: 720px) {
+      body {
+        display: flex; align-items: stretch; justify-content: center;
+        min-height: 100dvh; padding: 8px;
+        padding-top: calc(8px + env(safe-area-inset-top, 0px));
+        padding-bottom: calc(8px + var(--safe-b));
+      }
+      .shell { width: 100%; display: flex; flex-direction: column; flex: 1; min-height: 0; }
+      .top { margin-bottom: 8px; font-size: 10px; letter-spacing: 0.08em; flex-wrap: wrap; }
+      .brand img { width: 32px; height: 32px; border-radius: 9px; }
+      .tag { font-size: 10px; }
+      .game { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+      .game.ended { display: grid; align-content: center; }
+      .head { padding: 12px 12px 10px; gap: 8px; align-items: flex-end; }
+      .title { font-size: clamp(28px, 8.4vw, 40px); }
+      .stats { gap: 10px; flex-shrink: 0; }
+      .stat strong { font-size: clamp(15px, 4.2vw, 18px); margin-top: 2px; }
+      .stage-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: 8px 8px 10px; }
+      .stage { flex: 1; height: auto; min-height: 240px; }
+      .bottle { width: 118px; height: 182px; bottom: 10px; }
+      .bottom { display: none; }
+      .hintline { font-size: 9px; letter-spacing: 0.04em; padding: 0 8px 2px; }
+      .overlay { padding: 16px 14px; }
+      .big { font-size: clamp(34px, 10vw, 48px); }
+      .panel p, .ended p { font-size: 15px; }
+      .cookie, .half { font-size: 76px; }
+      .cookie-stage { height: 120px; }
+      .fortune-text { font-size: clamp(22px, 6vw, 30px); }
+      .paper { padding: 22px 18px 20px; }
+      .fortune-card { padding: 12px; }
+    }
+    @media (max-width: 380px) {
+      .tag { display: none; }
+      .head { padding-inline: 10px; }
+      .stat small { letter-spacing: 0.06em; }
+    }
+    @media (max-height: 700px) {
+      .stage { min-height: 200px; }
+      .eyebrow { font-size: 9px; }
+      .cookie-stage { height: 88px; }
+      .cookie, .half { font-size: 64px; }
+      .ended { padding-block: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="top">
+      <div class="brand">
+        <img src="../media/logo.jpg" width="768" height="760" alt="Go Off Script" />
+        OFFSCRIPT <span>/</span> PLAY
+      </div>
+      <div class="tag">A little coffee break</div>
+    </div>
+
+    <section class="game ended" id="ended">
+      <div class="empty-cup" aria-hidden="true"><i></i><b></b></div>
+      <div class="eyebrow" id="endEyebrow">One moment</div>
+      <h1 class="big" id="endTitle">Warming the cup.</h1>
+      <p id="endCopy">The pour is on its way.</p>
+      <div class="quiet">A new person needs a new code</div>
+    </section>
+
+    <section class="game" id="live" hidden>
+      <header class="head">
+        <div>
+          <div class="eyebrow">The daily caffeine dash</div>
+          <h1 class="title">Catch the <em>coffee.</em></h1>
+        </div>
+        <div class="stats">
+          <div class="stat"><small>CAUGHT</small><strong id="score">00 / 15</strong></div>
+          <div class="stat"><small>BOTTLE</small><strong id="fillLabel">00%</strong></div>
+        </div>
+      </header>
+      <div class="stage-wrap">
+        <div class="stage" id="stage" role="application" aria-label="Drag to move the bottle and catch falling coffee.">
+          <div class="glow"></div>
+          <div class="bottle" id="bottle">
+            <div class="bottle-cap"></div>
+            <div class="bottle-neck"></div>
+            <div class="bottle-body">
+              <div class="bottle-fill" id="bottleFill"></div>
+              <div class="bottle-label"><img src="../media/logo.jpg" width="768" height="760" alt="" /></div>
+              <div class="bottle-shine"></div>
+            </div>
+          </div>
+          <div class="overlay" id="intro">
+            <div class="panel">
+              <div class="eyebrow">A tiny coffee break</div>
+              <div class="big">Catch a little<br /><em style="color:#e99a70">happiness.</em></div>
+              <p>Slide your finger to move the bottle. Catch the falling coffee. Fill it, and a fortune is waiting.</p>
+              <button class="btn" id="start" type="button">Let's play</button>
+              <div class="hint">Drag left and right · Misses don't count · This pour only happens once</div>
+            </div>
+          </div>
+          <div class="fortune-card" id="fortuneCard" aria-live="polite">
+            <div class="fortune-inner">
+              <div class="fortune-kicker">OFFSCRIPT · A LITTLE SURPRISE</div>
+              <div class="cookie-stage" id="cookieStage">
+                <div class="cookie-glint"></div>
+                <button class="cookie" id="cookie" type="button" aria-label="Double tap to crack open the fortune cookie">🥠</button>
+              </div>
+              <div class="cookie-instruction" id="cookieInstruction">A fortune is waiting inside.</div>
+              <div class="cookie-sub" id="cookieSub">DOUBLE-TAP THE COOKIE TO OPEN</div>
+              <div class="paper" id="paper">
+                <div class="paper-label">A note, just for you</div>
+                <div class="fortune-text" id="fortuneText"></div>
+                <div class="coupon" id="coupon">
+                  <div class="coupon-note" id="couponNote"></div>
+                  <div class="coupon-code" id="couponCode"></div>
+                  <div class="coupon-caption">SHOW THIS AT THE COUNTER</div>
+                </div>
+              </div>
+              <div class="fortune-actions" id="fortuneActions">
+                <button class="btn secondary" id="share" type="button">Share your fortune</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="progress" aria-hidden="true"><span id="progressFill"></span></div>
+        <div class="hintline" id="hintline">MOVE THE BOTTLE · CATCH 15 DROPS TO FILL IT</div>
+      </div>
+      <footer class="bottom">
+        <div>Catch <b>coffee drops</b> · Keep the bottle moving</div>
+        <div>DRAG · CATCH · ONE POUR</div>
+      </footer>
+    </section>
+  </main>
+  <noscript><p style="text-align:center">This pour needs JavaScript turned on.</p></noscript>
+  <script src="lines.js"></script>
+  <script>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      const ended = $("ended");
+      const live = $("live");
+      const GOAL = 15;
+      const expiredLines = [
+        "You tipped the cup over. A refresh sends the fortune back into the beans, and this pour will not start again.",
+        "Cold coffee we keep. A reloaded game we don't. Ask the booth for a fresh code.",
+        "This one already left the counter. The next cup needs a new scan.",
+        "The fortune slipped out the bottom. Sessions don't get a second sip."
+      ];
+
+      function showEnded(eyebrow, title, copy) {
+        live.hidden = true;
+        ended.hidden = false;
+        $("endEyebrow").textContent = eyebrow;
+        $("endTitle").textContent = title;
+        $("endCopy").textContent = copy;
+      }
+
+      function variant(seed) {
+        let n = 0;
+        const s = String(seed || "x");
+        for (let i = 0; i < s.length; i++) n = (n + s.charCodeAt(i)) % expiredLines.length;
+        return expiredLines[n];
+      }
+
+      function spentList() {
+        try { return JSON.parse(localStorage.getItem("os-spent-v1") || "[]"); }
+        catch (e) { return []; }
+      }
+
+      function isSpent(token) {
+        return spentList().includes(token);
+      }
+
+      function markSpent(token) {
+        try {
+          const list = spentList().filter((t) => t !== token);
+          list.push(token);
+          localStorage.setItem("os-spent-v1", JSON.stringify(list.slice(-300)));
+        } catch (e) {}
+        try { sessionStorage.setItem("os-live", token); } catch (e) {}
+      }
+
+      function hadLiveTab() {
+        try { return !!sessionStorage.getItem("os-live"); }
+        catch (e) { return false; }
+      }
+
+      function parseTicket(raw) {
+        if (!raw || !window.OFFSCRIPT) return { ok: false, reason: "bad" };
+        const parts = raw.split(".");
+        if (parts.length !== 8) return { ok: false, reason: "bad" };
+        const [ver, code, indexText, d, v, token, expText, mac] = parts;
+        const scene = OFFSCRIPT.byCode[code];
+        const index = Number(indexText);
+        const percent = Number(v);
+        const expiry = Number(expText);
+        const body = [ver, code, indexText, d, v, token, expText].join(".");
+        if (ver !== "1" || !scene || !Number.isInteger(index) || index < 0 || index >= scene.lines.length) {
+          return { ok: false, reason: "bad" };
+        }
+        if ((d !== "0" && d !== "1") || !Number.isInteger(percent) || percent < 0 || percent > 50) {
+          return { ok: false, reason: "bad" };
+        }
+        if (!/^[a-f0-9]{24}$/.test(token) || !Number.isFinite(expiry)) return { ok: false, reason: "bad" };
+        if (OFFSCRIPT.sign(body) !== mac) return { ok: false, reason: "bad" };
+        if (Date.now() > expiry) return { ok: false, reason: "cold", token };
+        return {
+          ok: true,
+          code, index, token, expiry, percent,
+          discount: d === "1" && percent > 0,
+          line: scene.lines[index]
+        };
+      }
+
+      function stripAddress() {
+        try { history.replaceState(null, "", location.pathname); } catch (e) {}
+      }
+
+      const raw = new URLSearchParams(location.search).get("s");
+      const ticket = raw ? parseTicket(raw) : null;
+
+      if (ticket && ticket.ok && !isSpent(ticket.token)) {
+        markSpent(ticket.token);
+        stripAddress();
+        boot(ticket);
+      } else if (ticket && ticket.ok) {
+        stripAddress();
+        try { sessionStorage.setItem("os-live", ticket.token); } catch (e) {}
+        showEnded("One pour only", "This session has expired.", variant(ticket.token));
+      } else if (ticket && !ticket.ok && ticket.reason === "cold") {
+        stripAddress();
+        showEnded("That code cooled off", "This session has expired.", "It stays warm for fifteen minutes. Ask the booth for a fresh pour.");
+      } else if (ticket && !ticket.ok) {
+        stripAddress();
+        showEnded("This link doesn't pour", "The bottle stays empty.", "Something in the code was changed, so the cup never fills. Ask the counter for one they just made.");
+      } else if (!ticket && hadLiveTab()) {
+        showEnded("One pour only", "This session has expired.", variant(sessionStorage.getItem("os-live")));
+      } else {
+        showEnded("Nothing in the bottle yet", "This one starts with a scan.", "Ask the counter for a code. Every cup gets its own link, and it only works once.");
+      }
+
+      function boot(deal) {
+        ended.hidden = true;
+        live.hidden = false;
+
+        const stage = $("stage");
+        const bottle = $("bottle");
+        const fill = $("bottleFill");
+        const intro = $("intro");
+        const fortuneCard = $("fortuneCard");
+        const paper = $("paper");
+        let caught = 0;
+        let x = 0.5;
+        let items = [];
+        let running = false;
+        let last = 0;
+        let spawn = 0;
+        let raf = 0;
+        let pointerDown = false;
+        let lastTap = 0;
+        let opened = false;
+        const message = deal.line;
+
+        const hapticSwitch = document.createElement("input");
+        hapticSwitch.type = "checkbox";
+        hapticSwitch.setAttribute("switch", "");
+        hapticSwitch.setAttribute("aria-hidden", "true");
+        hapticSwitch.tabIndex = -1;
+        hapticSwitch.style.cssText = "position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none";
+        document.body.appendChild(hapticSwitch);
+
+        function buzz(pattern) {
+          const pulses = Array.isArray(pattern) ? pattern : [pattern];
+          try {
+            if (typeof navigator.vibrate === "function") navigator.vibrate(pulses.length === 1 ? pulses[0] : pulses);
+          } catch (e) {}
+          let wait = 0;
+          for (let i = 0; i < pulses.length; i += 2) {
+            const delay = wait;
+            setTimeout(() => { try { hapticSwitch.click(); } catch (e) {} }, delay);
+            wait += (pulses[i] || 0) + (pulses[i + 1] || 80);
+          }
+        }
+
+        function position() {
+          bottle.style.left = (x * stage.clientWidth) + "px";
+        }
+
+        function updateHud() {
+          $("score").textContent = String(caught).padStart(2, "0") + " / " + GOAL;
+          const pct = Math.round(caught / GOAL * 100);
+          $("fillLabel").textContent = String(pct).padStart(2, "0") + "%";
+          $("progressFill").style.width = pct + "%";
+          fill.style.height = pct + "%";
+        }
+
+        function spawnDrop() {
+          const el = document.createElement("i");
+          el.className = "drop";
+          const w = stage.clientWidth;
+          const obj = { el, x: 18 + Math.random() * (w - 36), y: -32, v: 145 + Math.random() * 65, r: 14 };
+          el.style.left = obj.x + "px";
+          stage.appendChild(el);
+          items.push(obj);
+        }
+
+        function burst(host) {
+          const colors = ["#f2b36f", "#e87952", "#d7e6c9", "#f7e8ce", "#9ec6b1", "#fff1c7"];
+          for (let i = 0; i < 90; i++) {
+            const c = document.createElement("i");
+            c.className = "confetti";
+            const angle = Math.random() * Math.PI * 2;
+            const dist = 80 + Math.random() * 280;
+            c.style.background = colors[i % colors.length];
+            c.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+            c.style.setProperty("--dy", Math.sin(angle) * dist + "px");
+            c.style.setProperty("--rot", (Math.random() * 1000 - 500) + "deg");
+            c.style.setProperty("--dur", (1.2 + Math.random() * 1.3) + "s");
+            host.appendChild(c);
+            setTimeout(() => c.remove(), 2800);
+          }
+        }
+
+        function finishBottle() {
+          running = false;
+          cancelAnimationFrame(raf);
+          items.forEach((o) => o.el.remove());
+          items = [];
+          caught = GOAL;
+          updateHud();
+          $("fortuneText").textContent = message;
+          const notes = [
+            "A little treat for your next coffee.",
+            "Because good things deserve a little extra.",
+            "Your next coffee just got even better.",
+            "A small perk for choosing a little joy.",
+            "Come back soon. We saved you a little something.",
+            "One more reason to make this your coffee stop."
+          ];
+          $("coupon").classList.toggle("show", deal.discount);
+          if (deal.discount) {
+            $("couponCode").textContent = deal.percent + "% OFF";
+            $("couponNote").textContent = notes[Math.floor(Math.random() * notes.length)];
+          }
+          fortuneCard.classList.add("show");
+          burst(fortuneCard);
+          buzz([22, 46, 22, 46, 36]);
+          $("hintline").textContent = "THE BOTTLE IS FULL · OPEN THE COOKIE";
+        }
+
+        function loop(now) {
+          if (!running) return;
+          const dt = Math.min((now - last) / 1000, 0.04);
+          last = now;
+          const w = stage.clientWidth;
+          const h = stage.clientHeight;
+          const bw = bottle.offsetWidth;
+          spawn += dt;
+          if (spawn > 0.72) { spawnDrop(); spawn = 0; }
+          const bottleTop = h - bottle.offsetHeight - 16;
+          const bL = x * w - bw / 2 + 5;
+          const bR = x * w + bw / 2 - 5;
+          for (let i = items.length - 1; i >= 0; i--) {
+            const it = items[i];
+            it.y += it.v * dt;
+            it.el.style.top = it.y + "px";
+            const hit = it.y + it.r >= bottleTop && it.y <= bottleTop + 28 && it.x >= bL - it.r && it.x <= bR + it.r;
+            if (hit) {
+              caught++;
+              it.el.remove();
+              items.splice(i, 1);
+              bottle.classList.remove("pop");
+              void bottle.offsetWidth;
+              bottle.classList.add("pop");
+              buzz(16);
+              updateHud();
+              if (caught >= GOAL) { finishBottle(); return; }
+            } else if (it.y > h + 30) {
+              it.el.remove();
+              items.splice(i, 1);
+            }
+          }
+          raf = requestAnimationFrame(loop);
+        }
+
+        function start() {
+          if (running || fortuneCard.classList.contains("show")) return;
+          intro.style.display = "none";
+          running = true;
+          last = performance.now();
+          position();
+          raf = requestAnimationFrame(loop);
+        }
+
+        function move(e) {
+          const r = stage.getBoundingClientRect();
+          x = Math.max(0.08, Math.min(0.92, (e.clientX - r.left) / r.width));
+          position();
+        }
+
+        stage.addEventListener("pointerdown", (e) => {
+          if (!running) return;
+          e.preventDefault();
+          pointerDown = true;
+          stage.setPointerCapture?.(e.pointerId);
+          move(e);
+        }, { passive: false });
+        stage.addEventListener("pointermove", (e) => {
+          if (running && (pointerDown || e.pointerType === "mouse")) move(e);
+        });
+        stage.addEventListener("pointerup", () => { pointerDown = false; });
+        stage.addEventListener("pointercancel", () => { pointerDown = false; });
+        window.addEventListener("keydown", (e) => {
+          if (!running) return;
+          if (e.key === "ArrowLeft" || e.key === "a") x = Math.max(0.08, x - 0.055);
+          if (e.key === "ArrowRight" || e.key === "d") x = Math.min(0.92, x + 0.055);
+          position();
+        });
+        $("start").addEventListener("click", start);
+
+        function crack() {
+          if (opened) return;
+          opened = true;
+          buzz(14);
+          const stage = $("cookieStage");
+          const cookie = $("cookie");
+          stage.classList.add("is-cracking");
+          cookie.disabled = true;
+          cookie.style.display = "none";
+
+          const split = document.createElement("div");
+          split.className = "cookie-split";
+          split.setAttribute("aria-hidden", "true");
+          ["left", "right"].forEach((side) => {
+            const half = document.createElement("span");
+            half.className = "half " + side;
+            const glyph = document.createElement("span");
+            glyph.className = "half-glyph";
+            glyph.textContent = "🥠";
+            half.appendChild(glyph);
+            split.appendChild(half);
+          });
+          stage.appendChild(split);
+
+          const tones = ["#f6e2b8", "#e8c48a", "#d7a15f", "#f3d7a2", "#c48a55", "#a86b3c"];
+          for (let i = 0; i < 22; i++) {
+            const crumb = document.createElement("i");
+            crumb.className = "crumb";
+            const size = i < 5 ? 8 + Math.random() * 6 : 4 + Math.random() * 5;
+            crumb.style.background = tones[i % tones.length];
+            crumb.style.width = size.toFixed(1) + "px";
+            crumb.style.height = (size * (0.55 + Math.random() * 0.7)).toFixed(1) + "px";
+            crumb.style.left = (46 + Math.random() * 8).toFixed(1) + "%";
+            crumb.style.animationDelay = (Math.random() * 0.08).toFixed(3) + "s";
+            crumb.style.setProperty("--dx", (Math.random() * 150 - 75).toFixed(1) + "px");
+            crumb.style.setProperty("--dy", (36 + Math.random() * 70).toFixed(1) + "px");
+            crumb.style.setProperty("--rot", (Math.random() * 260 - 130).toFixed(0) + "deg");
+            stage.appendChild(crumb);
+          }
+
+          $("cookieInstruction").textContent = "";
+          $("cookieSub").textContent = "";
+          setTimeout(() => {
+            stage.style.display = "none";
+            $("cookieInstruction").style.display = "none";
+            $("cookieSub").style.display = "none";
+            paper.classList.add("show");
+            burst(fortuneCard);
+            buzz([16, 40, 28]);
+          }, 1080);
+          setTimeout(() => { $("fortuneActions").classList.add("show"); }, 1560);
+        }
+
+        $("cookie").addEventListener("click", () => {
+          const now = Date.now();
+          if (now - lastTap < 550) crack();
+          lastTap = now;
+        });
+        $("cookie").addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); crack(); }
+        });
+        $("share").addEventListener("click", async () => {
+          const text = "My OFFSCRIPT fortune: “" + message + "”";
+          if (navigator.share) {
+            try { await navigator.share({ text }); } catch (e) {}
+          } else {
+            try {
+              await navigator.clipboard.writeText(text);
+              $("share").textContent = "Copied";
+            } catch (e) {
+              $("share").textContent = "Select the fortune to copy";
+            }
+          }
+        });
+        window.addEventListener("resize", position);
+        position();
+        updateHud();
+      }
+    })();
+  </script>
+</body>
+</html>

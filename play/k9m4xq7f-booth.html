@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4eddf" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Booth — Go OFFSCRIPT</title>
+  <meta name="description" content="Go OFFSCRIPT booth." />
+  <link rel="icon" href="../media/logo.jpg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="../media/logo.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Go OFFSCRIPT" />
+  <meta property="og:title" content="Booth — Go OFFSCRIPT" />
+  <meta property="og:description" content="Go OFFSCRIPT booth." />
+  <meta property="og:url" content="https://ssabbarw.github.io/cold-coffee/play/k9m4xq7f-booth.html" />
+  <meta property="og:image" content="https://ssabbarw.github.io/cold-coffee/media/logo.jpg" />
+  <meta property="og:image:secure_url" content="https://ssabbarw.github.io/cold-coffee/media/logo.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="768" />
+  <meta property="og:image:height" content="760" />
+  <meta property="og:image:alt" content="Go Off Script logo" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Booth — Go OFFSCRIPT" />
+  <meta name="twitter:description" content="Go OFFSCRIPT booth." />
+  <meta name="twitter:image" content="https://ssabbarw.github.io/cold-coffee/media/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root { --ink: #241912; --cream: #f4eddf; --orange: #e98a5c; --safe-b: env(safe-area-inset-bottom, 0px); }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--cream); color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      padding: 22px; padding-bottom: calc(22px + var(--safe-b));
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input { font: inherit; }
+    .wrap { max-width: 760px; margin: auto; }
+    .top {
+      font: 11px "DM Mono", monospace; letter-spacing: 0.13em;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; color: #776757;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; }
+    .brand img { width: 34px; height: 34px; object-fit: cover; border-radius: 9px; }
+    .card { background: #211712; color: var(--cream); padding: clamp(22px, 5vw, 42px); margin-top: 24px; border-radius: 5px; }
+    .eyebrow { font: 10px "DM Mono", monospace; letter-spacing: 0.17em; color: #cda98d; text-transform: uppercase; }
+    .title { font: clamp(42px, 8vw, 64px) / 0.95 "Instrument Serif", serif; margin: 10px 0; font-weight: 400; }
+    .title em { font-style: italic; color: #e99a70; }
+    .sub { color: #c6b5a4; font-size: 14px; line-height: 1.6; max-width: 52ch; }
+    .label { font: 10px "DM Mono", monospace; letter-spacing: 0.14em; color: #cda98d; text-transform: uppercase; margin: 28px 0 12px; }
+    .profiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .profile {
+      background: #34251d; border: 1px solid #ffffff20; color: #f4eddf; border-radius: 3px;
+      padding: 13px 10px; text-align: left; min-height: 78px; cursor: pointer;
+    }
+    .profile span { display: block; font-size: 20px; margin-bottom: 5px; }
+    .profile b { font-size: 13px; }
+    .profile small { display: block; color: #b9a796; font-size: 11px; margin-top: 3px; line-height: 1.35; }
+    .profile[aria-pressed="true"] { border-color: var(--orange); background: #513322; box-shadow: inset 0 0 0 1px var(--orange); }
+    .left-note { margin-top: 12px; min-height: 18px; color: #e9c2a4; font-size: 13px; }
+    .discount-box { margin-top: 20px; padding: 15px; background: #34251d; border: 1px solid #ffffff25; border-radius: 3px; }
+    .discount-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .discount-head b { font-size: 13px; }
+    .switch { appearance: none; -webkit-appearance: none; width: 42px; height: 24px; border-radius: 20px; background: #76675b; position: relative; cursor: pointer; flex: none; transition: 0.2s; margin: 0; }
+    .switch:checked { background: var(--orange); }
+    .switch:before { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; border-radius: 50%; background: #fff; transition: 0.2s; }
+    .switch:checked:before { transform: translateX(18px); }
+    .discount-control { margin-top: 14px; }
+    .discount-control.off { opacity: 0.38; }
+    .discount-control-label { font: 9px "DM Mono", monospace; letter-spacing: 0.1em; color: #cda98d; text-transform: uppercase; }
+    .quick-picks { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+    .quick-picks button {
+      border: 1px solid #ffffff35; background: transparent; color: #e8dccc;
+      padding: 8px 12px; border-radius: 20px; font: 11px "DM Mono", monospace; cursor: pointer;
+    }
+    .quick-picks button[aria-pressed="true"] { background: var(--orange); color: #26170f; border-color: var(--orange); }
+    .quick-picks button:disabled { cursor: not-allowed; }
+    .discount-help { font-size: 12px; color: #b9a796; margin-top: 9px; line-height: 1.5; }
+    .actions { display: flex; gap: 10px; margin-top: 28px; align-items: center; flex-wrap: wrap; }
+    .btn {
+      border: 0; background: var(--orange); color: #26170f; padding: 14px 20px;
+      font: 700 11px "DM Mono", monospace; letter-spacing: 0.08em; text-transform: uppercase;
+      border-radius: 2px; cursor: pointer;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .ghost { background: transparent; border: 1px solid #ffffff40; color: #e8dccc; }
+    .result .ghost { border-color: #b89a78; color: #4a3428; }
+    .result {
+      display: none; margin-top: 24px; padding: 20px; background: #f4eddf; color: #241912;
+      border-radius: 3px; align-items: center; gap: 22px; flex-wrap: wrap;
+    }
+    .result.show { display: flex; }
+    .qr-frame { width: 196px; height: 196px; background: white; padding: 8px; display: grid; place-items: center; }
+    .qr-frame canvas, .qr-frame img { width: 180px; height: 180px; display: block; }
+    .result-copy { flex: 1; min-width: min(100%, 220px); }
+    .result h2 { font: 34px "Instrument Serif", serif; margin: 4px 0; font-weight: 400; }
+    .result p { font-size: 13px; line-height: 1.5; color: #5c4a3d; }
+    .link { font: 11px "DM Mono", monospace; word-break: break-all; color: #78513c; margin-top: 8px; }
+    .warn { margin-top: 10px; font-size: 13px; color: #6a3d28; }
+    .note { font: 12px / 1.6 "DM Sans", sans-serif; color: #a99581; margin-top: 20px; }
+    .toast { color: #f0b48d; font-size: 13px; min-height: 18px; margin-top: 14px; }
+    .lock-card { max-width: 460px; margin: 10vh auto 0; }
+    .pin-row { display: flex; gap: 8px; margin-top: 22px; }
+    .pin-row input {
+      flex: 1; background: #34251d; border: 1px solid #ffffff30; color: #f4eddf;
+      padding: 14px 14px; border-radius: 3px; font: 18px "DM Mono", monospace; letter-spacing: 0.28em;
+    }
+    .pin-row input:focus { outline: 2px solid var(--orange); border-color: transparent; }
+    .pin-error { min-height: 20px; margin-top: 12px; color: #e99a70; font-size: 14px; }
+    .shake { animation: shake 0.45s ease; }
+    @keyframes shake { 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+    @media (max-width: 720px) {
+      body {
+        padding: 12px;
+        padding-top: calc(12px + env(safe-area-inset-top, 0px));
+        padding-bottom: calc(16px + var(--safe-b));
+      }
+      .top { font-size: 10px; letter-spacing: 0.08em; flex-wrap: wrap; }
+      .title { font-size: clamp(34px, 11vw, 48px); }
+      .card { padding: 18px 14px; margin-top: 14px; }
+      .lock-card { margin-top: 6vh; }
+      .profiles { grid-template-columns: 1fr 1fr; }
+      .profile { min-height: 72px; padding: 12px 10px; }
+      .pin-row { flex-direction: column; }
+      .pin-row input { width: 100%; min-width: 0; letter-spacing: 0.2em; min-height: 52px; }
+      .pin-row .btn, .actions .btn { width: 100%; min-height: 48px; }
+      .actions { gap: 8px; }
+      .result { flex-direction: column; align-items: stretch; padding: 16px; gap: 14px; }
+      .result-copy { min-width: 0; }
+      .qr-frame { width: min(220px, 100%); height: auto; aspect-ratio: 1; margin: 0 auto; }
+      .qr-frame canvas, .qr-frame img { width: 100%; height: auto; }
+      .link { font-size: 12px; line-height: 1.45; }
+    }
+    @media (max-width: 380px) {
+      .profiles { grid-template-columns: 1fr; }
+      .profile { min-height: 64px; }
+      .brand { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top">
+      <div class="brand">
+        <img src="../media/logo.jpg" width="768" height="760" alt="" />
+        OFFSCRIPT / PLAY
+      </div>
+      <span>BOOTH</span>
+    </div>
+
+    <section class="card lock-card" id="lock">
+      <div class="eyebrow">Booth lock</div>
+      <h1 class="title">The pin, <em>then the pour.</em></h1>
+      <p class="sub">This page stays put. The game link does not. Enter the booth pin to make a code for the next person.</p>
+      <form id="pinForm">
+        <div class="pin-row">
+          <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="Booth pin" placeholder="••••••" />
+          <button class="btn" type="submit">Unlock</button>
+        </div>
+      </form>
+      <div class="pin-error" id="pinError" role="status"></div>
+    </section>
+
+    <section class="card" id="app" hidden>
+      <div class="eyebrow">The fortune switchboard</div>
+      <h1 class="title">Set the scene.<br /><em>Send the surprise.</em></h1>
+      <p class="sub">Pick the closest read of who's in front of you. They only see the game. The note at the end is already chosen, and it won't be the one you just handed out.</p>
+      <div class="label">01 / Who's playing?</div>
+      <div class="profiles" id="profiles"></div>
+      <div class="label">02 / A few more, if the first row doesn't fit</div>
+      <div class="profiles" id="more"></div>
+      <div class="left-note" id="leftNote"></div>
+
+      <div class="discount-box">
+        <div class="discount-head">
+          <div>
+            <b>Discount inside the fortune?</b>
+            <div style="font-size:12px;color:#b9a796;margin-top:3px">Printed on the note, after they open the cookie</div>
+          </div>
+          <input class="switch" type="checkbox" id="discountEnabled" aria-label="Add a discount" />
+        </div>
+        <div class="discount-control off" id="discountControl">
+          <div class="discount-control-label">Choose the offer</div>
+          <div class="quick-picks" id="quickPicks">
+            <button type="button" data-percent="10">10%</button>
+            <button type="button" data-percent="15">15%</button>
+            <button type="button" data-percent="20">20%</button>
+            <button type="button" data-percent="25">25%</button>
+            <button type="button" data-percent="30">30%</button>
+            <button type="button" data-percent="35">35%</button>
+            <button type="button" data-percent="40">40%</button>
+            <button type="button" data-percent="45">45%</button>
+            <button type="button" data-percent="50">50%</button>
+          </div>
+        </div>
+        <div class="discount-help">Off, and the fortune is only the note. On, the offer they can show at the counter is printed under it.</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="create" type="button" disabled>Create game QR</button>
+        <button class="btn ghost" id="random" type="button">Quick random</button>
+        <button class="btn ghost" id="lockBtn" type="button">Lock</button>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+
+      <div class="result" id="result">
+        <div class="qr-frame"><canvas id="qr" width="360" height="360" aria-label="QR code for this pour"></canvas></div>
+        <div class="result-copy">
+          <div class="eyebrow" style="color:#9a6548">READY FOR THEM</div>
+          <h2>Let them scan.</h2>
+          <p id="resultCopy"></p>
+          <div class="link" id="gameLink"></div>
+          <p class="warn">Don't open this on their phone yourself. The moment it loads, a refresh ends it.</p>
+          <div class="actions" style="margin-top:14px">
+            <button class="btn" id="copy" type="button">Copy game link</button>
+            <button class="btn ghost" id="next" type="button">Next person</button>
+          </div>
+        </div>
+      </div>
+      <p class="note">Each QR is a different address, warm for 15 minutes, and dead after that phone loads it. Notes in a scene are dealt once before any of them can come around again. Nothing here asks for a name. Saved on this device only — use the same tablet all shift.</p>
+    </section>
+  </main>
+  <script src="lines.js"></script>
+  <script src="qr.js"></script>
+  <script>
+    (function () {
+      const BOOTH_PIN = "280194";
+      const STORE = "os-dealt-v1";
+      const $ = (id) => document.getElementById(id);
+      let scene = null;
+      let discountPercent = 10;
+      let busy = false;
+
+      function pinsMatch(a, b) {
+        if (a.length !== b.length) return false;
+        let m = 0;
+        for (let i = 0; i < a.length; i++) m |= a.charCodeAt(i) ^ b.charCodeAt(i);
+        return m === 0;
+      }
+
+      function attempts() {
+        try { return JSON.parse(sessionStorage.getItem("os-pin-tries") || '{"n":0,"until":0}'); }
+        catch (e) { return { n: 0, until: 0 }; }
+      }
+
+      $("pinForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const state = attempts();
+        const wait = state.until - Date.now();
+        if (wait > 0) {
+          $("pinError").textContent = "Give it " + Math.ceil(wait / 1000) + " seconds, then try the pin again.";
+          return;
+        }
+        if (pinsMatch($("pin").value.trim(), BOOTH_PIN)) {
+          try { sessionStorage.removeItem("os-pin-tries"); } catch (err) {}
+          $("lock").hidden = true;
+          $("app").hidden = false;
+          $("pin").value = "";
+          return;
+        }
+        state.n += 1;
+        if (state.n >= 5) { state.n = 0; state.until = Date.now() + 20000; }
+        try { sessionStorage.setItem("os-pin-tries", JSON.stringify(state)); } catch (err) {}
+        $("pinError").textContent = "That pin doesn't open the booth.";
+        $("lock").classList.remove("shake");
+        void $("lock").offsetWidth;
+        $("lock").classList.add("shake");
+        $("pin").value = "";
+      });
+
+      $("lockBtn").addEventListener("click", () => {
+        $("app").hidden = true;
+        $("lock").hidden = false;
+        $("pin").focus();
+      });
+
+      if (!window.OFFSCRIPT) {
+        $("pinError").textContent = "The booth files didn't load. Keep lines.js next to this page.";
+        return;
+      }
+
+      function buttonFor(item) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "profile";
+        b.dataset.code = item.code;
+        b.setAttribute("aria-pressed", "false");
+        b.innerHTML = "<span></span><b></b><small></small>";
+        b.querySelector("span").textContent = item.mark;
+        b.querySelector("b").textContent = item.name;
+        b.querySelector("small").textContent = item.hint;
+        b.addEventListener("click", () => selectScene(item.code));
+        return b;
+      }
+
+      OFFSCRIPT.scenes.forEach((item) => {
+        $(item.group === "more" ? "more" : "profiles").appendChild(buttonFor(item));
+      });
+
+      function dealtMap() {
+        try { return JSON.parse(localStorage.getItem(STORE) || "{}"); }
+        catch (e) { return {}; }
+      }
+
+      function remaining(code) {
+        const item = OFFSCRIPT.byCode[code];
+        const used = new Set((dealtMap()[code] || []).filter((n) => n >= 0 && n < item.lines.length));
+        const open = [];
+        for (let i = 0; i < item.lines.length; i++) if (!used.has(i)) open.push(i);
+        return { item, open, usedCount: used.size };
+      }
+
+      function selectScene(code) {
+        scene = code;
+        document.querySelectorAll(".profile").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.dataset.code === code));
+        });
+        const { item, open } = remaining(code);
+        $("leftNote").textContent = item.name + " · " + open.length + " unused " + (open.length === 1 ? "note" : "notes");
+        $("create").disabled = false;
+        $("toast").textContent = "Scene set. Make the code when they're ready.";
+      }
+
+      function takeIndex(code) {
+        const map = dealtMap();
+        const { item, open } = remaining(code);
+        let pool = open;
+        let recycled = false;
+        if (!pool.length) {
+          recycled = true;
+          pool = item.lines.map((_, i) => i);
+          map[code] = [];
+        }
+        const index = pool[Math.floor(Math.random() * pool.length)];
+        map[code] = [...(map[code] || []), index];
+        localStorage.setItem(STORE, JSON.stringify(map));
+        return { index, left: item.lines.length - map[code].length, recycled, item };
+      }
+
+      function token() {
+        const bytes = new Uint8Array(12);
+        crypto.getRandomValues(bytes);
+        return [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+
+      function drawQr(canvas, text) {
+        const qr = qrcode(0, "M");
+        qr.addData(text);
+        qr.make();
+        const count = qr.getModuleCount();
+        const margin = 4;
+        const cells = count + margin * 2;
+        const size = canvas.width;
+        const scale = Math.floor(size / cells);
+        const drawn = scale * cells;
+        const origin = Math.floor((size - drawn) / 2);
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, size, size);
+        ctx.fillStyle = "#1a100c";
+        for (let r = 0; r < count; r++) {
+          for (let c = 0; c < count; c++) {
+            if (qr.isDark(r, c)) {
+              ctx.fillRect(origin + (c + margin) * scale, origin + (r + margin) * scale, scale, scale);
+            }
+          }
+        }
+      }
+
+      function syncDiscount() {
+        const on = $("discountEnabled").checked;
+        $("discountControl").classList.toggle("off", !on);
+        $("quickPicks").querySelectorAll("button").forEach((b) => {
+          b.disabled = !on;
+          b.setAttribute("aria-pressed", String(on && Number(b.dataset.percent) === discountPercent));
+        });
+      }
+
+      $("discountEnabled").addEventListener("change", syncDiscount);
+      $("quickPicks").querySelectorAll("button").forEach((b) => {
+        b.addEventListener("click", () => {
+          discountPercent = Number(b.dataset.percent);
+          syncDiscount();
+        });
+      });
+      syncDiscount();
+
+      function create(code) {
+        if (busy) return;
+        if (!code || !OFFSCRIPT.byCode[code]) {
+          $("toast").textContent = "Pick who's playing first.";
+          return;
+        }
+        busy = true;
+        setTimeout(() => { busy = false; }, 700);
+        selectScene(code);
+        const deal = takeIndex(code);
+        const enabled = $("discountEnabled").checked;
+        const percent = enabled ? discountPercent : 0;
+        const exp = Date.now() + 15 * 60 * 1000;
+        const body = ["1", code, String(deal.index), enabled ? "1" : "0", String(percent), token(), String(exp)].join(".");
+        const game = new URL("index.html", location.href);
+        game.search = "?s=" + body + "." + OFFSCRIPT.sign(body);
+        const url = game.href;
+        $("gameLink").textContent = url;
+        let qrOk = true;
+        try { drawQr($("qr"), url); }
+        catch (e) { qrOk = false; }
+        const recycle = deal.recycled
+          ? " Every note in this scene has already gone out once, so this one starts the list over. If that group is still nearby, pick a different scene."
+          : " " + deal.left + " unused " + (deal.left === 1 ? "note" : "notes") + " left in " + deal.item.name + " before one can repeat.";
+        $("resultCopy").textContent = "One game, one phone, fifteen minutes." + recycle;
+        $("result").classList.add("show");
+        $("toast").textContent = !qrOk
+          ? "The code is ready, but the QR picture failed. Use the link."
+          : (deal.recycled ? "List started over for this scene." : "Code ready. Let them scan.");
+        $("leftNote").textContent = deal.item.name + " · " + deal.left + " unused " + (deal.left === 1 ? "note" : "notes");
+      }
+
+      $("create").addEventListener("click", () => create(scene));
+      $("random").addEventListener("click", () => {
+        const all = OFFSCRIPT.scenes;
+        create(all[Math.floor(Math.random() * all.length)].code);
+      });
+      $("copy").addEventListener("click", async () => {
+        const url = $("gameLink").textContent;
+        try {
+          await navigator.clipboard.writeText(url);
+          $("toast").textContent = "Link copied. Still better to let them scan.";
+        } catch (e) {
+          $("toast").textContent = "Select the link above and copy it.";
+        }
+      });
+      $("next").addEventListener("click", () => {
+        $("result").classList.remove("show");
+        const name = scene ? OFFSCRIPT.byCode[scene].name : "nothing";
+        $("toast").textContent = "Ready for the next person. Scene is still " + name + ".";
+      });
+    })();
+  </script>
+</body>
+</html>

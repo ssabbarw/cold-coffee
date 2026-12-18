@@ -29,6 +29,11 @@
     .story-btn.ghost { background: transparent; color: #e8c39a; border: 1px solid rgba(232, 195, 154, 0.45); }
     .story-btn:disabled { opacity: 0.6; }
     .story-btn[hidden] { display: none; }
+    .story-blur { margin-top: 14px; }
+    .story-blur[hidden] { display: none; }
+    .story-blur span { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 800; margin-bottom: 8px; }
+    .story-blur small { color: #e8c39a; font: 600 10px "JetBrains Mono", monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+    .story-blur input { width: 100%; accent-color: #e8c39a; }
     .story-note { margin-top: 10px; color: rgba(251, 244, 236, 0.62); font-size: 12px; font-weight: 600; }
     .story-file { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   `;
@@ -62,11 +67,14 @@
     return lines;
   }
 
-  function drawCover(ctx, img) {
-    const scale = Math.max(W / img.width, H / img.height);
+  function drawCover(ctx, img, blurPx) {
+    const pad = blurPx * 3;
+    const scale = Math.max((W + pad * 2) / img.width, (H + pad * 2) / img.height);
     const dw = img.width * scale;
     const dh = img.height * scale;
+    if (blurPx > 0) ctx.filter = `blur(${blurPx}px)`;
     ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    ctx.filter = "none";
   }
 
   function loadImage(url, cors) {
@@ -79,7 +87,7 @@
     });
   }
 
-  function paintBackdrop(ctx, image, tone) {
+  function paintBackdrop(ctx, image, tone, blurPx) {
     const tones = {
       Classic: ["#2a160e", "#6b3a1f", "#e8c39a"],
       Chocolate: ["#160c09", "#4a2614", "#b98768"],
@@ -103,8 +111,12 @@
     ctx.globalAlpha = 1;
     if (!image) return;
     ctx.save();
-    drawCover(ctx, image);
+    drawCover(ctx, image, blurPx);
     ctx.restore();
+    if (blurPx > 0) {
+      ctx.fillStyle = `rgba(0,0,0,${0.16 + blurPx / 80})`;
+      ctx.fillRect(0, 0, W, H);
+    }
   }
 
   function paintWash(ctx, hasPhoto) {
@@ -227,6 +239,10 @@
           </label>
           <button class="story-btn ghost" type="button" data-clear hidden>Use original</button>
         </div>
+        <label class="story-blur" data-blur-wrap hidden>
+          <span>Black blur <small data-blur-value>Soft</small></span>
+          <input type="range" min="0" max="28" value="12" data-blur aria-label="Black blur" />
+        </label>
         <p class="story-note">Your photo stays on this phone.</p>
       </div>`;
 
@@ -235,6 +251,9 @@
     const shareBtn = container.querySelector("[data-share]");
     const fileInput = container.querySelector("[data-file]");
     const clearBtn = container.querySelector("[data-clear]");
+    const blurWrap = container.querySelector("[data-blur-wrap]");
+    const blurInput = container.querySelector("[data-blur]");
+    const blurValue = container.querySelector("[data-blur-value]");
 
     let story = { kicker: "", title: "", body: "", foot: "", tone: "Default" };
     let logo = null;
@@ -243,6 +262,20 @@
     let userUrl = "";
     let userImage = null;
     let fontsReady = null;
+    let blurAmount = 12;
+
+    const blurLabel = (amount) => {
+      if (amount <= 0) return "Off";
+      if (amount < 14) return "Soft";
+      if (amount < 22) return "Medium";
+      return "Strong";
+    };
+
+    const syncBlur = () => {
+      const on = Boolean(userImage);
+      blurWrap.hidden = !on;
+      blurValue.textContent = blurLabel(on ? blurAmount : 0);
+    };
 
     const ensureFonts = () => {
       if (!fontsReady) {
@@ -255,7 +288,8 @@
 
     const draw = () => {
       const photo = userImage || defaultImage;
-      paintBackdrop(ctx, photo, story.tone);
+      const blur = userImage ? blurAmount : 0;
+      paintBackdrop(ctx, photo, story.tone, blur);
       paintWash(ctx, Boolean(photo));
       paintCopy(ctx, story);
       paintLogo(ctx, logo);
@@ -289,6 +323,7 @@
         userUrl = url;
         userImage = img;
         clearBtn.hidden = false;
+        syncBlur();
         draw();
       }).catch(() => {
         URL.revokeObjectURL(url);
@@ -301,6 +336,13 @@
       userUrl = "";
       userImage = null;
       clearBtn.hidden = true;
+      syncBlur();
+      draw();
+    });
+
+    blurInput.addEventListener("input", () => {
+      blurAmount = Number(blurInput.value);
+      syncBlur();
       draw();
     });
 
