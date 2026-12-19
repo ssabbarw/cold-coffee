@@ -474,11 +474,55 @@
     footer p { margin-top: 6px; font-size: 12px; color: var(--muted); }
 
     .label-widget { margin-top: 28px; }
-    .label-widget .card {
-      background: linear-gradient(165deg, rgba(232, 195, 154, 0.16), rgba(255, 240, 225, 0.03));
-      border-color: rgba(232, 195, 154, 0.28);
+    .label-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 112px;
+      column-gap: 8px;
+      align-items: center;
+    }
+    .label-body > :not(.mini-bottle) { grid-column: 1; }
+    .label-widget h2 { font-size: clamp(28px, 7vw, 36px); }
+    .label-widget .label-copy { margin-top: 12px; }
+    .label-widget .label-copy p { color: rgba(20, 11, 7, 0.72); }
+    .mini-bottle {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+      width: 112px;
+      margin: 0;
+      filter: drop-shadow(0 16px 16px rgba(20, 11, 7, 0.28));
+    }
+    .mini-bottle svg { display: block; width: 100%; height: auto; }
+    @media (max-width: 380px) {
+      .label-body { grid-template-columns: minmax(0, 1fr) 92px; }
+      .mini-bottle { width: 92px; }
     }
     .label-widget .size-row { margin: 16px 0 14px; }
+    .label-widget .size-row span {
+      background: rgba(20, 11, 7, 0.08);
+      color: var(--espresso);
+    }
+    .label-widget .label-actions {
+      position: relative; z-index: 1;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .label-widget .label-actions a {
+      min-height: 56px;
+      border-radius: 16px;
+      font-size: clamp(14px, 3.8vw, 16px);
+      letter-spacing: -0.02em;
+    }
+    .label-widget .label-actions .call {
+      background: var(--espresso);
+      color: var(--crema-2);
+      box-shadow: 0 14px 28px -16px rgba(20, 11, 7, 0.9);
+    }
+    .label-widget .label-actions .mail {
+      background: transparent;
+      color: var(--espresso);
+      border: 1.5px solid rgba(20, 11, 7, 0.85);
+    }
 
     .toast {
       position: fixed; left: 50%; top: calc(18px + env(safe-area-inset-top, 0px)); z-index: 40;
@@ -839,21 +883,44 @@
 
 
       <aside class="label-widget" id="whitelabel" aria-labelledby="label-title">
-        <article class="card">
-          <div class="card-head">
-            <span class="tag">White label</span>
-            <span class="card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13l-7 7-9-9V4h7z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>
-            </span>
-          </div>
-          <h2 id="label-title">Your brand, <em>our bottle</em></h2>
-          <div class="label-copy">
-            <p>We offer white labelling for our premium glass bottle range, in a 280 ml size. Your name on the glass. Our cold coffee inside.</p>
-            <p>Interested in launching your own beverage brand? Connect with us to explore the possibilities and know more about our white labelling solutions.</p>
-          </div>
-          <div class="size-row" aria-label="Bottle range">
-            <span>Premium glass</span>
-            <span>280 ml</span>
+        <article class="card play-card">
+          <div class="label-body">
+            <h2 id="label-title">Interested in launching <em>your own brand?</em></h2>
+            <div class="label-copy">
+              <p>We offer white labelling for our premium glass bottle range, in a 280 ml size. Your name on the glass. Our cold coffee inside.</p>
+            </div>
+            <div class="size-row" aria-label="Bottle range">
+              <span>Premium glass</span>
+              <span>280 ml</span>
+            </div>
+            <figure class="mini-bottle">
+              <svg viewBox="0 0 200 440" role="img" aria-label="Bottle with space for your logo">
+                <defs>
+                  <clipPath id="wl-clip">
+                    <path d="M68 44H132V64C132 76 136 84 142 94C164 128 180 146 180 186V402C180 422 166 434 146 434H54C34 434 20 422 20 402V186C20 146 36 128 58 94C64 84 68 76 68 64Z" />
+                  </clipPath>
+                  <linearGradient id="wl-coffee" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#f3dcba" />
+                    <stop offset="1" stop-color="#c49255" />
+                  </linearGradient>
+                  <linearGradient id="wl-cap" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#141414" />
+                    <stop offset="0.45" stop-color="#3a3a3a" />
+                    <stop offset="1" stop-color="#0c0c0c" />
+                  </linearGradient>
+                </defs>
+                <g clip-path="url(#wl-clip)">
+                  <rect x="0" y="78" width="200" height="370" fill="url(#wl-coffee)" />
+                  <rect x="32" y="160" width="9" height="230" rx="4.5" fill="#fff" opacity="0.38" />
+                </g>
+                <path d="M68 44H132V64C132 76 136 84 142 94C164 128 180 146 180 186V402C180 422 166 434 146 434H54C34 434 20 422 20 402V186C20 146 36 128 58 94C64 84 68 76 68 64Z" fill="none" stroke="#140b07" stroke-width="3" />
+                <rect x="44" y="198" width="112" height="108" rx="16" fill="#fffaf4" stroke="#140b07" stroke-width="2.5" />
+                <text x="100" y="248" text-anchor="middle" font-family="Manrope, sans-serif" font-size="26" font-weight="800" fill="#140b07">Your</text>
+                <text x="100" y="278" text-anchor="middle" font-family="Manrope, sans-serif" font-size="26" font-weight="800" fill="#140b07">logo</text>
+                <rect x="60" y="6" width="80" height="42" rx="9" fill="url(#wl-cap)" />
+                <rect x="66" y="10" width="68" height="4" rx="2" fill="#fff" opacity="0.16" />
+              </svg>
+            </figure>
           </div>
           <div class="label-actions">
             <a class="call" href="tel:+918800098315">
@@ -1031,7 +1098,8 @@
       if (best) setActive(best[0]);
     }, { rootMargin: "-45% 0px -50% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] });
     document.querySelectorAll("main section").forEach((s) => spy.observe(s));
-    placePill((location.hash || "#about").slice(1), false);
+    const start = (location.hash || "#about").slice(1);
+    placePill(start === "whitelabel" ? "support" : start, false);
     window.addEventListener("resize", () => {
       const current = document.querySelector(".nav a.active");
       if (current) placePill(current.getAttribute("href").slice(1), false);
