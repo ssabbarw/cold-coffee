@@ -56,7 +56,6 @@
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
-      padding-bottom: calc(96px + var(--safe-b));
     }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
@@ -231,7 +230,7 @@
     }
 
     /* Cards */
-    section { scroll-margin-top: 78px; scroll-margin-bottom: 110px; padding-top: 22px; }
+    section { scroll-margin-top: 78px; scroll-margin-bottom: 24px; padding-top: 22px; }
     .card {
       position: relative; border-radius: var(--r-lg); padding: 22px;
       background: linear-gradient(160deg, rgba(255,240,225,0.075), rgba(255,240,225,0.02));
@@ -277,6 +276,39 @@
       font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400;
       font-size: 26px; line-height: 1.2; color: var(--crema-2); letter-spacing: -0.015em;
     }
+
+    .play-card {
+      background: linear-gradient(165deg, #fffaf4 0%, #f3dcc0 100%);
+      border-color: transparent;
+      color: var(--espresso);
+      box-shadow: 0 28px 50px -24px rgba(0, 0, 0, 0.72);
+    }
+    .play-card::before {
+      background: radial-gradient(420px circle at var(--mx, 80%) var(--my, 0%), rgba(255,255,255,0.7), transparent 46%);
+    }
+    .play-card .tag { color: #7a5434; }
+    .play-card .tag .n { background: rgba(20, 11, 7, 0.08); color: var(--espresso); }
+    .play-card .card-icon {
+      background: rgba(20, 11, 7, 0.06);
+      border-color: rgba(20, 11, 7, 0.08);
+      color: var(--espresso);
+    }
+    .play-card h2,
+    .play-card h2 em { color: var(--espresso); }
+    .play-lead {
+      margin-top: 14px; max-width: 34ch;
+      color: rgba(20, 11, 7, 0.72); font-size: 15.5px; line-height: 1.55;
+    }
+    .play-go {
+      position: relative; z-index: 1;
+      width: 100%; margin-top: 20px; min-height: 56px; padding: 14px 16px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      font-weight: 800; font-size: clamp(14px, 3.8vw, 16px); letter-spacing: -0.02em; text-align: center;
+      background: var(--espresso); color: var(--crema-2);
+      box-shadow: 0 14px 28px -16px rgba(20, 11, 7, 0.9);
+    }
+    .play-go:active { transform: scale(0.98); }
+    .play-go svg { width: 16px; height: 16px; flex-shrink: 0; }
 
 
     .highlights { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
@@ -437,99 +469,16 @@
       font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
     }
 
-    footer { padding: 34px 0 10px; text-align: center; }
+    footer { padding: 34px 0 calc(18px + var(--safe-b)); text-align: center; }
     footer .brand-line { font-family: "Instrument Serif", serif; font-size: 28px; font-style: italic; color: var(--crema); }
     footer p { margin-top: 6px; font-size: 12px; color: var(--muted); }
 
-    /* OFFSCRIPT Lab entry */
-    .lab-bar {
-      position: fixed; left: 50%; bottom: calc(14px + var(--safe-b)); z-index: 30;
-      transform: translateX(-50%) translateY(140%);
-      width: calc(100% - 28px); max-width: 480px;
-      min-height: 64px; padding: 10px 14px 10px 10px; border-radius: 22px;
-      display: flex; align-items: center; gap: 12px; text-align: left;
-      background: rgba(34, 20, 13, 0.78); border: 1px solid var(--glass-line);
-      backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4);
-      box-shadow: 0 20px 50px -10px rgba(0,0,0,0.7);
-      transition: transform 0.6s var(--ease);
+    .label-widget { margin-top: 28px; }
+    .label-widget .card {
+      background: linear-gradient(165deg, rgba(232, 195, 154, 0.16), rgba(255, 240, 225, 0.03));
+      border-color: rgba(232, 195, 154, 0.28);
     }
-    .lab-bar.show { transform: translateX(-50%) translateY(0); }
-    .lab-bar:active { transform: translateX(-50%) translateY(0) scale(0.985); }
-    body.sheet-open .lab-bar { transform: translateX(-50%) translateY(140%); }
-    .lab-mark {
-      width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0;
-      display: grid; place-items: center;
-      background: linear-gradient(140deg, var(--crema-2), var(--crema)); color: var(--espresso);
-      font-family: "Instrument Serif", serif; font-style: italic; font-size: 24px; line-height: 1;
-    }
-    .lab-mark svg { width: 22px; height: 22px; }
-    .lab-copy { display: flex; flex-direction: column; min-width: 0; }
-    .lab-copy small {
-      font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 600;
-      letter-spacing: 0.14em; text-transform: uppercase; color: var(--crema);
-    }
-    .lab-copy b { font-size: 16px; letter-spacing: -0.02em; }
-    .lab-go {
-      margin-left: auto; width: 34px; height: 34px; border-radius: 12px; flex-shrink: 0;
-      display: grid; place-items: center; background: rgba(255,240,225,0.08); color: var(--crema);
-    }
-    .lab-go svg { width: 16px; height: 16px; }
-
-    .sheet-root { position: fixed; inset: 0; z-index: 50; }
-    .sheet-root[hidden] { display: none; }
-    .sheet-scrim {
-      position: absolute; inset: 0; border: 0; padding: 0;
-      background: rgba(8, 4, 2, 0.66); opacity: 0; transition: opacity 0.35s var(--ease);
-    }
-    .sheet {
-      position: absolute; left: 50%; bottom: 0; width: min(100%, 520px);
-      transform: translateX(-50%) translateY(110%);
-      max-height: min(88vh, 640px); overflow: auto;
-      padding: 10px 18px calc(22px + var(--safe-b));
-      border-radius: 28px 28px 0 0;
-      background: linear-gradient(180deg, #2a1b13 0%, #1a100b 40%, #140b07 100%);
-      border: 1px solid var(--glass-line); border-bottom: 0;
-      box-shadow: 0 -24px 60px rgba(0,0,0,0.45);
-      transition: transform 0.45s var(--ease);
-    }
-    .sheet-root.open .sheet-scrim { opacity: 1; }
-    .sheet-root.open .sheet { transform: translateX(-50%) translateY(0); }
-    body.sheet-open { overflow: hidden; }
-    .sheet-handle {
-      width: 42px; height: 4px; border-radius: 999px; margin: 4px auto 16px;
-      background: rgba(251, 244, 236, 0.22);
-    }
-    .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .sheet h2 {
-      font-family: "Instrument Serif", serif; font-weight: 400;
-      font-size: clamp(34px, 9vw, 46px); line-height: 0.95; letter-spacing: -0.03em; margin-top: 8px;
-    }
-    .sheet h2 em { color: var(--crema); }
-    .sheet-lead { margin: 10px 0 18px; color: var(--muted); font-size: 14px; max-width: 36ch; }
-    .sheet-close {
-      width: 36px; height: 36px; border-radius: 12px; flex-shrink: 0; margin-top: 4px;
-      display: grid; place-items: center; background: rgba(255,240,225,0.08); color: var(--text);
-    }
-    .sheet-close svg { width: 16px; height: 16px; }
-    .sheet-option {
-      display: flex; align-items: center; gap: 12px; width: 100%;
-      padding: 14px; margin-top: 10px; border-radius: 18px; text-align: left;
-      background: rgba(255, 240, 225, 0.05); border: 1px solid var(--glass-line);
-    }
-    .sheet-option:active { transform: scale(0.985); }
-    .sheet-no {
-      width: 42px; height: 42px; border-radius: 14px; flex-shrink: 0;
-      display: grid; place-items: center;
-      font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 600; color: var(--espresso);
-      background: linear-gradient(140deg, var(--crema-2), var(--crema));
-    }
-    .sheet-option:nth-of-type(2) .sheet-no { background: rgba(139, 227, 196, 0.9); }
-    .sheet-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-    .sheet-copy b { font-size: 15px; letter-spacing: -0.02em; line-height: 1.25; }
-    .sheet-copy b em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; color: var(--crema); }
-    .sheet-copy small { color: var(--muted); font-size: 12px; font-weight: 600; line-height: 1.4; }
-    .sheet-arrow { margin-left: auto; color: var(--crema); flex-shrink: 0; }
-    .sheet-arrow svg { width: 18px; height: 18px; display: block; }
+    .label-widget .size-row { margin: 16px 0 14px; }
 
     .toast {
       position: fixed; left: 50%; top: calc(18px + env(safe-area-inset-top, 0px)); z-index: 40;
@@ -563,7 +512,6 @@
     }
 
     /* Desktop: split layout */    @media (min-width: 980px) {
-      body { padding-bottom: calc(96px + var(--safe-b)); }
       .shell { max-width: 1180px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 500px); gap: clamp(28px, 4vw, 72px); padding: 0 clamp(24px, 3vw, 48px); }
       .left, .right { min-width: 0; }
       .left { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; padding-bottom: 30px; }
@@ -704,10 +652,10 @@
         <nav class="nav" aria-label="Sections">
           <span class="pill" aria-hidden="true"></span>
           <a href="#about" class="active">About</a>
+          <a href="#play">Play</a>
           <a href="#highlights">Highlights</a>
           <a href="#licence">Licence</a>
           <a href="#batch">Batch</a>
-          <a href="#whitelabel">Label</a>
           <a href="#support">Support</a>
         </nav>
       </div>
@@ -734,10 +682,27 @@
         </article>
       </section>
 
+      <section id="play" aria-labelledby="play-title">
+        <article class="card play-card">
+          <div class="card-head">
+            <span class="tag"><span class="n">02</span>Play</span>
+            <span class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.2 4.2L17.5 8.5 13.2 9.7 12 14l-1.2-4.3L6.5 8.5l4.3-1.3z"/><path d="M18 14.5l.6 2 2 .6-2 .6-.6 2-.6-2-2-.6 2-.6z"/></svg>
+            </span>
+          </div>
+          <h2 id="play-title">What's your coffee <em>alter ego?</em></h2>
+          <p class="play-lead">Six oddly specific moments. One very particular version of you.</p>
+          <a class="play-go" href="lab/alter-ego/">
+            Find your coffee alter ego
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+        </article>
+      </section>
+
       <section id="highlights" aria-labelledby="highlights-title">
         <article class="card">
           <div class="card-head">
-            <span class="tag"><span class="n">02</span>Highlights</span>
+            <span class="tag"><span class="n">03</span>Highlights</span>
             <span class="card-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.6 4.7L18 9.2l-3.6 2.8L15.6 17 12 14.6 8.4 17l1.2-5L6 9.2l4.4-1.5z"/></svg>
             </span>
@@ -767,7 +732,7 @@
       <section id="licence" aria-labelledby="licence-title">
         <article class="card">
           <div class="card-head">
-            <span class="tag"><span class="n">03</span>Compliance</span>
+            <span class="tag"><span class="n">04</span>Compliance</span>
             <span class="card-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
             </span>
@@ -798,7 +763,7 @@
       <section id="batch" aria-labelledby="batch-title">
         <article class="card">
           <div class="card-head">
-            <span class="tag"><span class="n">04</span>Batch &amp; Packaging</span>
+            <span class="tag"><span class="n">05</span>Batch &amp; Packaging</span>
             <span class="card-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></svg>
             </span>
@@ -819,35 +784,6 @@
         </article>
       </section>
 
-      <section id="whitelabel" aria-labelledby="label-title">
-        <article class="card">
-          <div class="card-head">
-            <span class="tag"><span class="n">05</span>White label</span>
-            <span class="card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13l-7 7-9-9V4h7z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>
-            </span>
-          </div>
-          <h2 id="label-title">Your brand, <em>our bottle</em></h2>
-          <div class="label-copy">
-            <p>We offer white labelling for our premium glass bottle range, in a 280 ml size. Your name on the glass. Our cold coffee inside.</p>
-            <p>Interested in launching your own beverage brand? Connect with us to explore the possibilities and know more about our white labelling solutions.</p>
-          </div>
-          <div class="size-row" aria-label="Bottle range">
-            <span>Premium glass</span>
-            <span>280 ml</span>
-          </div>
-          <div class="label-actions">
-            <a class="call" href="tel:+918800098315">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-              Call us
-            </a>
-            <a class="mail" href="mailto:care@aeracafe.com">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 7l-10 6L2 7"/></svg>
-              Email
-            </a>
-          </div>
-        </article>
-      </section>
 
       <section id="support" aria-labelledby="support-title">
         <article class="card">
@@ -901,6 +837,37 @@
         </article>
       </section>
 
+
+      <aside class="label-widget" id="whitelabel" aria-labelledby="label-title">
+        <article class="card">
+          <div class="card-head">
+            <span class="tag">White label</span>
+            <span class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13l-7 7-9-9V4h7z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg>
+            </span>
+          </div>
+          <h2 id="label-title">Your brand, <em>our bottle</em></h2>
+          <div class="label-copy">
+            <p>We offer white labelling for our premium glass bottle range, in a 280 ml size. Your name on the glass. Our cold coffee inside.</p>
+            <p>Interested in launching your own beverage brand? Connect with us to explore the possibilities and know more about our white labelling solutions.</p>
+          </div>
+          <div class="size-row" aria-label="Bottle range">
+            <span>Premium glass</span>
+            <span>280 ml</span>
+          </div>
+          <div class="label-actions">
+            <a class="call" href="tel:+918800098315">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+              Call us
+            </a>
+            <a class="mail" href="mailto:care@aeracafe.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 7l-10 6L2 7"/></svg>
+              Email
+            </a>
+          </div>
+        </article>
+      </aside>
+
       <footer>
         <div class="brand-line">Stay chilled.</div>
         <p>© Go OFFSCRIPT</p>
@@ -908,51 +875,6 @@
     </main>
   </div>
 
-  <button class="lab-bar" type="button" id="lab-open" aria-haspopup="dialog" aria-expanded="false" aria-controls="lab-sheet">
-    <span class="lab-mark" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l1.2 4.2L17.5 8.5 13.2 9.7 12 14l-1.2-4.3L6.5 8.5l4.3-1.3z"/><path d="M18 14.5l.6 2 2 .6-2 .6-.6 2-.6-2-2-.6 2-.6z"/></svg>
-    </span>
-    <span class="lab-copy">
-      <small>Play it your way</small>
-      <b>OFFSCRIPT Lab</b>
-    </span>
-    <span class="lab-go" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/></svg>
-    </span>
-  </button>
-
-  <div class="sheet-root" id="lab-root" hidden>
-    <button class="sheet-scrim" type="button" id="lab-scrim" aria-label="Close OFFSCRIPT Lab"></button>
-    <div class="sheet" id="lab-sheet" role="dialog" aria-modal="true" aria-labelledby="lab-title">
-      <div class="sheet-handle" aria-hidden="true"></div>
-      <div class="sheet-head">
-        <div>
-          <span class="eyebrow">Play it your way</span>
-          <h2 id="lab-title">The OFFSCRIPT <em>Lab.</em></h2>
-        </div>
-        <button class="sheet-close" type="button" id="lab-close" aria-label="Close">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-      </div>
-      <p class="sheet-lead">Two ways to take a break from the expected. Pick one and play it on its own page.</p>
-      <a class="sheet-option" href="lab/alter-ego/">
-        <span class="sheet-no">01</span>
-        <span class="sheet-copy">
-          <b>What's your coffee <em>alter ego?</em></b>
-          <small>Six oddly specific moments. One very particular version of you.</small>
-        </span>
-        <span class="sheet-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
-      </a>
-      <a class="sheet-option" href="lab/studio/">
-        <span class="sheet-no">02</span>
-        <span class="sheet-copy">
-          <b>Make it <em>your kind of cold.</em></b>
-          <small>Build a drink that plays by your rules.</small>
-        </span>
-        <span class="sheet-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
-      </a>
-    </div>
-  </div>
 
   <div class="toast" role="status" aria-live="polite">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
@@ -1028,12 +950,28 @@
     }
 
     const bottleWrap = document.querySelector(".bottle-wrap");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hapticSwitch = document.createElement("input");
+    hapticSwitch.type = "checkbox";
+    hapticSwitch.setAttribute("switch", "");
+    hapticSwitch.setAttribute("aria-hidden", "true");
+    hapticSwitch.tabIndex = -1;
+    hapticSwitch.style.cssText = "position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none";
+    document.body.appendChild(hapticSwitch);
+    const tick = () => {
+      if (reduceMotion) return;
+      if (typeof navigator.vibrate === "function") {
+        navigator.vibrate(12);
+        return;
+      }
+      try { hapticSwitch.click(); } catch (e) {}
+    };
     const shake = () => {
       bottleWrap.classList.remove("shake");
       void bottleWrap.offsetWidth;
       bottleWrap.classList.add("shake");
       for (let i = 0; i < 14; i++) addBubble(rand(0, 0.4).toFixed(2), true);
-      if (navigator.vibrate) navigator.vibrate([10, 40, 10]);
+      tick();
     };
     bottleWrap.addEventListener("click", shake);
     bottleWrap.addEventListener("keydown", (e) => {
@@ -1083,9 +1021,15 @@
     };
     navBar.addEventListener("scroll", updateNavFade, { passive: true });
     const setActive = (id) => placePill(id, true);
+    const visible = new Map();
     const spy = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
-    }, { rootMargin: "-45% 0px -50% 0px" });
+      entries.forEach((e) => {
+        if (e.isIntersecting) visible.set(e.target.id, e.intersectionRatio);
+        else visible.delete(e.target.id);
+      });
+      const best = [...visible.entries()].sort((a, b) => b[1] - a[1])[0];
+      if (best) setActive(best[0]);
+    }, { rootMargin: "-45% 0px -50% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] });
     document.querySelectorAll("main section").forEach((s) => spy.observe(s));
     placePill((location.hash || "#about").slice(1), false);
     window.addEventListener("resize", () => {
@@ -1093,43 +1037,12 @@
       if (current) placePill(current.getAttribute("href").slice(1), false);
     });
 
-    const labBar = document.querySelector(".lab-bar");
     const nav = document.querySelector(".nav-wrap");
     const onScroll = () => {
-      const top = nav.getBoundingClientRect().top;
-      labBar.classList.toggle("show", top < 80);
-      nav.classList.toggle("stuck", top <= 0);
+      nav.classList.toggle("stuck", nav.getBoundingClientRect().top <= 0);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
-
-    const labRoot = document.getElementById("lab-root");
-    const labOpen = document.getElementById("lab-open");
-    const labClose = document.getElementById("lab-close");
-    let labTimer;
-    const openLab = () => {
-      clearTimeout(labTimer);
-      labRoot.hidden = false;
-      labOpen.setAttribute("aria-expanded", "true");
-      requestAnimationFrame(() => {
-        labRoot.classList.add("open");
-        document.body.classList.add("sheet-open");
-        labClose.focus();
-      });
-    };
-    const closeLab = () => {
-      labRoot.classList.remove("open");
-      document.body.classList.remove("sheet-open");
-      labOpen.setAttribute("aria-expanded", "false");
-      labTimer = setTimeout(() => { labRoot.hidden = true; }, 360);
-      labOpen.focus();
-    };
-    labOpen.addEventListener("click", openLab);
-    labClose.addEventListener("click", closeLab);
-    document.getElementById("lab-scrim").addEventListener("click", closeLab);
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !labRoot.hidden) closeLab();
-    });
 
     const toast = document.querySelector(".toast");
     let toastTimer;
