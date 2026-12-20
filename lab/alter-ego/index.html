@@ -98,7 +98,32 @@
       font-weight: 800; font-size: 14px;
     }
     .play-btn.secondary { background: transparent; color: var(--crema); border: 1px solid rgba(232, 195, 154, 0.45); }
+    a.play-btn { text-decoration: none; }
     .play-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .insta-card {
+      display: flex; align-items: center; gap: 14px; margin-top: 18px; padding: 14px;
+      border-radius: 18px; background: rgba(20, 11, 7, 0.45); border: 1px solid var(--glass-line);
+    }
+    .insta-card .ci {
+      width: 46px; height: 46px; flex-shrink: 0; border-radius: 15px;
+      display: grid; place-items: center; background: rgba(255, 92, 122, 0.12); color: #ff5c7a;
+    }
+    .insta-card .ci svg { width: 20px; height: 20px; }
+    .insta-card .txt { flex: 1; min-width: 0; }
+    .insta-card small {
+      display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .insta-card b {
+      display: block; margin-top: 2px; font-size: 14.5px; font-weight: 700;
+      letter-spacing: -0.01em; overflow-wrap: anywhere;
+    }
+    .insta-card .go {
+      width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%;
+      display: grid; place-items: center; background: rgba(255, 240, 225, 0.06); color: var(--muted);
+    }
+    .insta-card .go svg { width: 16px; height: 16px; }
+    .insta-card:active { transform: scale(0.98); }
     .quiz-meta { display: flex; justify-content: space-between; color: var(--muted); font: 600 10px "JetBrains Mono", monospace; letter-spacing: 0.08em; }
     .quiz-progress { height: 3px; background: rgba(255,255,255,0.12); border-radius: 99px; margin: 12px 0 18px; overflow: hidden; }
     .quiz-progress span { display: block; height: 100%; width: 0; background: var(--crema); transition: width 0.35s var(--ease); }
@@ -121,13 +146,15 @@
     .result-name { font-family: "Instrument Serif", serif; font-size: 40px; line-height: 1; color: var(--crema); margin: 18px 0 8px; }
     .result-desc { color: var(--muted); font-size: 14px; line-height: 1.6; }
     .result-match {
-      display: inline-block; margin-top: 14px; padding: 8px 12px; border-radius: 999px;
+      display: inline-block; max-width: 100%; margin-top: 14px; padding: 7px clamp(8px, 2.5vw, 12px); border-radius: 999px;
       border: 1px solid rgba(139, 227, 196, 0.35); color: var(--mint);
-      font: 700 11px "JetBrains Mono", monospace; letter-spacing: 0.06em; text-transform: uppercase;
+      font: 700 clamp(7.5px, 2.35vw, 10.5px) "JetBrains Mono", monospace;
+      letter-spacing: clamp(0.01em, 0.15vw, 0.05em); text-transform: uppercase;
+      white-space: nowrap;
     }
     .also { display: block; margin-top: 22px; color: var(--muted); font-size: 13px; font-weight: 700; }
     .also b { color: var(--crema); }
-    .credit { margin-top: auto; padding-top: 28px; text-align: center; font-size: 11px; letter-spacing: 0.04em; color: var(--muted); }
+    .credit { margin-top: auto; padding-top: 36px; text-align: center; font-size: 11px; letter-spacing: 0.04em; color: var(--muted); }
     .credit a { color: var(--crema); text-decoration: underline; text-underline-offset: 2px; }
     .toast {
       position: fixed; left: 50%; top: calc(18px + env(safe-area-inset-top, 0px)); z-index: 40;
@@ -270,6 +297,12 @@
       match.textContent = `Your OFFSCRIPT match · ${persona[2]}`;
       const actions = document.createElement("div");
       actions.className = "play-actions";
+      const follow = document.createElement("a");
+      follow.className = "insta-card";
+      follow.href = "https://www.instagram.com/go_offscript.business/";
+      follow.target = "_blank";
+      follow.rel = "noopener noreferrer";
+      follow.innerHTML = '<span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg></span><span class="txt"><small>Instagram</small><b>@go_offscript.business</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>';
       const again = document.createElement("button");
       again.type = "button";
       again.className = "play-btn secondary";
@@ -283,12 +316,12 @@
         render();
       });
       actions.append(again);
-      result.append(art, name, desc, match, actions);
+      result.append(art, name, desc, match, follow, actions);
       storyCard.set({
         kicker: "Your coffee alter ego",
         title: persona[0],
         body: persona[1],
-        foot: persona[2],
+        foot: `Your OFFSCRIPT match · ${persona[2]}`,
         imageUrl: `https://images.unsplash.com/${persona[3]}?auto=format&fit=crop&w=1400&q=80`
       });
       storySlot.hidden = false;

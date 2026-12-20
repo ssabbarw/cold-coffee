@@ -3,7 +3,12 @@
 (function () {
   const W = 1080;
   const H = 1920;
-  const PAD = 84;
+  const MARGIN = 64;
+  const PHOTO_X = MARGIN;
+  const PHOTO_Y = MARGIN;
+  const PHOTO_W = W - MARGIN * 2;
+  const PHOTO_H = 950;
+  const PHOTO_BOTTOM = PHOTO_Y + PHOTO_H;
 
   const style = document.createElement("style");
   style.textContent = `
@@ -62,13 +67,13 @@
     return lines;
   }
 
-  function drawCover(ctx, img, blurPx) {
-    const pad = blurPx * 3;
-    const scale = Math.max((W + pad * 2) / img.width, (H + pad * 2) / img.height);
+  function drawCoverIn(ctx, img, x, y, w, h, blurPx) {
+    const pad = blurPx ? blurPx * 3 : 0;
+    const scale = Math.max((w + pad * 2) / img.width, (h + pad * 2) / img.height);
     const dw = img.width * scale;
     const dh = img.height * scale;
     if (blurPx > 0) ctx.filter = `blur(${blurPx}px)`;
-    ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
     ctx.filter = "none";
   }
 
@@ -82,7 +87,7 @@
     });
   }
 
-  function paintBackdrop(ctx, image, tone, blurPx) {
+  function paintBackdrop(ctx, image, tone) {
     const tones = {
       Classic: ["#2a160e", "#6b3a1f", "#e8c39a"],
       Chocolate: ["#160c09", "#4a2614", "#b98768"],
@@ -91,125 +96,222 @@
       Default: ["#140b07", "#6b3a1f", "#e8c39a"]
     };
     const [deep, mid, light] = tones[tone] || tones.Default;
-    const wash = ctx.createLinearGradient(0, 0, 0, H);
-    wash.addColorStop(0, deep);
-    wash.addColorStop(0.55, mid);
-    wash.addColorStop(1, "#0c0705");
-    ctx.fillStyle = wash;
-    ctx.fillRect(0, 0, W, H);
-    const glow = ctx.createRadialGradient(W * 0.7, H * 0.32, 40, W * 0.7, H * 0.32, 640);
-    glow.addColorStop(0, light);
-    glow.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.globalAlpha = 0.38;
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, W, H);
-    ctx.globalAlpha = 1;
-    if (!image) return;
-    ctx.save();
-    drawCover(ctx, image, blurPx);
-    ctx.restore();
-    ctx.fillStyle = "rgba(0,0,0,0.38)";
-    ctx.fillRect(0, 0, W, H);
-  }
 
-  function paintWash(ctx, hasPhoto) {
-    const top = ctx.createLinearGradient(0, 0, 0, H * 0.34);
-    top.addColorStop(0, hasPhoto ? "rgba(12,7,5,0.55)" : "rgba(12,7,5,0.2)");
-    top.addColorStop(1, "rgba(12,7,5,0)");
-    ctx.fillStyle = top;
-    ctx.fillRect(0, 0, W, H * 0.34);
-    const bottom = ctx.createLinearGradient(0, H * 0.38, 0, H);
-    bottom.addColorStop(0, "rgba(12,7,5,0)");
-    bottom.addColorStop(0.42, hasPhoto ? "rgba(12,7,5,0.72)" : "rgba(12,7,5,0.35)");
-    bottom.addColorStop(1, "rgba(12,7,5,0.94)");
-    ctx.fillStyle = bottom;
-    ctx.fillRect(0, H * 0.38, W, H * 0.62);
-  }
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#1d110a");
+    bg.addColorStop(0.55, deep);
+    bg.addColorStop(1, "#0c0705");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
 
-  function paintLogo(ctx, logo) {
-    if (!logo) return;
-    const size = 132;
-    const x = (W - size) / 2;
-    const y = 176;
     ctx.save();
-    rounded(ctx, x, y, size, size, 30);
+    rounded(ctx, PHOTO_X, PHOTO_Y, PHOTO_W, PHOTO_H, 40);
     ctx.clip();
-    ctx.drawImage(logo, x, y, size, size);
+    if (image) {
+      drawCoverIn(ctx, image, PHOTO_X, PHOTO_Y, PHOTO_W, PHOTO_H, 0);
+      ctx.fillStyle = "rgba(12,7,5,0.08)";
+      ctx.fillRect(PHOTO_X, PHOTO_Y, PHOTO_W, PHOTO_H);
+    } else {
+      const panel = ctx.createLinearGradient(PHOTO_X, PHOTO_Y, PHOTO_X + PHOTO_W, PHOTO_BOTTOM);
+      panel.addColorStop(0, light);
+      panel.addColorStop(0.45, mid);
+      panel.addColorStop(1, deep);
+      ctx.fillStyle = panel;
+      ctx.fillRect(PHOTO_X, PHOTO_Y, PHOTO_W, PHOTO_H);
+      const glow = ctx.createRadialGradient(PHOTO_X + PHOTO_W * 0.72, PHOTO_Y + PHOTO_H * 0.3, 40, PHOTO_X + PHOTO_W * 0.72, PHOTO_Y + PHOTO_H * 0.3, 640);
+      glow.addColorStop(0, light);
+      glow.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.globalAlpha = 0.35;
+      ctx.fillStyle = glow;
+      ctx.fillRect(PHOTO_X, PHOTO_Y, PHOTO_W, PHOTO_H);
+      ctx.globalAlpha = 1;
+    }
+    const topScrim = ctx.createLinearGradient(0, PHOTO_Y, 0, PHOTO_Y + 420);
+    topScrim.addColorStop(0, "rgba(12,7,5,0.78)");
+    topScrim.addColorStop(0.55, "rgba(12,7,5,0.34)");
+    topScrim.addColorStop(1, "rgba(12,7,5,0)");
+    ctx.fillStyle = topScrim;
+    ctx.fillRect(PHOTO_X, PHOTO_Y, PHOTO_W, 420);
+
+    const cornerScrim = ctx.createRadialGradient(
+      PHOTO_X + PHOTO_W - 60, PHOTO_Y + 90, 40,
+      PHOTO_X + PHOTO_W - 60, PHOTO_Y + 90, 440
+    );
+    cornerScrim.addColorStop(0, "rgba(12,7,5,0.72)");
+    cornerScrim.addColorStop(0.55, "rgba(12,7,5,0.36)");
+    cornerScrim.addColorStop(1, "rgba(12,7,5,0)");
+    ctx.fillStyle = cornerScrim;
+    ctx.fillRect(PHOTO_X, PHOTO_Y, PHOTO_W, PHOTO_H);
+
+    const bottomScrim = ctx.createLinearGradient(0, PHOTO_BOTTOM - 520, 0, PHOTO_BOTTOM);
+    bottomScrim.addColorStop(0, "rgba(12,7,5,0)");
+    bottomScrim.addColorStop(0.62, "rgba(12,7,5,0.42)");
+    bottomScrim.addColorStop(1, "rgba(12,7,5,0.68)");
+    ctx.fillStyle = bottomScrim;
+    ctx.fillRect(PHOTO_X, PHOTO_BOTTOM - 520, PHOTO_W, 520);
+    ctx.restore();
+
+    rounded(ctx, PHOTO_X, PHOTO_Y, PHOTO_W, PHOTO_H, 40);
+    ctx.strokeStyle = "rgba(255,244,236,0.14)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+
+  function paintInstaIcon(ctx, x, y, size, color) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = size * 0.1;
+    const inset = ctx.lineWidth / 2;
+    rounded(ctx, x + inset, y + inset, size - inset * 2, size - inset * 2, size * 0.28);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x + size / 2, y + size / 2, size * 0.21, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x + size * 0.74, y + size * 0.26, size * 0.055, 0, Math.PI * 2);
+    ctx.fill();
     ctx.restore();
   }
 
-  function paintTop(ctx, story, logo) {
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillStyle = "#e8c39a";
-    ctx.font = '600 26px "JetBrains Mono", ui-monospace, monospace';
-    if ("letterSpacing" in ctx) ctx.letterSpacing = "5px";
-    ctx.fillText(String(story.kicker || "").toUpperCase(), W / 2, 88);
-    ctx.fillStyle = "rgba(251,244,236,0.88)";
-    ctx.font = '600 30px "JetBrains Mono", ui-monospace, monospace';
-    if ("letterSpacing" in ctx) ctx.letterSpacing = "5px";
-    ctx.fillText("POWERED BY", W / 2, 140);
+  function paintTopRight(ctx, logo) {
+    const right = PHOTO_X + PHOTO_W - 36;
+    const top = PHOTO_Y + 34;
+    const logoSize = 104;
+    const logoX = right - logoSize;
+    const logoY = top + 42;
+    ctx.save();
+    ctx.textAlign = "right";
+    ctx.textBaseline = "top";
+    ctx.fillStyle = "rgba(251,244,236,0.94)";
+    ctx.font = '600 23px "JetBrains Mono", ui-monospace, monospace';
+    ctx.shadowColor = "rgba(10,5,3,0.55)";
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetY = 2;
+    if ("letterSpacing" in ctx) ctx.letterSpacing = "4px";
+    ctx.fillText("POWERED BY", right, top);
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
     if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
-    paintLogo(ctx, logo);
+    if (logo) {
+      ctx.save();
+      rounded(ctx, logoX, logoY, logoSize, logoSize, 24);
+      ctx.clip();
+      ctx.drawImage(logo, logoX, logoY, logoSize, logoSize);
+      ctx.restore();
+    }
+    ctx.fillStyle = "rgba(251,244,236,0.95)";
+    ctx.font = '600 23px "JetBrains Mono", ui-monospace, monospace';
+    ctx.shadowColor = "rgba(10,5,3,0.6)";
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetY = 2;
+    if ("letterSpacing" in ctx) ctx.letterSpacing = "0.5px";
+    const handle = "@go_offscript.business";
+    const handleY = logoY + logoSize + 14;
+    ctx.fillText(handle, right, handleY);
+    const iconSize = 24;
+    paintInstaIcon(ctx, right - ctx.measureText(handle).width - iconSize - 10, handleY + 0.5, iconSize, ctx.fillStyle);
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
+    if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+    ctx.restore();
+  }
+
+  function paintHeading(ctx, story) {
+    const text = String(story.kicker || "").trim();
+    if (!text) return;
+    ctx.save();
+    ctx.textAlign = "left";
+    ctx.textBaseline = "top";
+    ctx.font = 'italic 400 92px "Instrument Serif", Georgia, serif';
+    if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+    const lines = wrap(ctx, text, 620);
+    const lineH = 104;
+    const blockH = lines.length * lineH;
+    let y = PHOTO_BOTTOM - 46 - blockH;
+    ctx.fillStyle = "#fbf4ec";
+    ctx.shadowColor = "rgba(10,5,3,0.45)";
+    ctx.shadowBlur = 14;
+    ctx.shadowOffsetY = 3;
+    lines.forEach((line) => {
+      ctx.fillText(line, PHOTO_X + 44, y);
+      y += lineH;
+    });
+    ctx.restore();
   }
 
   function paintCopy(ctx, story) {
-    const maxW = W - PAD * 2;
-    const bottom = H - 250;
+    const maxW = W - MARGIN * 2;
     ctx.textAlign = "left";
     ctx.textBaseline = "top";
     if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
 
-    ctx.font = "800 30px Manrope, sans-serif";
-    const foot = String(story.foot || "").toUpperCase();
-    let footSize = 30;
-    while (ctx.measureText(foot).width > maxW - 64 && footSize > 20) {
-      footSize -= 2;
-      ctx.font = `800 ${footSize}px Manrope, sans-serif`;
-    }
-    const pillW = Math.min(maxW, ctx.measureText(foot).width + 56);
-    const pillH = 68;
-    const pillY = bottom - pillH;
-    rounded(ctx, PAD, pillY, pillW, pillH, 34);
-    ctx.fillStyle = "rgba(139,227,196,0.14)";
-    ctx.fill();
-    ctx.strokeStyle = "rgba(139,227,196,0.7)";
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.fillStyle = "#8be3c4";
-    ctx.fillText(foot, PAD + 28, pillY + (pillH - footSize) / 2 - 2);
-
-    ctx.font = "500 36px Manrope, sans-serif";
-    let bodyLines = wrap(ctx, story.body, maxW).slice(0, 5);
-    if (wrap(ctx, story.body, maxW).length > 5) {
-      bodyLines[4] = bodyLines[4].replace(/\s+\S+$/, "") + "…";
-    }
-    const bodyH = bodyLines.length * 50;
-    let y = pillY - 36 - bodyH;
-    ctx.fillStyle = "rgba(251,244,236,0.9)";
-    bodyLines.forEach((line) => {
-      ctx.fillText(line, PAD, y);
-      y += 50;
-    });
-
-    let titleSize = 108;
+    let titleSize = 112;
     let titleLines = [];
     const fitTitle = () => {
       ctx.font = `400 ${titleSize}px "Instrument Serif", Georgia, serif`;
       titleLines = wrap(ctx, story.title, maxW);
     };
     fitTitle();
-    while (titleSize > 64 && (titleLines.length > 3 || titleLines.some((line) => ctx.measureText(line).width > maxW))) {
+    while (titleSize > 64 && (titleLines.length > 2 || titleLines.some((line) => ctx.measureText(line).width > maxW))) {
       titleSize -= 4;
       fitTitle();
     }
-    const titleH = titleLines.length * (titleSize + 8);
-    y = pillY - 36 - bodyH - 28 - titleH;
-    ctx.fillStyle = "#fbf4ec";
+    const titleH = titleLines.length * (titleSize + 10);
+
+    ctx.font = "500 40px Manrope, sans-serif";
+    let bodyLines = wrap(ctx, story.body, maxW).slice(0, 5);
+    if (wrap(ctx, story.body, maxW).length > 5) {
+      bodyLines[4] = bodyLines[4].replace(/\s+\S+$/, "") + "…";
+    }
+    const bodyLineH = 58;
+    const bodyH = bodyLines.length * bodyLineH;
+
+    ctx.font = "800 30px Manrope, sans-serif";
+    const foot = String(story.foot || "").toUpperCase();
+    let footSize = 30;
+    while (ctx.measureText(foot).width > maxW - 64 && footSize > 18) {
+      footSize -= 2;
+      ctx.font = `800 ${footSize}px Manrope, sans-serif`;
+    }
+    const pillW = Math.min(maxW, ctx.measureText(foot).width + 56);
+    const pillH = 72;
+
+    const gapAfterTitle = 34;
+    const gapAfterBody = 46;
+    const blockH = titleH + gapAfterTitle + bodyH + gapAfterBody + pillH;
+
+    const belowTop = PHOTO_BOTTOM + 48;
+    const belowBottom = H - 72;
+    const availH = Math.max(0, belowBottom - belowTop);
+    let y = belowTop + Math.max(0, (availH - blockH) / 2);
+
+    ctx.fillStyle = "#e8c39a";
+    ctx.font = `400 ${titleSize}px "Instrument Serif", Georgia, serif`;
     titleLines.forEach((line) => {
-      ctx.fillText(line, PAD, y);
-      y += titleSize + 8;
+      ctx.fillText(line, MARGIN, y);
+      y += titleSize + 10;
     });
+
+    y += gapAfterTitle;
+    ctx.font = "500 40px Manrope, sans-serif";
+    ctx.fillStyle = "rgba(251,244,236,0.82)";
+    bodyLines.forEach((line) => {
+      ctx.fillText(line, MARGIN, y);
+      y += bodyLineH;
+    });
+
+    y += gapAfterBody;
+    const pillY = y;
+    rounded(ctx, MARGIN, pillY, pillW, pillH, 36);
+    ctx.fillStyle = "rgba(139,227,196,0.14)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(139,227,196,0.7)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = "#8be3c4";
+    ctx.font = `800 ${footSize}px Manrope, sans-serif`;
+    ctx.fillText(foot, MARGIN + 28, pillY + (pillH - footSize) / 2 - 2);
 
     if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
   }
@@ -243,12 +345,17 @@
     let userUrl = "";
     let userImage = null;
     let fontsReady = null;
-    const photoBlur = 10;
 
     const ensureFonts = () => {
       if (!fontsReady) {
         fontsReady = document.fonts
-          ? document.fonts.load('400 108px "Instrument Serif"').then(() => document.fonts.load("500 36px Manrope"))
+          ? Promise.all([
+              document.fonts.load('italic 400 92px "Instrument Serif"'),
+              document.fonts.load('400 112px "Instrument Serif"'),
+              document.fonts.load("500 40px Manrope"),
+              document.fonts.load("800 30px Manrope"),
+              document.fonts.load('600 23px "JetBrains Mono"'),
+            ]).then(() => {})
           : Promise.resolve();
       }
       return fontsReady.catch(() => {});
@@ -256,9 +363,9 @@
 
     const draw = () => {
       const photo = userImage || defaultImage;
-      paintBackdrop(ctx, photo, story.tone, photo ? photoBlur : 0);
-      paintWash(ctx, Boolean(photo));
-      paintTop(ctx, story, logo);
+      paintBackdrop(ctx, photo, story.tone);
+      paintTopRight(ctx, logo);
+      paintHeading(ctx, story);
       paintCopy(ctx, story);
     };
 
