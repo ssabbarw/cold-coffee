@@ -29,11 +29,6 @@
     .story-btn.ghost { background: transparent; color: #e8c39a; border: 1px solid rgba(232, 195, 154, 0.45); }
     .story-btn:disabled { opacity: 0.6; }
     .story-btn[hidden] { display: none; }
-    .story-blur { margin-top: 14px; }
-    .story-blur[hidden] { display: none; }
-    .story-blur span { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 800; margin-bottom: 8px; }
-    .story-blur small { color: #e8c39a; font: 600 10px "JetBrains Mono", monospace; letter-spacing: 0.08em; text-transform: uppercase; }
-    .story-blur input { width: 100%; accent-color: #e8c39a; }
     .story-note { margin-top: 10px; color: rgba(251, 244, 236, 0.62); font-size: 12px; font-weight: 600; }
     .story-file { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   `;
@@ -113,10 +108,8 @@
     ctx.save();
     drawCover(ctx, image, blurPx);
     ctx.restore();
-    if (blurPx > 0) {
-      ctx.fillStyle = `rgba(0,0,0,${0.16 + blurPx / 80})`;
-      ctx.fillRect(0, 0, W, H);
-    }
+    ctx.fillStyle = "rgba(0,0,0,0.38)";
+    ctx.fillRect(0, 0, W, H);
   }
 
   function paintWash(ctx, hasPhoto) {
@@ -135,28 +128,29 @@
 
   function paintLogo(ctx, logo) {
     if (!logo) return;
-    const size = 156;
-    const x = W - PAD - size;
-    const y = 210;
+    const size = 132;
+    const x = (W - size) / 2;
+    const y = 176;
     ctx.save();
-    ctx.shadowColor = "rgba(0,0,0,0.45)";
-    ctx.shadowBlur = 28;
-    ctx.shadowOffsetY = 10;
-    rounded(ctx, x, y, size, size, 36);
-    ctx.fillStyle = "#5b2db5";
-    ctx.fill();
-    ctx.restore();
-    ctx.save();
-    rounded(ctx, x, y, size, size, 36);
+    rounded(ctx, x, y, size, size, 30);
     ctx.clip();
     ctx.drawImage(logo, x, y, size, size);
     ctx.restore();
-    ctx.save();
-    rounded(ctx, x, y, size, size, 36);
-    ctx.strokeStyle = "rgba(243,220,192,0.9)";
-    ctx.lineWidth = 4;
-    ctx.stroke();
-    ctx.restore();
+  }
+
+  function paintTop(ctx, story, logo) {
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#e8c39a";
+    ctx.font = '600 26px "JetBrains Mono", ui-monospace, monospace';
+    if ("letterSpacing" in ctx) ctx.letterSpacing = "5px";
+    ctx.fillText(String(story.kicker || "").toUpperCase(), W / 2, 88);
+    ctx.fillStyle = "rgba(251,244,236,0.88)";
+    ctx.font = '600 30px "JetBrains Mono", ui-monospace, monospace';
+    if ("letterSpacing" in ctx) ctx.letterSpacing = "5px";
+    ctx.fillText("POWERED BY", W / 2, 140);
+    if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+    paintLogo(ctx, logo);
   }
 
   function paintCopy(ctx, story) {
@@ -217,11 +211,6 @@
       y += titleSize + 8;
     });
 
-    y = pillY - 36 - bodyH - 28 - titleH - 56;
-    ctx.fillStyle = "#e8c39a";
-    ctx.font = '600 26px "JetBrains Mono", ui-monospace, monospace';
-    if ("letterSpacing" in ctx) ctx.letterSpacing = "5px";
-    ctx.fillText(String(story.kicker || "").toUpperCase(), PAD, y);
     if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
   }
 
@@ -239,10 +228,6 @@
           </label>
           <button class="story-btn ghost" type="button" data-clear hidden>Use original</button>
         </div>
-        <label class="story-blur" data-blur-wrap hidden>
-          <span>Black blur <small data-blur-value>Soft</small></span>
-          <input type="range" min="0" max="28" value="12" data-blur aria-label="Black blur" />
-        </label>
         <p class="story-note">Your photo stays on this phone.</p>
       </div>`;
 
@@ -251,10 +236,6 @@
     const shareBtn = container.querySelector("[data-share]");
     const fileInput = container.querySelector("[data-file]");
     const clearBtn = container.querySelector("[data-clear]");
-    const blurWrap = container.querySelector("[data-blur-wrap]");
-    const blurInput = container.querySelector("[data-blur]");
-    const blurValue = container.querySelector("[data-blur-value]");
-
     let story = { kicker: "", title: "", body: "", foot: "", tone: "Default" };
     let logo = null;
     let defaultUrl = "";
@@ -262,20 +243,7 @@
     let userUrl = "";
     let userImage = null;
     let fontsReady = null;
-    let blurAmount = 12;
-
-    const blurLabel = (amount) => {
-      if (amount <= 0) return "Off";
-      if (amount < 14) return "Soft";
-      if (amount < 22) return "Medium";
-      return "Strong";
-    };
-
-    const syncBlur = () => {
-      const on = Boolean(userImage);
-      blurWrap.hidden = !on;
-      blurValue.textContent = blurLabel(on ? blurAmount : 0);
-    };
+    const photoBlur = 10;
 
     const ensureFonts = () => {
       if (!fontsReady) {
@@ -288,11 +256,10 @@
 
     const draw = () => {
       const photo = userImage || defaultImage;
-      const blur = userImage ? blurAmount : 0;
-      paintBackdrop(ctx, photo, story.tone, blur);
+      paintBackdrop(ctx, photo, story.tone, photo ? photoBlur : 0);
       paintWash(ctx, Boolean(photo));
+      paintTop(ctx, story, logo);
       paintCopy(ctx, story);
-      paintLogo(ctx, logo);
     };
 
     const set = (next) => {
@@ -323,7 +290,6 @@
         userUrl = url;
         userImage = img;
         clearBtn.hidden = false;
-        syncBlur();
         draw();
       }).catch(() => {
         URL.revokeObjectURL(url);
@@ -336,13 +302,6 @@
       userUrl = "";
       userImage = null;
       clearBtn.hidden = true;
-      syncBlur();
-      draw();
-    });
-
-    blurInput.addEventListener("input", () => {
-      blurAmount = Number(blurInput.value);
-      syncBlur();
       draw();
     });
 

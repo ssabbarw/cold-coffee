@@ -59,6 +59,12 @@
     .profile b { font-size: 13px; }
     .profile small { display: block; color: #b9a796; font-size: 11px; margin-top: 3px; line-height: 1.35; }
     .profile[aria-pressed="true"] { border-color: var(--orange); background: #513322; box-shadow: inset 0 0 0 1px var(--orange); }
+    .profile.random {
+      grid-column: 1 / -1; min-height: 88px; padding: 16px 16px;
+      background: #3d2a20; border-color: #ffffff20;
+    }
+    .profile.random b { font-size: 20px; }
+    .profile.random small { font-size: 13px; color: #e9c2a4; }
     .left-note { margin-top: 12px; min-height: 18px; color: #e9c2a4; font-size: 13px; }
     .discount-box { margin-top: 20px; padding: 15px; background: #34251d; border: 1px solid #ffffff25; border-radius: 3px; }
     .discount-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -110,11 +116,19 @@
     }
     .scan-screen.show { display: flex; }
     .scan-screen canvas { width: min(78vw, 72vh, 460px); height: auto; background: #fff; }
+    .scan-screen:has(.dev-copy.show) canvas { width: min(62vw, 48vh, 340px); }
     .scan-screen p {
       margin: 0; max-width: 18rem;
       font: clamp(26px, 6vw, 40px) / 1.2 "Instrument Serif", serif; color: #241912;
     }
     .scan-screen .btn { min-width: 140px; }
+    .dev-copy { display: none; width: min(100%, 520px); }
+    .dev-copy.show { display: grid; gap: 10px; justify-items: center; }
+    .scan-screen .dev-url {
+      margin: 0; max-width: 100%;
+      font: 11px / 1.45 "DM Mono", monospace; color: #78513c;
+      word-break: break-all; user-select: all; -webkit-user-select: all;
+    }
     .pin-row { display: flex; gap: 8px; margin-top: 22px; }
     .pin-row input {
       flex: 1; background: #34251d; border: 1px solid #ffffff30; color: #f4eddf;
@@ -190,7 +204,7 @@
         <div class="discount-head">
           <div>
             <b>Add a discount?</b>
-            <div style="font-size:12px;color:#b9a796;margin-top:3px">It shows on the note after they open the bean</div>
+            <div style="font-size:12px;color:#b9a796;margin-top:3px">It shows before they scratch the powder</div>
           </div>
           <input class="switch" type="checkbox" id="discountEnabled" aria-label="Add a discount" />
         </div>
@@ -208,12 +222,11 @@
             <button type="button" data-percent="50">50%</button>
           </div>
         </div>
-        <div class="discount-help">Leave this off for a note only. Turn it on to print an offer they can show at the counter.</div>
+        <div class="discount-help">Leave this off for a Bean whisper only. Turn it on to print an offer they can show at the counter.</div>
       </div>
 
       <div class="actions">
         <button class="btn" id="create" type="button" disabled>Show QR</button>
-        <button class="btn ghost" id="random" type="button">Pick for me</button>
         <button class="btn ghost" id="lockBtn" type="button">Lock</button>
       </div>
       <div class="toast" id="toast" role="status"></div>
@@ -222,7 +235,11 @@
   </main>
   <div class="scan-screen" id="scanScreen" hidden>
     <canvas id="qr" width="720" height="720" aria-label="QR code"></canvas>
-    <p>Please scan to play the fortune-bean game.</p>
+    <p>Please scan to play Catch the beans.</p>
+    <div class="dev-copy" id="devCopy">
+      <p class="dev-url" id="devUrl"></p>
+      <button class="btn" id="copyUrl" type="button">Copy link</button>
+    </div>
     <button class="btn" id="scanClose" type="button">Close</button>
   </div>
   <script src="lines.js"></script>
@@ -235,6 +252,40 @@
       let scene = null;
       let discountPercent = 10;
       let busy = false;
+      let lastUrl = "";
+      const localDev = isLocalDev();
+
+      function isLocalDev() {
+        const host = location.hostname;
+        if (host === "localhost" || host === "127.0.0.1" || host === "::1" || host === "[::1]") return true;
+        if (/^192\.168\.\d{1,3}\.\d{1,3}$/.test(host)) return true;
+        if (/^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(host)) return true;
+        if (/^172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3}$/.test(host)) return true;
+        return false;
+      }
+
+      function copyWithBox(text) {
+        const box = document.createElement("textarea");
+        box.value = text;
+        box.setAttribute("readonly", "");
+        box.style.cssText = "position:fixed;left:-9999px;top:0";
+        document.body.appendChild(box);
+        box.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) {}
+        box.remove();
+        return ok;
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return;
+          } catch (e) {}
+        }
+        if (!copyWithBox(text)) throw new Error("copy");
+      }
 
       function pinsMatch(a, b) {
         if (a.length !== b.length) return false;
@@ -298,7 +349,16 @@
         return b;
       }
 
+      const randomItem = OFFSCRIPT.byCode.my;
+      if (randomItem) {
+        const randomBtn = buttonFor(randomItem);
+        randomBtn.classList.add("random");
+        randomBtn.querySelector("b").textContent = "Random";
+        randomBtn.querySelector("small").textContent = "A Bean whisper at random";
+        $("profiles").appendChild(randomBtn);
+      }
       OFFSCRIPT.scenes.forEach((item) => {
+        if (item.code === "my") return;
         $(item.group === "more" ? "more" : "profiles").appendChild(buttonFor(item));
       });
       if (!$("more").children.length) {
@@ -325,7 +385,7 @@
           b.setAttribute("aria-pressed", String(b.dataset.code === code));
         });
         const { item, open } = remaining(code);
-        $("leftNote").textContent = item.name + " · " + open.length + " new " + (open.length === 1 ? "note" : "notes") + " left";
+        $("leftNote").textContent = item.name + " · " + open.length + " new " + (open.length === 1 ? "Bean whisper" : "Bean whispers") + " left";
         $("create").disabled = false;
         $("toast").textContent = "Ready. Show the QR when they are ready.";
       }
@@ -411,31 +471,47 @@
         const game = new URL("index.html", location.href);
         game.search = "?s=" + body + "." + OFFSCRIPT.sign(body);
         const url = game.href;
+        lastUrl = url;
         let qrOk = true;
         try { drawQr($("qr"), url); }
         catch (e) { qrOk = false; }
-        $("leftNote").textContent = deal.item.name + " · " + deal.left + " new " + (deal.left === 1 ? "note" : "notes") + " left";
+        $("leftNote").textContent = deal.item.name + " · " + deal.left + " new " + (deal.left === 1 ? "Bean whisper" : "Bean whispers") + " left";
         if (!qrOk) {
           $("toast").textContent = "The QR did not load. Try again.";
           return;
         }
         $("scanScreen").hidden = false;
         $("scanScreen").classList.add("show");
+        if (localDev) {
+          $("devUrl").textContent = url;
+          $("copyUrl").textContent = "Copy link";
+          $("devCopy").classList.add("show");
+        }
         $("toast").textContent = deal.recycled
-          ? "Notes for this group were all used. Pick another group if they are still here."
+          ? "Bean whispers for this group were all used. Pick another group if they are still here."
           : "";
       }
 
       $("create").addEventListener("click", () => create(scene));
-      $("random").addEventListener("click", () => {
-        const all = OFFSCRIPT.scenes;
-        create(all[Math.floor(Math.random() * all.length)].code);
-      });
-      $("scanClose").addEventListener("click", () => {
+      function closeScan() {
         $("scanScreen").classList.remove("show");
         $("scanScreen").hidden = true;
+        $("devCopy").classList.remove("show");
+        $("devUrl").textContent = "";
+        lastUrl = "";
         $("toast").textContent = "Ready for the next person.";
+      }
+      $("scanClose").addEventListener("click", closeScan);
+      $("copyUrl").addEventListener("click", async () => {
+        if (!lastUrl) return;
+        try {
+          await copyText(lastUrl);
+          $("copyUrl").textContent = "Copied";
+        } catch (e) {
+          $("copyUrl").textContent = "Copy the link above";
+        }
       });
+      if (!localDev) $("devCopy").hidden = true;
     })();
   </script>
 </body>

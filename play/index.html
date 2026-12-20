@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4eddf" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Fortune-bean game — Go OFFSCRIPT</title>
-  <meta name="description" content="Catch the coffee beans and open one for a note." />
+  <title>Catch the beans — Go OFFSCRIPT</title>
+  <meta name="description" content="Catch the beans, shake the bottle, and scratch to read your Bean whisper." />
   <link rel="icon" href="../media/logo.jpg" type="image/jpeg" />
   <link rel="apple-touch-icon" href="../media/logo.jpg" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Go OFFSCRIPT" />
-  <meta property="og:title" content="Fortune-bean game — Go OFFSCRIPT" />
-  <meta property="og:description" content="Catch the coffee beans and open one for a note." />
+  <meta property="og:title" content="Catch the beans — Go OFFSCRIPT" />
+  <meta property="og:description" content="Catch the beans, shake the bottle, and scratch to read your Bean whisper." />
   <meta property="og:url" content="https://ssabbarw.github.io/cold-coffee/play/" />
   <meta property="og:image" content="https://ssabbarw.github.io/cold-coffee/media/logo.jpg" />
   <meta property="og:image:secure_url" content="https://ssabbarw.github.io/cold-coffee/media/logo.jpg" />
@@ -21,8 +21,8 @@
   <meta property="og:image:height" content="760" />
   <meta property="og:image:alt" content="Go Off Script logo" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Fortune-bean game — Go OFFSCRIPT" />
-  <meta name="twitter:description" content="Catch the coffee beans and open one for a note." />
+  <meta name="twitter:title" content="Catch the beans — Go OFFSCRIPT" />
+  <meta name="twitter:description" content="Catch the beans, shake the bottle, and scratch to read your Bean whisper." />
   <meta name="twitter:image" content="https://ssabbarw.github.io/cold-coffee/media/logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -59,6 +59,24 @@
     .stats { display: flex; gap: 22px; text-align: right; }
     .stat small { display: block; font: 9px "DM Mono", monospace; letter-spacing: 0.13em; color: #b49d88; }
     .stat strong { display: block; font: 22px "DM Mono", monospace; font-weight: 400; margin-top: 4px; }
+    .life-bar {
+      position: absolute; top: 10px; left: 10px; z-index: 9;
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 10px; border-radius: 999px;
+      background: #1b120ecc; color: #f4e6d4;
+      font: 10px "DM Mono", monospace; letter-spacing: 0.12em;
+      pointer-events: none;
+    }
+    .life-bar b { font-weight: 500; }
+    .life-bar i {
+      width: 14px; height: 20px; border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 28%, #e0a56a 0 16%, transparent 17%),
+        linear-gradient(160deg, #c4844c, #8a4a28 58%, #5a2c16);
+      box-shadow: inset -2px -2px 3px #3a1a0c66;
+    }
+    .life-bar i.gone { opacity: 0.16; filter: grayscale(1); }
+    .life-bar.lost i:not(.gone) { animation: lifeLost 0.45s ease; }
     .stage-wrap { padding: 14px 18px 18px; }
     .stage {
       height: min(60vh, 490px); min-height: 350px; position: relative; overflow: hidden; border-radius: 4px;
@@ -88,47 +106,102 @@
       content: ""; position: absolute; left: 7px; top: 3px; width: 2px; height: 16px;
       border-radius: 2px; background: #3a1c10; transform: rotate(10deg);
     }
+    .drop.burnt {
+      background:
+        radial-gradient(circle at 32% 28%, #8a7a70 0 16%, transparent 17%),
+        linear-gradient(160deg, #4a403c, #241c18 58%, #120e0c);
+      box-shadow: inset -3px -4px 6px #00000088, 0 0 0 1px #00000055, 0 2px 5px #10090680;
+    }
+    .drop.burnt:after { background: #0a0706; }
     .bottle {
-      position: absolute; bottom: 16px; left: 50%; width: 108px; height: 166px;
+      position: absolute; bottom: 16px; left: 50%; width: 72px; height: auto;
+      aspect-ratio: 200 / 440;
       transform: translateX(-50%); z-index: 5;
       filter: drop-shadow(0 12px 14px #10090690); pointer-events: none;
     }
+    .bottle svg { display: block; width: 100%; height: 100%; position: relative; z-index: 3; }
     .bottle.pop { animation: catchPop 0.18s ease-out; }
     @keyframes catchPop { 40% { transform: translateX(-50%) scale(1.06); } }
-    .bottle-neck {
-      position: absolute; left: 36%; top: 0; width: 28%; height: 16%;
-      border: 3px solid #d8c8ae; border-bottom: 0; border-radius: 6px 6px 0 0; background: #ffffff12;
+    .bottle.hurt { animation: bottleHurt 0.42s ease; }
+    @keyframes bottleHurt {
+      0%, 100% { transform: translateX(-50%) rotate(0deg); }
+      20% { transform: translateX(calc(-50% - 8px)) rotate(-7deg); }
+      45% { transform: translateX(calc(-50% + 8px)) rotate(7deg); }
+      70% { transform: translateX(calc(-50% - 4px)) rotate(-3deg); }
     }
-    .bottle-cap {
-      position: absolute; left: 32%; top: -5%; width: 36%; height: 8%; border-radius: 3px;
-      background: repeating-linear-gradient(90deg, #e88a5c 0 3px, #c86b43 3px 5px);
+    .bottle.wait { animation: bottleWait 1.35s ease-in-out infinite; }
+    @keyframes bottleWait {
+      0%, 100% { transform: translateX(-50%) rotate(-2deg); }
+      50% { transform: translateX(-50%) rotate(2deg); }
     }
-    .bottle-body {
-      position: absolute; left: 7%; right: 7%; top: 14%; bottom: 0;
-      border: 3px solid #e8ddc9; border-radius: 18px 18px 16px 16px; overflow: hidden;
-      background: linear-gradient(100deg, #ffffff38, #ffffff0a 45%, #ffffff20);
-      box-shadow: inset 5px 0 8px #ffffff20, inset -5px 0 8px #120b0825;
+    .stage.hurt { animation: stageHurt 0.38s ease; }
+    @keyframes stageHurt {
+      0%, 100% { box-shadow: inset 0 0 0 0 transparent; }
+      35% { box-shadow: inset 0 0 0 3px #e35b4acc, inset 0 0 40px #e35b4a44; }
     }
-    .bottle-body:before {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(90deg, #ffffff20, transparent 28%, transparent 72%, #ffffff18); z-index: 2;
+    .stat strong.lost { animation: lifeLost 0.45s ease; color: #f0a090; }
+    @keyframes lifeLost {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.28); }
+      100% { transform: scale(1); }
     }
-    .bottle-fill {
-      position: absolute; left: 0; right: 0; bottom: 0; height: 0;
-      background: linear-gradient(180deg, #e6ad73, #a85e37 60%, #5b2b1c); transition: height 0.18s;
+    .life-pop {
+      position: absolute; z-index: 12; top: 10px; right: 14px;
+      font: 700 16px "DM Mono", monospace; color: #f0a090; pointer-events: none;
+      animation: lifePop 0.7s ease forwards;
     }
-    .bottle-fill:before {
-      content: ""; position: absolute; top: -5px; left: 0; right: 0; height: 9px; border-radius: 50%; background: #edb47d;
+    @keyframes lifePop {
+      0% { opacity: 0; transform: translateY(6px); }
+      20% { opacity: 1; transform: none; }
+      100% { opacity: 0; transform: translateY(-16px); }
     }
-    .bottle-label {
-      position: absolute; z-index: 3; left: 50%; top: 46%; width: 74%; aspect-ratio: 1;
-      transform: translate(-50%, -50%) rotate(-3deg); border-radius: 8px; overflow: hidden;
-      box-shadow: 0 1px 0 rgba(255,255,255,0.4), 0 5px 8px rgba(0,0,0,0.2);
+    .miss-splash, .reject-bean {
+      position: absolute; z-index: 8; width: 16px; height: 23px; border-radius: 50%;
+      pointer-events: none;
     }
-    .bottle-label img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .bottle-shine {
-      position: absolute; z-index: 4; left: 14%; top: 26%; width: 7%; height: 46%;
-      border-radius: 9px; background: #ffffff55; filter: blur(1px);
+    .miss-splash {
+      background:
+        radial-gradient(circle at 32% 28%, #e0a56a 0 16%, transparent 17%),
+        linear-gradient(160deg, #c4844c, #8a4a28 58%, #5a2c16);
+      animation: missDrop 0.55s ease-in forwards;
+    }
+    .miss-splash:after, .reject-bean:after {
+      content: ""; position: absolute; left: 7px; top: 3px; width: 2px; height: 16px;
+      border-radius: 2px; background: #3a1c10; transform: rotate(10deg);
+    }
+    @keyframes missDrop {
+      0% { opacity: 1; transform: translate(-50%, 0) rotate(0deg); }
+      100% { opacity: 0; transform: translate(-50%, 36px) rotate(28deg) scale(0.7); }
+    }
+    .reject-bean {
+      background:
+        radial-gradient(circle at 32% 28%, #8a7a70 0 16%, transparent 17%),
+        linear-gradient(160deg, #4a403c, #241c18 58%, #120e0c);
+      animation: rejectBean 0.58s cubic-bezier(0.16, 0.7, 0.3, 1) forwards;
+    }
+    .reject-bean:after { background: #0a0706; }
+    @keyframes rejectBean {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.7); }
+      35% { opacity: 1; transform: translate(calc(-50% + var(--dx, 28px)), -34px) scale(1.05) rotate(18deg); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 28px) * 1.6), 18px) scale(0.8) rotate(40deg); }
+    }
+    .hurt-puff {
+      position: absolute; z-index: 7; width: 18px; height: 18px; border-radius: 50%;
+      background: #e8d3c055; pointer-events: none;
+      animation: hurtPuff 0.5s ease-out forwards;
+    }
+    @keyframes hurtPuff {
+      0% { opacity: 0.8; transform: translate(-50%, 0) scale(0.4); }
+      100% { opacity: 0; transform: translate(-50%, -22px) scale(1.8); }
+    }
+    .jar-bean { fill: #8a4a28; }
+    .jar-bean-shine { fill: #e0a56a; }
+    .jar-bean-line { stroke: #3a1c10; stroke-width: 2; fill: none; }
+    .bottle.grinding { animation: bottleShake 0.55s ease-in-out 2; }
+    @keyframes bottleShake {
+      0%, 100% { transform: translateX(-50%) rotate(0deg); }
+      25% { transform: translateX(calc(-50% - 7px)) rotate(-8deg); }
+      75% { transform: translateX(calc(-50% + 7px)) rotate(8deg); }
     }
     .progress { height: 5px; background: #ffffff20; margin: 0 18px 12px; border-radius: 9px; overflow: hidden; }
     .progress span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #d77c50, #f4c58e); transition: width 0.2s; }
@@ -144,7 +217,34 @@
     }
     .panel { max-width: 440px; }
     .big { font: clamp(42px, 7vw, 64px) / 0.95 "Instrument Serif", serif; margin: 10px 0 14px; font-weight: 400; }
-    .panel p { color: #d4c2b1; font-size: 15px; line-height: 1.65; margin: 0 auto 22px; max-width: 34ch; }
+    .panel p { color: #d4c2b1; font-size: 15px; line-height: 1.65; margin: 0 auto 16px; max-width: 34ch; }
+    .rules { display: grid; gap: 10px; margin: 0 auto 18px; max-width: 280px; text-align: left; }
+    .rule {
+      display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: center;
+      color: #f4e6d4; font-size: 14px; line-height: 1.35;
+    }
+    .rule-art {
+      position: relative; width: 52px; height: 52px; border-radius: 10px;
+      background: #2a1c16; overflow: hidden;
+    }
+    .rule-art .drop { position: absolute; top: 14px; left: 18px; }
+    .rule-art.fall .drop { animation: introFall 1.6s ease-in infinite; }
+    .rule-art.fall .life-demo {
+      position: absolute; right: 6px; top: 6px;
+      font: 700 12px "DM Mono", monospace; color: #f0a090;
+      animation: introLife 1.6s ease-in infinite;
+    }
+    @keyframes introFall {
+      0% { transform: translateY(-18px); opacity: 1; }
+      62% { transform: translateY(28px); opacity: 1; }
+      78% { transform: translateY(36px); opacity: 0; }
+      100% { transform: translateY(-18px); opacity: 0; }
+    }
+    @keyframes introLife {
+      0%, 58% { opacity: 0; transform: translateY(4px); }
+      70% { opacity: 1; transform: none; }
+      100% { opacity: 0; transform: translateY(-8px); }
+    }
     .btn {
       border: 0; background: #e98a5c; color: #26170f; padding: 14px 22px;
       font: 700 11px "DM Mono", monospace; letter-spacing: 0.1em; text-transform: uppercase;
@@ -165,10 +265,70 @@
       padding: 20px; text-align: center; overflow: auto;
     }
     .fortune-card.show { display: grid; }
+    .fortune-card.wait-shake {
+      place-items: center;
+      background: #1b120e99;
+    }
     .fortune-inner {
       width: min(100%, 460px); position: relative; min-height: 300px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
+    .fortune-kicker { order: 1; }
+    .shake-panel { order: 2; }
+    .whisper-stage { order: 3; }
+    .coupon { order: 4; }
+    .fortune-actions { order: 5; }
+    .share-note { order: 6; }
+    .coupon-split { order: 7; }
+    .fortune-card.revealed .coupon-split { order: 7; }
+    .fortune-card.revealed .coupon { order: 8; }
+    .fortune-card.wait-shake .fortune-inner {
+      justify-content: center; min-height: 0;
+    }
+    .fortune-card.wait-shake .shake-title { font-size: clamp(26px, 6.4vw, 36px); }
+    .fortune-card.wait-shake .shake-title,
+    .fortune-card.wait-shake .shake-copy,
+    .fortune-card.wait-shake .fortune-kicker {
+      text-shadow: 0 2px 18px #1b120e, 0 0 28px #1b120ef2;
+    }
+    .fortune-card.wait-shake .coupon,
+    .fortune-card.wait-shake .coupon.show { display: none; }
+    .fortune-card.scratching,
+    .fortune-card.revealed {
+      place-items: start center;
+      overflow: auto;
+    }
+    .fortune-card.scratching .fortune-kicker,
+    .fortune-card.revealed .fortune-kicker { display: none; }
+    #live:has(.fortune-card.scratching) .progress,
+    #live:has(.fortune-card.revealed) .progress,
+    #live:has(.fortune-card.scratching) .hintline,
+    #live:has(.fortune-card.revealed) .hintline { display: none; }
+    .fortune-card.scratching .fortune-inner {
+      justify-content: flex-start; min-height: 0;
+    }
+    .fortune-card.scratching .share-preview,
+    .fortune-card.revealed .share-preview {
+      width: min(100%, 228px);
+    }
+    .fortune-card.scratching .scratch-hint { margin-top: 8px; }
+    .fortune-card.scratching .coupon { margin-top: 10px; padding: 10px 10px 9px; }
+    .fortune-card.scratching .coupon-code { font-size: 18px; padding: 5px 12px; }
+    .coupon-split {
+      display: none; width: min(100%, 228px); height: 1px; margin: 16px auto 0;
+      background: #ffffff28; border: 0;
+    }
+    .fortune-card.revealed .coupon.show ~ .coupon-split { display: block; }
+    .fortune-card.revealed .coupon {
+      width: min(100%, 228px); margin-top: 12px; padding: 0;
+      background: transparent; color: #d4c2b1;
+    }
+    .fortune-card.revealed .coupon-note { color: #c8b5a2; margin-bottom: 6px; font-size: 11px; }
+    .fortune-card.revealed .coupon-code {
+      font-size: 16px; padding: 5px 12px; color: #f4eddf;
+      border-color: #ffffff55; background: transparent;
+    }
+    .fortune-card.revealed .coupon-caption { color: #b8a491; }
     .fortune-kicker { font: 10px "DM Mono", monospace; letter-spacing: 0.18em; color: #e99a70; text-transform: uppercase; }
     .cookie-stage { height: 170px; width: 240px; display: grid; place-items: center; position: relative; margin: 8px auto 4px; overflow: visible; }
     .cookie {
@@ -238,7 +398,8 @@
       100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.75) rotate(calc(var(--rot) * 1.3)); }
     }
     .paper {
-      display: none; width: min(100%, 390px); margin-top: 8px; padding: 27px 25px 24px; position: relative;
+      display: none; width: min(100%, 312px); aspect-ratio: 4 / 5; margin: 8px auto 0;
+      padding: 28px 24px 22px; position: relative;
       background:
         radial-gradient(ellipse at 18% 22%, #fff4d7aa 0 2%, transparent 24%),
         radial-gradient(ellipse at 82% 78%, #a8794322 0 3%, transparent 28%),
@@ -247,15 +408,25 @@
       color: #493020;
       box-shadow: 0 14px 38px #09050385, inset 0 0 25px #9b70452b;
       border: 1px solid #b18b5b; border-radius: 2px;
-      clip-path: polygon(1% 2%, 5% 1%, 9% 2%, 14% 0, 20% 2%, 27% 1%, 34% 2%, 42% 0, 49% 2%, 57% 1%, 64% 2%, 72% 0, 80% 2%, 88% 1%, 95% 2%, 99% 0, 98% 8%, 100% 15%, 98% 24%, 100% 33%, 98% 42%, 100% 51%, 98% 61%, 100% 70%, 98% 79%, 100% 88%, 98% 98%, 91% 97%, 84% 100%, 76% 98%, 68% 100%, 59% 98%, 50% 100%, 41% 98%, 32% 100%, 23% 98%, 14% 100%, 6% 98%, 1% 100%, 2% 90%, 0 81%, 2% 72%, 0 63%, 2% 54%, 0 45%, 2% 36%, 0 27%, 2% 18%, 0 9%);
     }
-    .paper.show { display: block; animation: paperIn 0.7s cubic-bezier(0.16, 0.85, 0.24, 1); }
+    .paper.show {
+      display: flex; flex-direction: column; align-items: center;
+      animation: paperIn 0.7s cubic-bezier(0.16, 0.85, 0.24, 1);
+    }
     @keyframes paperIn { from { opacity: 0; transform: translateY(18px) scaleY(0.92); } to { opacity: 1; transform: none; } }
     .paper:before { content: ""; position: absolute; inset: 8px; border: 1px solid #a17a4c88; pointer-events: none; }
-    .paper:after { content: "✦  ✦  ✦"; position: absolute; bottom: 9px; left: 0; right: 0; text-align: center; color: #a47b4e; font-size: 10px; letter-spacing: 0.55em; }
     .paper-label { font: 9px "DM Mono", monospace; letter-spacing: 0.18em; text-transform: uppercase; color: #8b6540; }
-    .fortune-text { font: clamp(24px, 4.6vw, 34px) / 1.2 "Instrument Serif", serif; margin: 11px 0 16px; }
-    .coupon { display: none; margin: 4px 0 14px; padding: 12px 8px 4px; border-top: 1px dashed #9e7549; }
+    .fortune-text {
+      flex: 1; display: grid; place-items: center; width: 100%;
+      font: clamp(22px, 5.4vw, 30px) / 1.22 "Instrument Serif", serif; margin: 12px 0;
+    }
+    .paper-brand { display: grid; justify-items: center; gap: 6px; margin-top: auto; }
+    .paper-brand span { font: 9px "DM Mono", monospace; letter-spacing: 0.16em; text-transform: uppercase; color: #8b6540; }
+    .paper-brand img { width: 58px; height: 58px; object-fit: cover; border-radius: 12px; display: block; }
+    .coupon {
+      display: none; width: min(100%, 312px); margin: 14px auto 0; padding: 14px 12px 12px;
+      background: #f4eddf; color: #493020; border-radius: 3px;
+    }
     .coupon.show { display: block; }
     .coupon-note { font: 12px "DM Sans", sans-serif; color: #80603e; margin-bottom: 8px; }
     .coupon-code {
@@ -266,18 +437,50 @@
     .fortune-actions { display: none; gap: 9px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
     .fortune-actions.show { display: flex; }
     .fortune-actions .secondary { background: transparent; border: 1px solid #ffffff55; color: #f4eddf; }
-    .ended { padding: clamp(28px, 6vw, 56px) 22px calc(28px + var(--safe-b)); text-align: center; }
-    .ended .big { margin-top: 12px; }
-    .ended p { margin: 0 auto; max-width: 36ch; color: #d4c2b1; font-size: 16px; line-height: 1.65; }
-    .empty-cup { width: 74px; height: 108px; margin: 6px auto 18px; position: relative; }
-    .empty-cup i {
-      position: absolute; left: 16px; top: 0; width: 42px; height: 16px; border: 3px solid #e8ddc9; border-bottom: 0; border-radius: 6px 6px 0 0;
+    .fortune-actions label.secondary { display: inline-flex; align-items: center; cursor: pointer; }
+    .share-photo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .share-preview {
+      display: none; position: relative; width: min(100%, 228px); aspect-ratio: 4 / 5; margin: 8px auto 0;
+      border-radius: 14px; overflow: hidden; box-shadow: 0 10px 24px #09050385; background: #1b120e;
     }
-    .empty-cup b {
-      position: absolute; left: 4px; right: 4px; top: 14px; bottom: 0; border: 3px solid #e8ddc9; border-radius: 8px 8px 18px 18px;
-      background: linear-gradient(180deg, #ffffff14, transparent 42%);
+    .share-preview.show { display: block; }
+    .share-preview canvas { width: 100%; height: 100%; display: block; }
+    .share-preview .powder { border-radius: 14px; }
+    .share-note { display: none; margin: 8px 0 0; font: 11px "DM Sans", sans-serif; color: #d4c2b1; }
+    .share-note.show { display: block; }
+    .shake-panel, .whisper-stage { width: min(100%, 340px); }
+    .shake-panel p { color: #f6e9d8; margin: 0 0 8px; }
+    .shake-title { font: clamp(28px, 7vw, 40px) / 1.05 "Instrument Serif", serif; }
+    .shake-copy { font-size: 15px; line-height: 1.5; color: #d4c2b1; white-space: pre-line; }
+    .whisper-stage { position: relative; }
+    .whisper-stage[hidden], .shake-panel[hidden] { display: none !important; }
+    .paper-wrap { position: relative; width: min(100%, 312px); margin: 0 auto; }
+    .powder {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      touch-action: none; cursor: crosshair; border-radius: 2px; z-index: 2;
     }
+    .scratch-hint { margin: 12px 0 0; font: 12px "DM Sans", sans-serif; color: #e7d3c0; }
+    .ended { position: relative; overflow: hidden; padding: clamp(28px, 6vw, 56px) 22px calc(28px + var(--safe-b)); text-align: center; }
+    .ended .big { margin-top: 12px; position: relative; z-index: 2; }
+    .ended p { margin: 0 auto; max-width: 36ch; color: #d4c2b1; font-size: 16px; line-height: 1.65; position: relative; z-index: 2; }
+    .end-bottle, .ended .eyebrow, .ended .quiet { position: relative; z-index: 2; }
+    .end-rain { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+    .end-rain i {
+      position: absolute; top: -28px; width: 14px; height: 20px; border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 28%, #e0a56a 0 16%, transparent 17%),
+        linear-gradient(160deg, #c4844c, #8a4a28 58%, #5a2c16);
+      animation: endFall var(--dur, 3.2s) linear forwards;
+    }
+    .end-rain i:after {
+      content: ""; position: absolute; left: 6px; top: 3px; width: 2px; height: 14px;
+      border-radius: 2px; background: #3a1c10; transform: rotate(10deg);
+    }
+    @keyframes endFall { to { transform: translateY(110vh) rotate(220deg); } }
+    .end-bottle { width: 118px; margin: 0 auto 16px; filter: drop-shadow(0 16px 18px #10090690); }
+    .end-bottle svg { display: block; width: 100%; height: auto; }
     .quiet { margin-top: 22px; font: 10px "DM Mono", monospace; letter-spacing: 0.12em; text-transform: uppercase; color: #bca995; }
+    .quiet:empty, .ended .eyebrow:empty, .ended p:empty { display: none; }
     #live:not([hidden]) { display: flex; flex-direction: column; }
     #live[hidden], #ended[hidden] { display: none !important; }
     @media (max-width: 720px) {
@@ -295,20 +498,25 @@
       .game.ended { display: grid; align-content: center; }
       .head { padding: 12px 12px 10px; gap: 8px; align-items: flex-end; }
       .title { font-size: clamp(28px, 8.4vw, 40px); }
-      .stats { gap: 10px; flex-shrink: 0; }
+      .stats { gap: 8px; flex-shrink: 0; }
       .stat strong { font-size: clamp(15px, 4.2vw, 18px); margin-top: 2px; }
+      .life-bar { top: 8px; left: 8px; padding: 6px 9px; }
+      .life-bar i { width: 13px; height: 18px; }
       .stage-wrap { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: 8px 8px 10px; }
       .stage { flex: 1; height: auto; min-height: 240px; }
-      .bottle { width: 118px; height: 182px; bottom: 10px; }
+      .bottle { width: 76px; height: auto; bottom: 10px; }
       .bottom { display: none; }
       .credit { margin-top: 8px; font-size: 10px; }
       .hintline { font-size: 9px; letter-spacing: 0.04em; padding: 0 8px 2px; }
       .overlay { padding: 16px 14px; }
       .big { font-size: clamp(34px, 10vw, 48px); }
+      .rules { margin-bottom: 14px; }
+      .rule { font-size: 13px; }
       .panel p, .ended p { font-size: 15px; }
       .cookie-stage { --bean-w: 60px; --bean-h: 84px; height: 130px; }
-      .fortune-text { font-size: clamp(22px, 6vw, 30px); }
-      .paper { padding: 22px 18px 20px; }
+      .fortune-text { font-size: clamp(20px, 5.8vw, 28px); }
+      .paper { padding: 22px 18px 18px; }
+      .paper-brand img { width: 52px; height: 52px; }
       .fortune-card { padding: 12px; }
     }
     @media (max-width: 380px) {
@@ -338,11 +546,64 @@
     </div>
 
     <section class="game ended" id="ended">
-      <div class="empty-cup" aria-hidden="true"><i></i><b></b></div>
-      <div class="eyebrow" id="endEyebrow">One moment</div>
-      <h1 class="big" id="endTitle">Warming the cup.</h1>
-      <p id="endCopy">The pour is on its way.</p>
-      <div class="quiet">Ask for a new code</div>
+      <div class="end-bottle" aria-hidden="true">
+        <svg viewBox="0 0 200 440">
+          <defs>
+            <clipPath id="end-bottle-clip">
+              <path d="M68 44H132V64C132 76 136 84 142 94C164 128 180 146 180 186V402C180 422 166 434 146 434H54C34 434 20 422 20 402V186C20 146 36 128 58 94C64 84 68 76 68 64Z" />
+            </clipPath>
+            <linearGradient id="end-coffee" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f6ead2" />
+              <stop offset="0.12" stop-color="#efdcb8" />
+              <stop offset="0.45" stop-color="#e6cb9c" />
+              <stop offset="1" stop-color="#d4b07c" />
+            </linearGradient>
+            <linearGradient id="end-body-shade" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#7a5434" stop-opacity="0.35" />
+              <stop offset="0.22" stop-color="#7a5434" stop-opacity="0" />
+              <stop offset="0.78" stop-color="#7a5434" stop-opacity="0" />
+              <stop offset="1" stop-color="#7a5434" stop-opacity="0.4" />
+            </linearGradient>
+            <linearGradient id="end-cap-grad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#050505" />
+              <stop offset="0.35" stop-color="#2a2a2a" />
+              <stop offset="0.6" stop-color="#111" />
+              <stop offset="1" stop-color="#030303" />
+            </linearGradient>
+            <linearGradient id="end-hl" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity="0.65" />
+              <stop offset="1" stop-color="#fff" stop-opacity="0" />
+            </linearGradient>
+            <clipPath id="end-logo-clip">
+              <rect x="40" y="242" width="120" height="120" rx="18" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#end-bottle-clip)">
+            <rect x="0" y="0" width="200" height="440" fill="rgba(255,255,255,0.05)" />
+            <rect x="0" y="62" width="200" height="380" fill="url(#end-coffee)" />
+            <path d="M0 60q25 -6 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0V80H0Z" fill="#f2e3c6" />
+            <path d="M0 58q25 7 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0V80H0Z" fill="#f8eedb" />
+            <rect x="0" y="0" width="200" height="440" fill="url(#end-body-shade)" />
+            <rect x="30" y="176" width="9" height="226" rx="4.5" fill="url(#end-hl)" opacity="0.7" />
+            <rect x="166" y="190" width="4" height="190" rx="2" fill="#fff" opacity="0.22" />
+            <rect x="74" y="50" width="4" height="40" rx="2" fill="#fff" opacity="0.45" />
+            <rect x="20" y="420" width="160" height="16" fill="#fff" opacity="0.1" />
+          </g>
+          <path d="M68 44H132V64C132 76 136 84 142 94C164 128 180 146 180 186V402C180 422 166 434 146 434H54C34 434 20 422 20 402V186C20 146 36 128 58 94C64 84 68 76 68 64Z" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" />
+          <image href="../media/logo.jpg" x="40" y="242" width="120" height="120" clip-path="url(#end-logo-clip)" preserveAspectRatio="xMidYMid slice" />
+          <rect x="60" y="6" width="80" height="42" rx="9" fill="url(#end-cap-grad)" />
+          <rect x="64" y="9" width="72" height="4" rx="2" fill="#fff" opacity="0.14" />
+          <g stroke="#000" stroke-width="1.2" opacity="0.7">
+            <path d="M68 32V46M74 32V46M80 32V46M86 32V46M92 32V46M98 32V46M104 32V46M110 32V46M116 32V46M122 32V46M128 32V46M134 32V46" />
+          </g>
+          <text x="100" y="25" font-size="6.5" font-weight="700" letter-spacing="1.6" fill="#8a8a8a" text-anchor="middle" font-family="DM Sans, sans-serif">GO</text>
+        </svg>
+      </div>
+      <div class="eyebrow" id="endEyebrow"></div>
+      <div class="end-rain" id="endRain" aria-hidden="true"></div>
+      <h1 class="big" id="endTitle">The game has ended. Thank you for playing.</h1>
+      <p id="endCopy"></p>
+      <div class="quiet" id="endQuiet"></div>
     </section>
 
     <section class="game" id="live" hidden>
@@ -353,56 +614,103 @@
         </div>
         <div class="stats">
           <div class="stat"><small>CAUGHT</small><strong id="score">00 / 15</strong></div>
-          <div class="stat"><small>BOTTLE</small><strong id="fillLabel">00%</strong></div>
         </div>
       </header>
       <div class="stage-wrap">
         <div class="stage" id="stage" role="application" aria-label="Move the bottle and catch the falling beans.">
           <div class="glow"></div>
+          <div class="life-bar" id="lifeBar" aria-label="3 lives">
+            <b>LIVES</b>
+            <i></i><i></i><i></i>
+          </div>
           <div class="bottle" id="bottle">
-            <div class="bottle-cap"></div>
-            <div class="bottle-neck"></div>
-            <div class="bottle-body">
-              <div class="bottle-fill" id="bottleFill"></div>
-              <div class="bottle-label"><img src="../media/logo.jpg" width="768" height="760" alt="" /></div>
-              <div class="bottle-shine"></div>
-            </div>
+            <svg viewBox="0 0 200 440" aria-hidden="true">
+              <defs>
+                <clipPath id="play-bottle-clip">
+                  <path d="M54 52H146V68C146 80 152 90 158 102C172 132 180 150 180 186V402C180 422 166 434 146 434H54C34 434 20 422 20 402V186C20 150 28 132 42 102C48 90 54 80 54 68Z" />
+                </clipPath>
+                <linearGradient id="play-body-shade" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#7a5434" stop-opacity="0.35" />
+                  <stop offset="0.22" stop-color="#7a5434" stop-opacity="0" />
+                  <stop offset="0.78" stop-color="#7a5434" stop-opacity="0" />
+                  <stop offset="1" stop-color="#7a5434" stop-opacity="0.4" />
+                </linearGradient>
+                <linearGradient id="play-hl" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff" stop-opacity="0.65" />
+                  <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                </linearGradient>
+                <clipPath id="play-logo-clip">
+                  <rect x="40" y="242" width="120" height="120" rx="18" />
+                </clipPath>
+              </defs>
+              <g clip-path="url(#play-bottle-clip)">
+                <rect x="0" y="0" width="200" height="440" fill="rgba(255,255,255,0.08)" />
+                <rect x="0" y="0" width="200" height="440" fill="url(#play-body-shade)" />
+                <rect x="30" y="176" width="9" height="226" rx="4.5" fill="url(#play-hl)" opacity="0.7" />
+                <rect x="166" y="190" width="4" height="190" rx="2" fill="#fff" opacity="0.22" />
+                <rect x="74" y="50" width="4" height="40" rx="2" fill="#fff" opacity="0.45" />
+                <rect x="20" y="420" width="160" height="16" fill="#fff" opacity="0.1" />
+              </g>
+              <path d="M54 52H146V68C146 80 152 90 158 102C172 132 180 150 180 186V402C180 422 166 434 146 434H54C34 434 20 422 20 402V186C20 150 28 132 42 102C48 90 54 80 54 68Z" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" />
+              <ellipse cx="100" cy="52" rx="46" ry="9" fill="#1b120e" fill-opacity="0.35" stroke="rgba(255,255,255,0.62)" stroke-width="2" />
+              <ellipse cx="100" cy="52" rx="38" ry="6" fill="#0d0907" fill-opacity="0.55" />
+              <g id="bottleFill" clip-path="url(#play-bottle-clip)"></g>
+              <image href="../media/logo.jpg" x="40" y="242" width="120" height="120" clip-path="url(#play-logo-clip)" preserveAspectRatio="xMidYMid slice" />
+            </svg>
           </div>
           <div class="overlay" id="intro">
             <div class="panel">
-              <div class="eyebrow">Fortune-bean game</div>
+              <div class="eyebrow">Catch the beans</div>
               <div class="big">Catch the<br /><em style="color:#e99a70">beans.</em></div>
-              <p>Move the bottle with your finger. Catch 15 beans. Then open the bean for your note.</p>
+              <p>Move the bottle with your finger. Catch 15 beans. You have 3 lives.</p>
+              <div class="rules">
+                <div class="rule">
+                  <div class="rule-art" aria-hidden="true"><i class="drop burnt"></i></div>
+                  <span>Don't catch these beans.</span>
+                </div>
+                <div class="rule">
+                  <div class="rule-art fall" aria-hidden="true"><i class="drop"></i><b class="life-demo">-1</b></div>
+                  <span>Don't let beans fall.</span>
+                </div>
+              </div>
               <button class="btn" id="start" type="button">Start</button>
-              <div class="hint">Miss a bean? No problem. This game works only once.</div>
+              <div class="hint">Shake, then scratch for your Bean whisper. This game works only once.</div>
             </div>
           </div>
           <div class="fortune-card" id="fortuneCard" aria-live="polite">
             <div class="fortune-inner">
-              <div class="fortune-kicker">A note for you</div>
-              <div class="cookie-stage" id="cookieStage">
-                <div class="cookie-glint"></div>
-                <button class="cookie" id="cookie" type="button" aria-label="Tap the bean twice to open it"><span class="bean-shape"></span></button>
+              <div class="fortune-kicker">Bean whisper</div>
+              <div class="shake-panel" id="shakePanel">
+                <p class="shake-title" id="shakeTitle">The bottle is full.</p>
+                <p class="shake-copy" id="shakeCopy">Shake your phone to turn the beans into powder. Or tap Show.</p>
+                <button class="btn" id="shakeBtn" type="button">Show</button>
               </div>
-              <div class="cookie-instruction" id="cookieInstruction">A note is inside.</div>
-              <div class="cookie-sub" id="cookieSub">TAP THE BEAN TWICE TO OPEN</div>
-              <div class="paper" id="paper">
-                <div class="paper-label">A note, just for you</div>
-                <div class="fortune-text" id="fortuneText"></div>
-                <div class="coupon" id="coupon">
-                  <div class="coupon-note" id="couponNote"></div>
-                  <div class="coupon-code" id="couponCode"></div>
-                  <div class="coupon-caption">SHOW THIS AT THE COUNTER</div>
+              <div class="whisper-stage" id="whisperStage" hidden>
+                <div class="share-preview show" id="sharePreview">
+                  <canvas id="shareCanvas" width="1080" height="1350" aria-label="Bean whisper picture preview"></canvas>
+                  <canvas class="powder" id="powder" aria-label="Scratch the coffee powder"></canvas>
                 </div>
+                <p class="scratch-hint" id="scratchHint">Scratch the powder with your finger.</p>
+              </div>
+              <div class="coupon" id="coupon">
+                <div class="coupon-note" id="couponNote"></div>
+                <div class="coupon-code" id="couponCode"></div>
+                <div class="coupon-caption">SHOW THIS AT THE COUNTER</div>
               </div>
               <div class="fortune-actions" id="fortuneActions">
-                <button class="btn secondary" id="share" type="button">Share your note</button>
+                <button class="btn" id="share" type="button">Share</button>
+                <label class="btn secondary" for="sharePhoto">Change background
+                  <input class="share-photo" id="sharePhoto" type="file" accept="image/*" />
+                </label>
+                <button class="btn secondary" id="shareClear" type="button" hidden>Use original</button>
               </div>
+              <p class="share-note" id="shareNote">Your photo stays on this phone.</p>
+              <hr class="coupon-split" id="couponSplit" />
             </div>
           </div>
         </div>
         <div class="progress" aria-hidden="true"><span id="progressFill"></span></div>
-        <div class="hintline" id="hintline">MOVE THE BOTTLE · CATCH 15 BEANS</div>
+        <div class="hintline" id="hintline">CATCH BEANS · MISS BURNT BEANS · 3 LIVES</div>
       </div>
       <footer class="bottom">
         <div>Catch <b>beans</b> · Keep the bottle moving</div>
@@ -419,26 +727,35 @@
       const ended = $("ended");
       const live = $("live");
       const GOAL = 15;
-      const expiredLines = [
-        "This game was already opened. Ask for a new code.",
-        "This game cannot start again. Ask for a new code.",
-        "This code was already used. Ask for a new one.",
-        "This game has ended. Ask for a new code."
-      ];
-
-      function showEnded(eyebrow, title, copy) {
+      function showEnded(eyebrow, title, copy, quiet) {
         live.hidden = true;
         ended.hidden = false;
-        $("endEyebrow").textContent = eyebrow;
+        $("endEyebrow").textContent = eyebrow || "";
         $("endTitle").textContent = title;
-        $("endCopy").textContent = copy;
+        $("endCopy").textContent = copy || "";
+        $("endQuiet").textContent = quiet || "";
       }
 
-      function variant(seed) {
-        let n = 0;
-        const s = String(seed || "x");
-        for (let i = 0; i < s.length; i++) n = (n + s.charCodeAt(i)) % expiredLines.length;
-        return expiredLines[n];
+      function showGameOver() {
+        showEnded("", "The game has ended. Thank you for playing.", "");
+        startEndRain();
+      }
+
+      function startEndRain() {
+        const host = $("endRain");
+        if (!host || host.dataset.on) return;
+        host.dataset.on = "1";
+        function dropBean() {
+          if (ended.hidden) return;
+          const bean = document.createElement("i");
+          bean.style.left = (Math.random() * 96) + "%";
+          bean.style.setProperty("--dur", (2.6 + Math.random() * 2.4) + "s");
+          bean.style.opacity = String(0.28 + Math.random() * 0.5);
+          host.appendChild(bean);
+          setTimeout(() => bean.remove(), 5400);
+        }
+        for (let i = 0; i < 12; i++) setTimeout(dropBean, i * 160);
+        setInterval(dropBean, 260);
       }
 
       function spentList() {
@@ -505,15 +822,15 @@
       } else if (ticket && ticket.ok) {
         stripAddress();
         try { sessionStorage.setItem("os-live", ticket.token); } catch (e) {}
-        showEnded("Game over", "This game has ended.", variant(ticket.token));
+        showGameOver();
       } else if (ticket && !ticket.ok && ticket.reason === "cold") {
         stripAddress();
-        showEnded("Too late", "This code is too old.", "Ask the counter for a new code.");
+        showGameOver();
       } else if (ticket && !ticket.ok) {
         stripAddress();
-        showEnded("Code problem", "This code does not work.", "Ask the counter for a new code.");
+        showGameOver();
       } else if (!ticket && hadLiveTab()) {
-        showEnded("Game over", "This game has ended.", variant(sessionStorage.getItem("os-live")));
+        showGameOver();
       } else {
         showEnded("Scan to play", "Scan a code to start.", "Ask the counter for a code. Each code works only once.");
       }
@@ -527,8 +844,9 @@
         const fill = $("bottleFill");
         const intro = $("intro");
         const fortuneCard = $("fortuneCard");
-        const paper = $("paper");
         let caught = 0;
+        let lives = 3;
+        let dropped = 0;
         let x = 0.5;
         let items = [];
         let running = false;
@@ -567,20 +885,127 @@
 
         function updateHud() {
           $("score").textContent = String(caught).padStart(2, "0") + " / " + GOAL;
+          const lifeMarks = $("lifeBar").querySelectorAll("i");
+          lifeMarks.forEach((mark, i) => mark.classList.toggle("gone", i >= lives));
+          $("lifeBar").setAttribute("aria-label", lives + (lives === 1 ? " life" : " lives"));
           const pct = Math.round(caught / GOAL * 100);
-          $("fillLabel").textContent = String(pct).padStart(2, "0") + "%";
           $("progressFill").style.width = pct + "%";
-          fill.style.height = pct + "%";
+          const fillBeans = 36;
+          const shown = caught >= GOAL ? fillBeans : Math.round((caught / GOAL) * fillBeans);
+          while (fill.childElementCount < shown) {
+            const n = fill.childElementCount + 1;
+            const col = (n - 1) % 4;
+            const row = Math.floor((n - 1) / 4);
+            const cx = 50 + col * 33 + ((row % 2) * 6);
+            const cy = 414 - row * 25;
+            const rot = ((n * 29) % 40) - 20;
+            const ns = "http://www.w3.org/2000/svg";
+            const bean = document.createElementNS(ns, "g");
+            bean.setAttribute("transform", "rotate(" + rot + " " + cx + " " + cy + ")");
+            const body = document.createElementNS(ns, "ellipse");
+            body.setAttribute("class", "jar-bean");
+            body.setAttribute("cx", String(cx));
+            body.setAttribute("cy", String(cy));
+            body.setAttribute("rx", "16");
+            body.setAttribute("ry", "21");
+            const shine = document.createElementNS(ns, "ellipse");
+            shine.setAttribute("class", "jar-bean-shine");
+            shine.setAttribute("cx", String(cx - 4));
+            shine.setAttribute("cy", String(cy - 7));
+            shine.setAttribute("rx", "4");
+            shine.setAttribute("ry", "6");
+            const line = document.createElementNS(ns, "path");
+            line.setAttribute("class", "jar-bean-line");
+            line.setAttribute("d", "M" + cx + " " + (cy - 14) + "Q" + (cx + 3) + " " + cy + " " + cx + " " + (cy + 14));
+            bean.appendChild(body);
+            bean.appendChild(shine);
+            bean.appendChild(line);
+            fill.appendChild(bean);
+          }
         }
 
-        function spawnDrop() {
+        function pace() {
+          if (caught >= 10 || dropped >= 12) return { gap: 0.4, minV: 240, maxV: 320, pair: 0.4, burnt: 0.24 };
+          if (caught >= 5 || dropped >= 6) return { gap: 0.54, minV: 190, maxV: 260, pair: 0.24, burnt: 0.16 };
+          return { gap: 0.72, minV: 145, maxV: 210, pair: 0, burnt: 0 };
+        }
+
+        function spawnDrop(atX, burnt) {
           const el = document.createElement("i");
-          el.className = "drop";
+          el.className = burnt ? "drop burnt" : "drop";
           const w = stage.clientWidth;
-          const obj = { el, x: 18 + Math.random() * (w - 36), y: -32, v: 145 + Math.random() * 65, r: 14 };
+          const p = pace();
+          const xPos = atX == null ? 18 + Math.random() * (w - 36) : Math.max(18, Math.min(w - 18, atX));
+          const obj = { el, x: xPos, y: -32, v: p.minV + Math.random() * (p.maxV - p.minV), r: 14, burnt: !!burnt };
           el.style.left = obj.x + "px";
           stage.appendChild(el);
           items.push(obj);
+        }
+
+        function spawnWave() {
+          if (items.length >= 3) return;
+          const w = stage.clientWidth;
+          const p = pace();
+          dropped++;
+          if (items.length < 2 && Math.random() < p.pair) {
+            spawnDrop(26 + Math.random() * 36, Math.random() < p.burnt);
+            spawnDrop(w - 62 + Math.random() * 28, Math.random() < p.burnt);
+          } else {
+            spawnDrop(null, dropped > 4 && Math.random() < p.burnt);
+          }
+        }
+
+        function playHurt(kind, beanX) {
+          stage.classList.remove("hurt");
+          bottle.classList.remove("hurt");
+          $("lifeBar").classList.remove("lost");
+          void stage.offsetWidth;
+          stage.classList.add("hurt");
+          bottle.classList.add("hurt");
+          $("lifeBar").classList.add("lost");
+          const pop = document.createElement("b");
+          pop.className = "life-pop";
+          pop.textContent = "-1";
+          stage.appendChild(pop);
+          setTimeout(() => pop.remove(), 720);
+          const puff = document.createElement("i");
+          puff.className = "hurt-puff";
+          puff.style.left = (kind === "burnt" ? x * stage.clientWidth : beanX) + "px";
+          puff.style.top = (stage.clientHeight - bottle.offsetHeight - 8) + "px";
+          stage.appendChild(puff);
+          setTimeout(() => puff.remove(), 520);
+          const bean = document.createElement("i");
+          if (kind === "burnt") {
+            bean.className = "reject-bean";
+            bean.style.left = (x * stage.clientWidth) + "px";
+            bean.style.top = (stage.clientHeight - bottle.offsetHeight - 18) + "px";
+            bean.style.setProperty("--dx", (beanX < x * stage.clientWidth ? -34 : 34) + "px");
+          } else {
+            bean.className = "miss-splash";
+            bean.style.left = beanX + "px";
+            bean.style.top = (stage.clientHeight - 28) + "px";
+          }
+          stage.appendChild(bean);
+          setTimeout(() => bean.remove(), 620);
+          setTimeout(() => {
+            stage.classList.remove("hurt");
+            bottle.classList.remove("hurt");
+            $("lifeBar").classList.remove("lost");
+          }, 460);
+        }
+
+        function loseLife(kind, beanX) {
+          lives = Math.max(0, lives - 1);
+          updateHud();
+          buzz([28, 40, 28]);
+          playHurt(kind, beanX);
+          if (lives <= 0) {
+            running = false;
+            cancelAnimationFrame(raf);
+            items.forEach((o) => o.el.remove());
+            items = [];
+            setTimeout(() => finishBottle(false), 520);
+          }
         }
 
         function burst(host) {
@@ -600,14 +1025,16 @@
           }
         }
 
-        function finishBottle() {
+        function finishBottle(won) {
+          if (!running && fortuneCard.classList.contains("show")) return;
           running = false;
           cancelAnimationFrame(raf);
           items.forEach((o) => o.el.remove());
           items = [];
-          caught = GOAL;
+          if (won) caught = GOAL;
+          x = 0.5;
+          position();
           updateHud();
-          $("fortuneText").textContent = message;
           const notes = [
             "A little treat for your next coffee.",
             "Because good things deserve a little extra.",
@@ -616,15 +1043,29 @@
             "Come back soon. We saved you a little something.",
             "One more reason to make this your coffee stop."
           ];
-          $("coupon").classList.toggle("show", deal.discount);
           if (deal.discount) {
             $("couponCode").textContent = deal.percent + "% OFF";
             $("couponNote").textContent = notes[Math.floor(Math.random() * notes.length)];
+            $("coupon").classList.add("show");
+          } else {
+            $("coupon").classList.remove("show");
           }
-          fortuneCard.classList.add("show");
+          if (won) {
+            $("shakeTitle").textContent = "The bottle is full.";
+            $("shakeCopy").textContent = "Shake your phone to turn the beans into powder. Or tap Show.";
+            $("hintline").textContent = "BOTTLE IS FULL · TAP SHOW";
+          } else {
+            $("shakeTitle").textContent = "You couldn't fill the bottle, but that's okay.";
+            $("shakeCopy").textContent = "Here, we don't follow a script.\nSo here's your bean whisper anyway.";
+            $("hintline").textContent = "TAP SHOW FOR YOUR BEAN WHISPER";
+          }
+          bottle.classList.remove("wait");
+          void bottle.offsetWidth;
+          bottle.classList.add("wait");
+          fortuneCard.classList.add("show", "wait-shake");
           burst(fortuneCard);
           buzz([22, 46, 22, 46, 36]);
-          $("hintline").textContent = "BOTTLE IS FULL · OPEN THE BEAN";
+          armShake();
         }
 
         function loop(now) {
@@ -635,28 +1076,39 @@
           const h = stage.clientHeight;
           const bw = bottle.offsetWidth;
           spawn += dt;
-          if (spawn > 0.72) { spawnDrop(); spawn = 0; }
+          if (spawn > pace().gap) { spawnWave(); spawn = 0; }
           const bottleTop = h - bottle.offsetHeight - 16;
-          const bL = x * w - bw / 2 + 5;
-          const bR = x * w + bw / 2 - 5;
+          const mouthTop = bottleTop + bottle.offsetHeight * (44 / 440);
+          const mouthW = bw * 0.46;
+          const bL = x * w - mouthW / 2;
+          const bR = x * w + mouthW / 2;
           for (let i = items.length - 1; i >= 0; i--) {
             const it = items[i];
             it.y += it.v * dt;
             it.el.style.top = it.y + "px";
-            const hit = it.y + it.r >= bottleTop && it.y <= bottleTop + 28 && it.x >= bL - it.r && it.x <= bR + it.r;
+            const hit = it.y + it.r >= mouthTop && it.y <= mouthTop + 26 && it.x >= bL - it.r && it.x <= bR + it.r;
             if (hit) {
-              caught++;
               it.el.remove();
               items.splice(i, 1);
               bottle.classList.remove("pop");
               void bottle.offsetWidth;
               bottle.classList.add("pop");
-              buzz(16);
-              updateHud();
-              if (caught >= GOAL) { finishBottle(); return; }
+              if (it.burnt) {
+                loseLife("burnt", it.x);
+                if (lives <= 0) return;
+              } else {
+                caught++;
+                buzz(16);
+                updateHud();
+                if (caught >= GOAL) { finishBottle(true); return; }
+              }
             } else if (it.y > h + 30) {
               it.el.remove();
               items.splice(i, 1);
+              if (!it.burnt) {
+                loseLife("miss", it.x);
+                if (lives <= 0) return;
+              }
             }
           }
           raf = requestAnimationFrame(loop);
@@ -697,79 +1149,379 @@
         });
         $("start").addEventListener("click", start);
 
-        function crack() {
-          if (opened) return;
-          opened = true;
-          buzz(14);
-          const stage = $("cookieStage");
-          const cookie = $("cookie");
-          stage.classList.add("is-cracking");
-          cookie.disabled = true;
-          cookie.style.display = "none";
+        let shakeArmed = false;
+        let powderReady = false;
+        let revealed = false;
+        let scratching = false;
+        let scratchCount = 0;
 
-          const split = document.createElement("div");
-          split.className = "cookie-split";
-          split.setAttribute("aria-hidden", "true");
-          ["left", "right"].forEach((side) => {
-            const half = document.createElement("span");
-            half.className = "half " + side;
-            const glyph = document.createElement("span");
-            glyph.className = "half-glyph";
-            glyph.className = "bean-shape";
-            half.appendChild(glyph);
-            split.appendChild(half);
-          });
-          stage.appendChild(split);
-
-          const tones = ["#f6e2b8", "#e8c48a", "#d7a15f", "#f3d7a2", "#c48a55", "#a86b3c"];
-          for (let i = 0; i < 22; i++) {
-            const crumb = document.createElement("i");
-            crumb.className = "crumb";
-            const size = i < 5 ? 8 + Math.random() * 6 : 4 + Math.random() * 5;
-            crumb.style.background = tones[i % tones.length];
-            crumb.style.width = size.toFixed(1) + "px";
-            crumb.style.height = (size * (0.55 + Math.random() * 0.7)).toFixed(1) + "px";
-            crumb.style.left = (46 + Math.random() * 8).toFixed(1) + "%";
-            crumb.style.animationDelay = (Math.random() * 0.08).toFixed(3) + "s";
-            crumb.style.setProperty("--dx", (Math.random() * 150 - 75).toFixed(1) + "px");
-            crumb.style.setProperty("--dy", (36 + Math.random() * 70).toFixed(1) + "px");
-            crumb.style.setProperty("--rot", (Math.random() * 260 - 130).toFixed(0) + "deg");
-            stage.appendChild(crumb);
-          }
-
-          $("cookieInstruction").textContent = "";
-          $("cookieSub").textContent = "";
-          setTimeout(() => {
-            stage.style.display = "none";
-            $("cookieInstruction").style.display = "none";
-            $("cookieSub").style.display = "none";
-            paper.classList.add("show");
-            burst(fortuneCard);
-            buzz([16, 40, 28]);
-          }, 1080);
-          setTimeout(() => { $("fortuneActions").classList.add("show"); }, 1560);
+        function armShake() {
+          if (shakeArmed) return;
+          shakeArmed = true;
+          window.addEventListener("devicemotion", onShake);
         }
 
-        $("cookie").addEventListener("click", () => {
-          const now = Date.now();
-          if (now - lastTap < 550) crack();
-          lastTap = now;
+        function onShake(e) {
+          const a = e.accelerationIncludingGravity;
+          if (!a || opened) return;
+          const mag = Math.abs(a.x || 0) + Math.abs(a.y || 0) + Math.abs(a.z || 0);
+          if (mag > 28) grind();
+        }
+
+        async function askMotion() {
+          const motion = window.DeviceMotionEvent;
+          if (motion && typeof motion.requestPermission === "function") {
+            try { await motion.requestPermission(); } catch (e) {}
+          }
+          grind();
+        }
+
+        function grind() {
+          if (opened || !fortuneCard.classList.contains("show")) return;
+          opened = true;
+          buzz([18, 40, 18, 40, 30]);
+          fortuneCard.classList.remove("show", "wait-shake");
+          bottle.classList.remove("grinding", "wait");
+          void bottle.offsetWidth;
+          bottle.classList.add("grinding");
+          setTimeout(showPowder, 1100);
+        }
+
+        async function showPowder() {
+          fortuneCard.classList.remove("wait-shake");
+          fortuneCard.classList.add("show", "scratching");
+          $("shakePanel").hidden = true;
+          $("whisperStage").hidden = false;
+          $("sharePreview").classList.add("show");
+          await paintShareCard($("shareCanvas"));
+          const canvas = $("powder");
+          const paint = () => {
+            const cardBox = $("sharePreview").getBoundingClientRect();
+            if (cardBox.width < 8 || cardBox.height < 8) {
+              requestAnimationFrame(paint);
+              return;
+            }
+            const ratio = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.max(1, Math.round(cardBox.width * ratio));
+            canvas.height = Math.max(1, Math.round(cardBox.height * ratio));
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#6a3a22";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            const tones = ["#8a4e2c", "#c4844c", "#5a2e18", "#a86b3c", "#e0b07a"];
+            for (let i = 0; i < 1400; i++) {
+              ctx.fillStyle = tones[i % tones.length];
+              ctx.fillRect(Math.random() * canvas.width, Math.random() * canvas.height, 2 + Math.random() * 4, 2 + Math.random() * 3);
+            }
+            powderReady = true;
+            $("hintline").textContent = "SCRATCH THE POWDER";
+          };
+          requestAnimationFrame(paint);
+        }
+
+        function scratchAt(e) {
+          if (!powderReady || revealed) return;
+          const canvas = $("powder");
+          const box = canvas.getBoundingClientRect();
+          const x = (e.clientX - box.left) * (canvas.width / box.width);
+          const y = (e.clientY - box.top) * (canvas.height / box.height);
+          const ctx = canvas.getContext("2d");
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.beginPath();
+          ctx.arc(x, y, 28 * (canvas.width / box.width), 0, Math.PI * 2);
+          ctx.fill();
+          scratchCount++;
+          if (scratchCount % 8 === 0 && clearedEnough(ctx, canvas)) revealWhisper();
+        }
+
+        function clearedEnough(ctx, canvas) {
+          const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+          let clear = 0;
+          let total = 0;
+          for (let i = 3; i < data.length; i += 32) {
+            total++;
+            if (data[i] < 40) clear++;
+          }
+          return total > 0 && clear / total > 0.55;
+        }
+
+        function revealWhisper() {
+          if (revealed) return;
+          revealed = true;
+          powderReady = false;
+          $("powder").style.display = "none";
+          $("scratchHint").hidden = true;
+          fortuneCard.classList.remove("scratching");
+          fortuneCard.classList.add("revealed");
+          $("fortuneActions").classList.add("show");
+          $("shareNote").classList.add("show");
+          burst(fortuneCard);
+          buzz([16, 40, 28]);
+          $("hintline").textContent = "YOUR BEAN WHISPER";
+        }
+
+        function loadLogo() {
+          return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = () => reject(new Error("logo"));
+            img.src = "../media/logo.jpg";
+          });
+        }
+
+        function wrapLines(ctx, text, maxWidth) {
+          const words = String(text || "").split(/\s+/).filter(Boolean);
+          const lines = [];
+          let line = "";
+          words.forEach((word) => {
+            const next = line ? line + " " + word : word;
+            if (ctx.measureText(next).width > maxWidth && line) {
+              lines.push(line);
+              line = word;
+            } else {
+              line = next;
+            }
+          });
+          if (line) lines.push(line);
+          return lines;
+        }
+
+        let sharePhoto = null;
+        let sharePhotoUrl = "";
+
+        function roundedRect(ctx, x, y, w, h, r) {
+          const radius = Math.min(r, w / 2, h / 2);
+          ctx.beginPath();
+          ctx.moveTo(x + radius, y);
+          ctx.arcTo(x + w, y, x + w, y + h, radius);
+          ctx.arcTo(x + w, y + h, x, y + h, radius);
+          ctx.arcTo(x, y + h, x, y, radius);
+          ctx.arcTo(x, y, x + w, y, radius);
+          ctx.closePath();
+        }
+
+        function drawCover(ctx, img, W, H, blurPx) {
+          const pad = blurPx * 3;
+          const scale = Math.max((W + pad * 2) / img.width, (H + pad * 2) / img.height);
+          const dw = img.width * scale;
+          const dh = img.height * scale;
+          if (blurPx > 0) ctx.filter = "blur(" + blurPx + "px)";
+          ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+          ctx.filter = "none";
+        }
+
+        function drawBean(ctx, x, y, rot) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(rot);
+          ctx.fillStyle = "#8a4a28";
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 28, 40, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#e0a56a";
+          ctx.beginPath();
+          ctx.ellipse(-8, -12, 7, 10, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#3a1c10";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(0, -26);
+          ctx.quadraticCurveTo(6, 0, 0, 26);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        function drawSpark(ctx, x, y) {
+          ctx.strokeStyle = "#e8b56a";
+          ctx.lineWidth = 7;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x + 18, y - 28);
+          ctx.moveTo(x + 22, y + 6);
+          ctx.lineTo(x + 46, y - 10);
+          ctx.moveTo(x + 8, y + 22);
+          ctx.lineTo(x + 34, y + 18);
+          ctx.stroke();
+        }
+
+        async function paintShareCard(canvas) {
+          if (document.fonts && document.fonts.ready) await document.fonts.ready;
+          let logo = null;
+          try { logo = await loadLogo(); } catch (e) {}
+          const W = canvas.width;
+          const H = canvas.height;
+          const ctx = canvas.getContext("2d");
+          ctx.clearRect(0, 0, W, H);
+          if (sharePhoto) {
+            drawCover(ctx, sharePhoto, W, H, 10);
+            ctx.fillStyle = "rgba(0,0,0,0.42)";
+            ctx.fillRect(0, 0, W, H);
+          } else {
+            const bg = ctx.createLinearGradient(0, 0, 0, H);
+            bg.addColorStop(0, "#4c3024");
+            bg.addColorStop(1, "#1b120e");
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 0, W, H);
+          }
+
+          ctx.save();
+          roundedRect(ctx, 28, 28, W - 56, H - 56, 54);
+          ctx.strokeStyle = "#e8c9a0";
+          ctx.lineWidth = 5;
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = "#f4e6d4";
+          ctx.font = '500 28px "DM Mono", monospace';
+          if ("letterSpacing" in ctx) ctx.letterSpacing = "4px";
+          ctx.fillText("YOUR BEAN WHISPER", W / 2, 118);
+          if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+          ctx.strokeStyle = "#f4e6d4aa";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(118, 118);
+          ctx.lineTo(318, 118);
+          ctx.moveTo(W - 318, 118);
+          ctx.lineTo(W - 118, 118);
+          ctx.stroke();
+          drawSpark(ctx, W - 168, 86);
+
+          ctx.fillStyle = "#fbf4ec";
+          let size = 68;
+          const maxW = W - 180;
+          ctx.font = '400 ' + size + 'px "Instrument Serif", serif';
+          let lines = wrapLines(ctx, message, maxW);
+          while ((lines.length > 5 || lines.some((line) => ctx.measureText(line).width > maxW)) && size > 40) {
+            size -= 2;
+            ctx.font = '400 ' + size + 'px "Instrument Serif", serif';
+            lines = wrapLines(ctx, message, maxW);
+          }
+          const lineH = Math.round(size * 1.2);
+          const blockH = lines.length * lineH;
+          let y = H / 2 - blockH / 2 - 8;
+          lines.forEach((line) => {
+            ctx.fillText(line, W / 2, y);
+            y += lineH;
+          });
+
+          ctx.strokeStyle = "#e0b56a";
+          ctx.lineWidth = 6;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(W / 2 - 150, y + 28);
+          ctx.quadraticCurveTo(W / 2, y + 8, W / 2 + 150, y + 28);
+          ctx.stroke();
+
+          ctx.fillStyle = "#f4e6d4";
+          ctx.font = '500 24px "DM Mono", monospace';
+          if ("letterSpacing" in ctx) ctx.letterSpacing = "4px";
+          ctx.fillText("POWERED BY", W / 2, H - 248);
+          if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+          ctx.strokeStyle = "#f4e6d4aa";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(168, H - 248);
+          ctx.lineTo(368, H - 248);
+          ctx.moveTo(W - 368, H - 248);
+          ctx.lineTo(W - 168, H - 248);
+          ctx.stroke();
+
+          if (logo) {
+            const logoSize = 148;
+            const lx = (W - logoSize) / 2;
+            const ly = H - 214;
+            ctx.save();
+            roundedRect(ctx, lx, ly, logoSize, logoSize, 32);
+            ctx.clip();
+            ctx.drawImage(logo, lx, ly, logoSize, logoSize);
+            ctx.restore();
+          }
+          drawBean(ctx, 118, H - 148, -0.5);
+          drawBean(ctx, 168, H - 118, 0.35);
+          drawSpark(ctx, 92, H - 230);
+        }
+
+        async function makeShareJpeg() {
+          const canvas = document.createElement("canvas");
+          canvas.width = 1080;
+          canvas.height = 1350;
+          await paintShareCard(canvas);
+          return new Promise((resolve, reject) => {
+            canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error("jpeg")), "image/jpeg", 0.92);
+          });
+        }
+
+        async function refreshSharePreview() {
+          const preview = $("sharePreview");
+          const canvas = $("shareCanvas");
+          if (!preview || !canvas) return;
+          await paintShareCard(canvas);
+          preview.classList.add("show");
+          $("shareNote").classList.add("show");
+        }
+
+        $("shakeBtn").addEventListener("click", askMotion);
+        $("powder").addEventListener("pointerdown", (e) => {
+          scratching = true;
+          $("powder").setPointerCapture?.(e.pointerId);
+          scratchAt(e);
         });
-        $("cookie").addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); crack(); }
+        $("powder").addEventListener("pointermove", (e) => {
+          if (scratching) scratchAt(e);
+        });
+        $("powder").addEventListener("pointerup", () => {
+          scratching = false;
+          const canvas = $("powder");
+          if (powderReady && clearedEnough(canvas.getContext("2d"), canvas)) revealWhisper();
+        });
+        $("powder").addEventListener("pointercancel", () => { scratching = false; });
+        $("sharePhoto").addEventListener("change", () => {
+          const file = $("sharePhoto").files && $("sharePhoto").files[0];
+          $("sharePhoto").value = "";
+          if (!file) return;
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            if (sharePhotoUrl) URL.revokeObjectURL(sharePhotoUrl);
+            sharePhotoUrl = url;
+            sharePhoto = img;
+            $("shareClear").hidden = false;
+            refreshSharePreview();
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(url);
+            $("share").textContent = "Try another photo";
+          };
+          img.src = url;
         });
         $("share").addEventListener("click", async () => {
-          const text = "My OFFSCRIPT note: “" + message + "”";
-          if (navigator.share) {
-            try { await navigator.share({ text }); } catch (e) {}
-          } else {
-            try {
-              await navigator.clipboard.writeText(text);
-              $("share").textContent = "Copied";
-            } catch (e) {
-              $("share").textContent = "Copy the note above";
+          $("share").disabled = true;
+          try {
+            const blob = await makeShareJpeg();
+            const file = new File([blob], "bean-whisper.jpg", { type: "image/jpeg" });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({ files: [file], title: "Bean whisper" });
+            } else {
+              const link = document.createElement("a");
+              link.href = URL.createObjectURL(blob);
+              link.download = "bean-whisper.jpg";
+              link.click();
+              setTimeout(() => URL.revokeObjectURL(link.href), 1500);
+              $("share").textContent = "Saved";
             }
+          } catch (e) {
+            if (!e || e.name !== "AbortError") $("share").textContent = "Could not make the picture";
           }
+          $("share").disabled = false;
+        });
+        $("shareClear").addEventListener("click", () => {
+          if (sharePhotoUrl) URL.revokeObjectURL(sharePhotoUrl);
+          sharePhotoUrl = "";
+          sharePhoto = null;
+          $("shareClear").hidden = true;
+          refreshSharePreview();
         });
         window.addEventListener("resize", position);
         position();
