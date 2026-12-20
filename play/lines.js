@@ -19,7 +19,7 @@
     "key": "couple",
     "code": "cp",
     "name": "Couple",
-    "hint": "Two people together",
+    "hint": "Two people",
     "mark": "❤️",
     "group": "main",
     "lines": [
@@ -59,7 +59,7 @@
     "key": "friends",
     "code": "fr",
     "name": "Friends",
-    "hint": "Group outing",
+    "hint": "A group",
     "mark": "👯",
     "group": "main",
     "lines": [
@@ -99,7 +99,7 @@
     "key": "family",
     "code": "fa",
     "name": "Family",
-    "hint": "Family visit",
+    "hint": "A family",
     "mark": "👨‍👩‍👧",
     "group": "main",
     "lines": [
@@ -118,8 +118,8 @@
   {
     "key": "corporate",
     "code": "co",
-    "name": "Corporate warrior",
-    "hint": "Office or a laptop",
+    "name": "Office",
+    "hint": "Office clothes or a laptop",
     "mark": "💼",
     "group": "main",
     "lines": [
@@ -159,7 +159,7 @@
     "key": "student",
     "code": "st",
     "name": "Student",
-    "hint": "Classes, exams, campus",
+    "hint": "Books or campus",
     "mark": "🎒",
     "group": "main",
     "lines": [
@@ -176,30 +176,10 @@
     ]
   },
   {
-    "key": "entrepreneur",
-    "code": "en",
-    "name": "Entrepreneur",
-    "hint": "Building something",
-    "mark": "🚀",
-    "group": "main",
-    "lines": [
-      "May your risks be calculated and your coffee be unlimited.",
-      "Your next customer might be closer than you think.",
-      "Every big business once started with someone saying, 'Hear me out.'",
-      "Not every day needs to be a growth day. Some days are for surviving.",
-      "Your competition is probably also pretending to have everything figured out.",
-      "Keep building. The best things take time.",
-      "May your cash flow be positive and your stress levels negative.",
-      "One day, you'll tell this story differently. Keep going.",
-      "Small steps count, especially when you're building something big.",
-      "May your boldest idea find its moment."
-    ]
-  },
-  {
     "key": "traveller",
     "code": "tr",
     "name": "Traveller",
-    "hint": "Bags, tickets, a trip",
+    "hint": "Bags or a trip",
     "mark": "✈️",
     "group": "main",
     "lines": [
@@ -218,8 +198,8 @@
   {
     "key": "solo",
     "code": "so",
-    "name": "Solo visitor",
-    "hint": "Here on their own",
+    "name": "Alone",
+    "hint": "Here by themselves",
     "mark": "☕",
     "group": "main",
     "lines": [
@@ -259,7 +239,7 @@
     "key": "fitness",
     "code": "fi",
     "name": "Fitness",
-    "hint": "Sportswear, a gym bag, a run",
+    "hint": "Gym clothes",
     "mark": "🏃",
     "group": "main",
     "lines": [
@@ -279,7 +259,7 @@
     "key": "fashion",
     "code": "fs",
     "name": "Fashion",
-    "hint": "Dressed like they mean it",
+    "hint": "Dressed up",
     "mark": "✨",
     "group": "main",
     "lines": [
@@ -298,8 +278,8 @@
   {
     "key": "coffeepro",
     "code": "cf",
-    "name": "Coffee lover",
-    "hint": "Curious about the coffee",
+    "name": "Coffee fan",
+    "hint": "Asking about the coffee",
     "mark": "🫖",
     "group": "main",
     "lines": [
@@ -318,8 +298,8 @@
   {
     "key": "petparent",
     "code": "pe",
-    "name": "Pet parent",
-    "hint": "A pet came too",
+    "name": "With a pet",
+    "hint": "A pet came with them",
     "mark": "🐾",
     "group": "main",
     "lines": [
@@ -338,8 +318,8 @@
   {
     "key": "mystery",
     "code": "my",
-    "name": "Surprise",
-    "hint": "You can't tell — a wildcard",
+    "name": "Not sure",
+    "hint": "You cannot tell",
     "mark": "🌟",
     "group": "main",
     "lines": [
@@ -376,13 +356,23 @@
     ]
   },
   {
-    "key": "creative",
-    "code": "cr",
-    "name": "Maker",
-    "hint": "Sketchbook, camera, making",
-    "mark": "🎨",
+    "key": "influencer",
+    "code": "in",
+    "name": "Influencer",
+    "hint": "Filming or taking photos",
+    "mark": "📱",
     "group": "more",
     "lines": [
+      "Your next post might start right here.",
+      "You make a normal moment look worth saving.",
+      "Take the photo. Then take a sip.",
+      "May the light be kind, and the comments kinder.",
+      "You notice the small things. That is your gift.",
+      "Enjoy this cup first. The camera can wait.",
+      "A good day is worth sharing. So is good coffee.",
+      "May your next video feel easy and true.",
+      "People like the real you. Keep showing that.",
+      "Here's to the person who makes a moment last.",
       "Your next masterpiece might begin with a terrible first draft.",
       "Make something that makes you feel something.",
       "Don't wait for inspiration. Give it somewhere to find you.",
@@ -396,30 +386,10 @@
     ]
   },
   {
-    "key": "bookworm",
-    "code": "bk",
-    "name": "Bookworm",
-    "hint": "A book came with them",
-    "mark": "📚",
-    "group": "more",
-    "lines": [
-      "Just one more chapter. Famous last words.",
-      "A good book takes you places. A good coffee lets you stay there.",
-      "May your next plot twist be a happy one.",
-      "Some people collect things. You collect entire worlds.",
-      "The right story finds you at the right time.",
-      "Your TBR pile is a lifestyle, not a problem.",
-      "Keep turning pages. Yours included.",
-      "A quiet corner and a good story: excellent taste.",
-      "May your next chapter be your favourite yet.",
-      "Every good story deserves a little pause."
-    ]
-  },
-  {
     "key": "nightowl",
     "code": "no",
-    "name": "Night owl",
-    "hint": "Late, and in no hurry",
+    "name": "Late night",
+    "hint": "It is late",
     "mark": "🌙",
     "group": "more",
     "lines": [
@@ -439,7 +409,7 @@
     "key": "weekend",
     "code": "we",
     "name": "Weekend",
-    "hint": "Off the clock",
+    "hint": "Weekend",
     "mark": "🌤️",
     "group": "more",
     "lines": [
@@ -478,7 +448,7 @@
   {
     "key": "parentbreak",
     "code": "pb",
-    "name": "Parent with a kid",
+    "name": "With a child",
     "hint": "A child came with them",
     "mark": "🧒",
     "group": "more",
@@ -496,30 +466,10 @@
     ]
   },
   {
-    "key": "oldfriends",
-    "code": "of",
-    "name": "Old friends",
-    "hint": "Picking up an old thread",
-    "mark": "🤝",
-    "group": "more",
-    "lines": [
-      "Real friendship picks up right where it left off.",
-      "Some people don't need daily conversations to stay close.",
-      "May your stories get better with every retelling.",
-      "The best friendships age like good coffee. Actually, better.",
-      "You have too many memories to fit into one afternoon.",
-      "Here's to the people who knew you before you figured yourself out.",
-      "Keep making time for the people who make time stand still.",
-      "Old friends, new stories, same nonsense.",
-      "Some bonds don't need maintenance. Just another catch-up.",
-      "May there always be one more story to tell."
-    ]
-  },
-  {
     "key": "regular",
     "code": "rg",
     "name": "Regular",
-    "hint": "They've been in before",
+    "hint": "Been here before",
     "mark": "🔁",
     "group": "more",
     "lines": [
@@ -538,7 +488,7 @@
   {
     "key": "rainlover",
     "code": "rn",
-    "name": "Rainy day",
+    "name": "Rain",
     "hint": "Came in from the rain",
     "mark": "🌧️",
     "group": "more",

@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4eddf" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Catch the coffee — Go OFFSCRIPT</title>
-  <meta name="description" content="Catch the coffee and pour a one-time Go OFFSCRIPT fortune." />
+  <title>Fortune-bean game — Go OFFSCRIPT</title>
+  <meta name="description" content="Catch the coffee beans and open one for a note." />
   <link rel="icon" href="../media/logo.jpg" type="image/jpeg" />
   <link rel="apple-touch-icon" href="../media/logo.jpg" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Go OFFSCRIPT" />
-  <meta property="og:title" content="Catch the coffee — Go OFFSCRIPT" />
-  <meta property="og:description" content="Catch the coffee and pour a one-time Go OFFSCRIPT fortune." />
+  <meta property="og:title" content="Fortune-bean game — Go OFFSCRIPT" />
+  <meta property="og:description" content="Catch the coffee beans and open one for a note." />
   <meta property="og:url" content="https://ssabbarw.github.io/cold-coffee/play/" />
   <meta property="og:image" content="https://ssabbarw.github.io/cold-coffee/media/logo.jpg" />
   <meta property="og:image:secure_url" content="https://ssabbarw.github.io/cold-coffee/media/logo.jpg" />
@@ -21,8 +21,8 @@
   <meta property="og:image:height" content="760" />
   <meta property="og:image:alt" content="Go Off Script logo" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Catch the coffee — Go OFFSCRIPT" />
-  <meta name="twitter:description" content="Catch the coffee and pour a one-time Go OFFSCRIPT fortune." />
+  <meta name="twitter:title" content="Fortune-bean game — Go OFFSCRIPT" />
+  <meta name="twitter:description" content="Catch the coffee beans and open one for a note." />
   <meta name="twitter:image" content="https://ssabbarw.github.io/cold-coffee/media/logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -76,11 +76,17 @@
       background: #e88a5d55; filter: blur(55px); border-radius: 50%;
     }
     .drop {
-      position: absolute; top: -30px; width: 18px; height: 25px;
-      background: linear-gradient(135deg, #f7d4a4, #d9874e 48%, #71391f);
-      border-radius: 70% 30% 65% 35%;
-      filter: drop-shadow(0 2px 5px #10090680);
+      position: absolute; top: -30px; width: 16px; height: 23px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 28%, #e0a56a 0 16%, transparent 17%),
+        linear-gradient(160deg, #c4844c, #8a4a28 58%, #5a2c16);
+      box-shadow: inset -3px -4px 6px #3a1a0c66, 0 2px 5px #10090680;
       z-index: 7; pointer-events: none;
+    }
+    .drop:after {
+      content: ""; position: absolute; left: 7px; top: 3px; width: 2px; height: 16px;
+      border-radius: 2px; background: #3a1c10; transform: rotate(10deg);
     }
     .bottle {
       position: absolute; bottom: 16px; left: 50%; width: 108px; height: 166px;
@@ -166,9 +172,22 @@
     .fortune-kicker { font: 10px "DM Mono", monospace; letter-spacing: 0.18em; color: #e99a70; text-transform: uppercase; }
     .cookie-stage { height: 170px; width: 240px; display: grid; place-items: center; position: relative; margin: 8px auto 4px; overflow: visible; }
     .cookie {
-      font-size: 92px; line-height: 1; filter: drop-shadow(0 10px 22px #e9a35b55);
+      filter: drop-shadow(0 10px 22px #e9a35b55);
       animation: cookieShine 1.8s ease-in-out infinite, cookieSpin 3.8s ease-in-out infinite;
       cursor: pointer; user-select: none; background: none; border: 0; padding: 0;
+    }
+    .bean-shape {
+      display: block; width: var(--bean-w, 72px); height: var(--bean-h, 100px);
+      border-radius: 52% 48% 50% 50% / 46% 46% 54% 54%;
+      background:
+        radial-gradient(circle at 30% 26%, #e8b57a 0 14%, transparent 15%),
+        linear-gradient(165deg, #c98a52, #8d4e2a 52%, #5c3018);
+      box-shadow: inset -10px -12px 16px #3a1a0c66;
+      position: relative;
+    }
+    .bean-shape:after {
+      content: ""; position: absolute; left: 50%; top: 12%; width: 7px; height: 74%;
+      margin-left: -3px; border-radius: 50%; border-left: 3px solid #3a1c10; transform: rotate(7deg);
     }
     .cookie-glint {
       position: absolute; width: 150px; height: 90px; border-radius: 50%; background: #ffd89a55;
@@ -191,11 +210,10 @@
     .cookie-split { position: absolute; inset: 0; pointer-events: none; }
     .half {
       position: absolute; left: 50%; top: 46%;
-      width: 0.5em; height: 1.05em; overflow: hidden;
-      font-size: 92px; line-height: 1;
+      width: calc(var(--bean-w, 72px) / 2); height: var(--bean-h, 100px); overflow: hidden;
     }
-    .half-glyph { display: block; width: 1em; font-size: 1em; line-height: 1; }
-    .half.right .half-glyph { transform: translateX(-0.5em); }
+    .half .bean-shape { width: var(--bean-w, 72px); height: var(--bean-h, 100px); }
+    .half.right .bean-shape { margin-left: calc(var(--bean-w, 72px) / -2); }
     .half.left { transform-origin: 100% 55%; animation: halfLeft 0.78s cubic-bezier(0.16, 0.82, 0.28, 1) forwards; }
     .half.right { transform-origin: 0% 55%; animation: halfRight 0.78s cubic-bezier(0.16, 0.82, 0.28, 1) forwards; }
     @keyframes halfLeft {
@@ -288,8 +306,7 @@
       .overlay { padding: 16px 14px; }
       .big { font-size: clamp(34px, 10vw, 48px); }
       .panel p, .ended p { font-size: 15px; }
-      .cookie, .half { font-size: 76px; }
-      .cookie-stage { height: 120px; }
+      .cookie-stage { --bean-w: 60px; --bean-h: 84px; height: 130px; }
       .fortune-text { font-size: clamp(22px, 6vw, 30px); }
       .paper { padding: 22px 18px 20px; }
       .fortune-card { padding: 12px; }
@@ -302,8 +319,7 @@
     @media (max-height: 700px) {
       .stage { min-height: 200px; }
       .eyebrow { font-size: 9px; }
-      .cookie-stage { height: 88px; }
-      .cookie, .half { font-size: 64px; }
+      .cookie-stage { --bean-w: 52px; --bean-h: 72px; height: 110px; }
       .ended { padding-block: 20px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -318,7 +334,7 @@
         <img src="../media/logo.jpg" width="768" height="760" alt="Go Off Script" />
         OFFSCRIPT <span>/</span> PLAY
       </div>
-      <div class="tag">A little coffee break</div>
+      <div class="tag">A short coffee game</div>
     </div>
 
     <section class="game ended" id="ended">
@@ -326,14 +342,14 @@
       <div class="eyebrow" id="endEyebrow">One moment</div>
       <h1 class="big" id="endTitle">Warming the cup.</h1>
       <p id="endCopy">The pour is on its way.</p>
-      <div class="quiet">A new person needs a new code</div>
+      <div class="quiet">Ask for a new code</div>
     </section>
 
     <section class="game" id="live" hidden>
       <header class="head">
         <div>
-          <div class="eyebrow">The daily caffeine dash</div>
-          <h1 class="title">Catch the <em>coffee.</em></h1>
+          <div class="eyebrow">Catch the beans</div>
+          <h1 class="title">Fill the <em>bottle.</em></h1>
         </div>
         <div class="stats">
           <div class="stat"><small>CAUGHT</small><strong id="score">00 / 15</strong></div>
@@ -341,7 +357,7 @@
         </div>
       </header>
       <div class="stage-wrap">
-        <div class="stage" id="stage" role="application" aria-label="Drag to move the bottle and catch falling coffee.">
+        <div class="stage" id="stage" role="application" aria-label="Move the bottle and catch the falling beans.">
           <div class="glow"></div>
           <div class="bottle" id="bottle">
             <div class="bottle-cap"></div>
@@ -354,22 +370,22 @@
           </div>
           <div class="overlay" id="intro">
             <div class="panel">
-              <div class="eyebrow">A tiny coffee break</div>
-              <div class="big">Catch a little<br /><em style="color:#e99a70">happiness.</em></div>
-              <p>Slide your finger to move the bottle. Catch the falling coffee. Fill it, and a fortune is waiting.</p>
-              <button class="btn" id="start" type="button">Let's play</button>
-              <div class="hint">Drag left and right · Misses don't count · This pour only happens once</div>
+              <div class="eyebrow">Fortune-bean game</div>
+              <div class="big">Catch the<br /><em style="color:#e99a70">beans.</em></div>
+              <p>Move the bottle with your finger. Catch 15 beans. Then open the bean for your note.</p>
+              <button class="btn" id="start" type="button">Start</button>
+              <div class="hint">Miss a bean? No problem. This game works only once.</div>
             </div>
           </div>
           <div class="fortune-card" id="fortuneCard" aria-live="polite">
             <div class="fortune-inner">
-              <div class="fortune-kicker">OFFSCRIPT · A LITTLE SURPRISE</div>
+              <div class="fortune-kicker">A note for you</div>
               <div class="cookie-stage" id="cookieStage">
                 <div class="cookie-glint"></div>
-                <button class="cookie" id="cookie" type="button" aria-label="Double tap to crack open the fortune cookie">🥠</button>
+                <button class="cookie" id="cookie" type="button" aria-label="Tap the bean twice to open it"><span class="bean-shape"></span></button>
               </div>
-              <div class="cookie-instruction" id="cookieInstruction">A fortune is waiting inside.</div>
-              <div class="cookie-sub" id="cookieSub">DOUBLE-TAP THE COOKIE TO OPEN</div>
+              <div class="cookie-instruction" id="cookieInstruction">A note is inside.</div>
+              <div class="cookie-sub" id="cookieSub">TAP THE BEAN TWICE TO OPEN</div>
               <div class="paper" id="paper">
                 <div class="paper-label">A note, just for you</div>
                 <div class="fortune-text" id="fortuneText"></div>
@@ -380,22 +396,22 @@
                 </div>
               </div>
               <div class="fortune-actions" id="fortuneActions">
-                <button class="btn secondary" id="share" type="button">Share your fortune</button>
+                <button class="btn secondary" id="share" type="button">Share your note</button>
               </div>
             </div>
           </div>
         </div>
         <div class="progress" aria-hidden="true"><span id="progressFill"></span></div>
-        <div class="hintline" id="hintline">MOVE THE BOTTLE · CATCH 15 DROPS TO FILL IT</div>
+        <div class="hintline" id="hintline">MOVE THE BOTTLE · CATCH 15 BEANS</div>
       </div>
       <footer class="bottom">
-        <div>Catch <b>coffee drops</b> · Keep the bottle moving</div>
-        <div>DRAG · CATCH · ONE POUR</div>
+        <div>Catch <b>beans</b> · Keep the bottle moving</div>
+        <div>MOVE · CATCH · ONE GAME</div>
       </footer>
     </section>
     <p class="credit">Site by <a href="https://wa.me/919350854915?text=Hi%20Sachin%2C%20I%20saw%20your%20work%20and%20wanted%20to%20connect." target="_blank" rel="noopener noreferrer">Sachin Sabbarwal</a></p>
   </main>
-  <noscript><p style="text-align:center">This pour needs JavaScript turned on.</p></noscript>
+  <noscript><p style="text-align:center">Turn on JavaScript to play.</p></noscript>
   <script src="lines.js"></script>
   <script>
     (function () {
@@ -404,10 +420,10 @@
       const live = $("live");
       const GOAL = 15;
       const expiredLines = [
-        "You tipped the cup over. A refresh sends the fortune back into the beans, and this pour will not start again.",
-        "Cold coffee we keep. A reloaded game we don't. Ask the booth for a fresh code.",
-        "This one already left the counter. The next cup needs a new scan.",
-        "The fortune slipped out the bottom. Sessions don't get a second sip."
+        "This game was already opened. Ask for a new code.",
+        "This game cannot start again. Ask for a new code.",
+        "This code was already used. Ask for a new one.",
+        "This game has ended. Ask for a new code."
       ];
 
       function showEnded(eyebrow, title, copy) {
@@ -489,17 +505,17 @@
       } else if (ticket && ticket.ok) {
         stripAddress();
         try { sessionStorage.setItem("os-live", ticket.token); } catch (e) {}
-        showEnded("One pour only", "This session has expired.", variant(ticket.token));
+        showEnded("Game over", "This game has ended.", variant(ticket.token));
       } else if (ticket && !ticket.ok && ticket.reason === "cold") {
         stripAddress();
-        showEnded("That code cooled off", "This session has expired.", "It stays warm for fifteen minutes. Ask the booth for a fresh pour.");
+        showEnded("Too late", "This code is too old.", "Ask the counter for a new code.");
       } else if (ticket && !ticket.ok) {
         stripAddress();
-        showEnded("This link doesn't pour", "The bottle stays empty.", "Something in the code was changed, so the cup never fills. Ask the counter for one they just made.");
+        showEnded("Code problem", "This code does not work.", "Ask the counter for a new code.");
       } else if (!ticket && hadLiveTab()) {
-        showEnded("One pour only", "This session has expired.", variant(sessionStorage.getItem("os-live")));
+        showEnded("Game over", "This game has ended.", variant(sessionStorage.getItem("os-live")));
       } else {
-        showEnded("Nothing in the bottle yet", "This one starts with a scan.", "Ask the counter for a code. Every cup gets its own link, and it only works once.");
+        showEnded("Scan to play", "Scan a code to start.", "Ask the counter for a code. Each code works only once.");
       }
 
       function boot(deal) {
@@ -608,7 +624,7 @@
           fortuneCard.classList.add("show");
           burst(fortuneCard);
           buzz([22, 46, 22, 46, 36]);
-          $("hintline").textContent = "THE BOTTLE IS FULL · OPEN THE COOKIE";
+          $("hintline").textContent = "BOTTLE IS FULL · OPEN THE BEAN";
         }
 
         function loop(now) {
@@ -699,7 +715,7 @@
             half.className = "half " + side;
             const glyph = document.createElement("span");
             glyph.className = "half-glyph";
-            glyph.textContent = "🥠";
+            glyph.className = "bean-shape";
             half.appendChild(glyph);
             split.appendChild(half);
           });
@@ -743,7 +759,7 @@
           if (e.key === "Enter" || e.key === " ") { e.preventDefault(); crack(); }
         });
         $("share").addEventListener("click", async () => {
-          const text = "My OFFSCRIPT fortune: “" + message + "”";
+          const text = "My OFFSCRIPT note: “" + message + "”";
           if (navigator.share) {
             try { await navigator.share({ text }); } catch (e) {}
           } else {
@@ -751,7 +767,7 @@
               await navigator.clipboard.writeText(text);
               $("share").textContent = "Copied";
             } catch (e) {
-              $("share").textContent = "Select the fortune to copy";
+              $("share").textContent = "Copy the note above";
             }
           }
         });

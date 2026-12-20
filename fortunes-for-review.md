@@ -77,7 +77,7 @@
 9. A little chaos with your favourite people is a pretty good life.
 10. May you always find your way back to each other.
 
-## Corporate warrior
+## Office
 
 1. Your hard work deserves recognition. Until then, coffee will do.
 2. One day, your out-of-office reply will be permanent. Keep going.
@@ -123,19 +123,6 @@
 9. Your dreams are bigger than your syllabus. Remember that.
 10. May your next result surprise you in the best way.
 
-## Entrepreneur
-
-1. May your risks be calculated and your coffee be unlimited.
-2. Your next customer might be closer than you think.
-3. Every big business once started with someone saying, 'Hear me out.'
-4. Not every day needs to be a growth day. Some days are for surviving.
-5. Your competition is probably also pretending to have everything figured out.
-6. Keep building. The best things take time.
-7. May your cash flow be positive and your stress levels negative.
-8. One day, you'll tell this story differently. Keep going.
-9. Small steps count, especially when you're building something big.
-10. May your boldest idea find its moment.
-
 ## Traveller
 
 1. May your journeys be long and your layovers short.
@@ -149,7 +136,7 @@
 9. May every detour lead to a story worth telling.
 10. Somewhere new is always a good place to begin.
 
-## Solo visitor
+## Alone
 
 1. Sometimes the best company is your own.
 2. You are allowed to take the scenic route.
@@ -208,7 +195,7 @@
 9. A little extra is sometimes exactly enough.
 10. You make ordinary look intentional.
 
-## Coffee lover
+## Coffee fan
 
 1. You know your beans. We respect that.
 2. A good cup is a small ritual worth protecting.
@@ -221,7 +208,7 @@
 9. Here's to the people who read the tasting notes.
 10. You came for coffee. You stayed for the details.
 
-## Pet parent
+## With a pet
 
 1. Your pet thinks you're the best. Honestly, excellent judgement.
 2. May your camera roll stay full of paws and happy moments.
@@ -234,7 +221,7 @@
 9. Some friendships come with fur. The best kind of bonus.
 10. Give your co-pilot an extra cuddle today.
 
-## Surprise
+## Not sure
 
 1. Something unexpectedly good is heading your way.
 2. Today might be more interesting than you think.
@@ -267,33 +254,30 @@
 29. You don't have to earn this bit. It's already yours.
 30. Here's to a day that treats you kindly.
 
-## Maker
+## Influencer
 
-1. Your next masterpiece might begin with a terrible first draft.
-2. Make something that makes you feel something.
-3. Don't wait for inspiration. Give it somewhere to find you.
-4. Your weird ideas are probably your best ones.
-5. The world has enough copies. Keep being original.
-6. Make art. Break patterns. Drink coffee.
-7. Your imagination deserves more than a notes app.
-8. Keep making things only you could make.
-9. The idea that feels a little strange might be the one.
-10. Create first. Explain later.
+1. Your next post might start right here.
+2. You make a normal moment look worth saving.
+3. Take the photo. Then take a sip.
+4. May the light be kind, and the comments kinder.
+5. You notice the small things. That is your gift.
+6. Enjoy this cup first. The camera can wait.
+7. A good day is worth sharing. So is good coffee.
+8. May your next video feel easy and true.
+9. People like the real you. Keep showing that.
+10. Here's to the person who makes a moment last.
+11. Your next masterpiece might begin with a terrible first draft.
+12. Make something that makes you feel something.
+13. Don't wait for inspiration. Give it somewhere to find you.
+14. Your weird ideas are probably your best ones.
+15. The world has enough copies. Keep being original.
+16. Make art. Break patterns. Drink coffee.
+17. Your imagination deserves more than a notes app.
+18. Keep making things only you could make.
+19. The idea that feels a little strange might be the one.
+20. Create first. Explain later.
 
-## Bookworm
-
-1. Just one more chapter. Famous last words.
-2. A good book takes you places. A good coffee lets you stay there.
-3. May your next plot twist be a happy one.
-4. Some people collect things. You collect entire worlds.
-5. The right story finds you at the right time.
-6. Your TBR pile is a lifestyle, not a problem.
-7. Keep turning pages. Yours included.
-8. A quiet corner and a good story: excellent taste.
-9. May your next chapter be your favourite yet.
-10. Every good story deserves a little pause.
-
-## Night owl
+## Late night
 
 1. The night is young. Your sleep schedule is not.
 2. Some of the best ideas arrive after everyone else goes to bed.
@@ -339,7 +323,7 @@
 29. Wander home the long way.
 30. Here's to a day that refuses to be productive.
 
-## Parent with a kid
+## With a child
 
 1. This coffee is yours. Don't share it. You've earned it.
 2. Five minutes of peace can feel like a luxury. Enjoy every second.
@@ -351,19 +335,6 @@
 8. You're someone's safe place. Remember to be one for yourself, too.
 9. The small things you do matter more than you know.
 10. Take the pause. The rest can wait a moment.
-
-## Old friends
-
-1. Real friendship picks up right where it left off.
-2. Some people don't need daily conversations to stay close.
-3. May your stories get better with every retelling.
-4. The best friendships age like good coffee. Actually, better.
-5. You have too many memories to fit into one afternoon.
-6. Here's to the people who knew you before you figured yourself out.
-7. Keep making time for the people who make time stand still.
-8. Old friends, new stories, same nonsense.
-9. Some bonds don't need maintenance. Just another catch-up.
-10. May there always be one more story to tell.
 
 ## Regular
 
@@ -378,7 +349,7 @@
 9. You make this place a little more familiar. Thanks for that.
 10. Same place, new little surprise. Welcome back.
 
-## Rainy day
+## Rain
 
 1. Some days are made for rain, slow plans, and warm coffee.
 2. May the rain wash away a little of the week's noise.
