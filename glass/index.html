@@ -56,7 +56,9 @@
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
-      padding-bottom: calc(96px + var(--safe-b));
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
     }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
@@ -78,7 +80,8 @@
     }
     @keyframes drift { to { transform: translate(6vmax, 4vmax) scale(1.08); } }
 
-    .shell { width: 100%; max-width: 520px; margin: 0 auto; padding: 0 18px; }
+    .shell { width: 100%; max-width: 520px; margin: 0 auto; padding: 0 18px; flex: 1; display: flex; flex-direction: column; }
+    .right { display: flex; flex-direction: column; flex: 1; }
 
     /* Top bar */
     .topbar {
@@ -203,6 +206,11 @@
     .drop.d2 { right: 24%; top: 62%; animation-delay: 2s; }
     @keyframes drip { 0%, 60% { transform: translateY(0); opacity: 0.7; } 100% { transform: translateY(40px); opacity: 0; } }
 
+    @property --shine-angle {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+    }
     .float-chip {
       position: absolute; padding: 9px 12px; border-radius: 14px;
       background: rgba(20, 11, 7, 0.55); border: 1px solid var(--glass-line);
@@ -210,10 +218,28 @@
       font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 8px;
       animation: float 7s ease-in-out infinite;
     }
+    .float-chip::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+      background: conic-gradient(
+        from var(--shine-angle),
+        transparent 0deg,
+        transparent 248deg,
+        rgba(255, 248, 236, 0.18) 278deg,
+        rgba(255, 255, 255, 0.95) 308deg,
+        rgba(232, 195, 154, 0.75) 326deg,
+        transparent 360deg
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      animation: chipShine 2.8s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes chipShine { to { --shine-angle: 360deg; } }
     .float-chip small { display: block; font-size: 10px; font-weight: 600; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
     .float-chip .dot { width: 26px; height: 26px; border-radius: 9px; display: grid; place-items: center; background: rgba(232,195,154,0.15); color: var(--crema); }
     .float-chip.c1 { left: 0; top: 64px; animation-delay: -2s; }
-    .float-chip.c2 { right: 0; bottom: 58px; animation-delay: -4s; }
 
     /* Sticky nav */
     .nav-wrap {
@@ -428,11 +454,11 @@
     .ci.mail { background: rgba(232,195,154,0.14); color: var(--crema); }
     .ci.insta { background: rgba(255,92,122,0.12); color: var(--berry); }
     .contact.insta, .contact.mail { grid-column: 1 / -1; }
-    .contact.insta .txt b, .contact.mail .txt b { font-size: 14.5px; letter-spacing: -0.01em; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
     .contact .txt { flex: 1; min-width: 0; }
     .contact .txt small { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
     .contact .txt b { display: block; margin-top: 2px; font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .contact .go { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,240,225,0.06); color: var(--muted); }
+    .contact.insta .txt b, .contact.mail .txt b { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; overflow-wrap: anywhere; }
+    .contact .go { width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; background: rgba(255,240,225,0.06); color: var(--muted); }
     .contact .go svg { width: 16px; height: 16px; }
     .contact.lines { align-items: center; padding: 8px 8px 8px 14px; grid-column: 1 / -1; }
     .contact.lines:active { transform: none; }
@@ -453,101 +479,11 @@
       font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
     }
 
-    footer { padding: 34px 0 10px; text-align: center; }
+    footer { margin-top: auto; padding: 34px 0 calc(18px + var(--safe-b)); text-align: center; }
     footer .brand-line { font-family: "Instrument Serif", serif; font-size: 28px; font-style: italic; color: var(--crema); }
     footer p { margin-top: 6px; font-size: 12px; color: var(--muted); }
     footer .credit { margin-top: 10px; font-size: 11px; letter-spacing: 0.04em; color: var(--muted); }
     footer .credit a { color: var(--crema); text-decoration: underline; text-underline-offset: 2px; }
-
-    /* OFFSCRIPT Lab entry */
-    .lab-bar {
-      position: fixed; left: 50%; bottom: calc(14px + var(--safe-b)); z-index: 30;
-      transform: translateX(-50%) translateY(140%);
-      width: calc(100% - 28px); max-width: 480px;
-      min-height: 64px; padding: 10px 14px 10px 10px; border-radius: 22px;
-      display: flex; align-items: center; gap: 12px; text-align: left;
-      background: rgba(34, 20, 13, 0.78); border: 1px solid var(--glass-line);
-      backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4);
-      box-shadow: 0 20px 50px -10px rgba(0,0,0,0.7);
-      transition: transform 0.6s var(--ease);
-    }
-    .lab-bar.show { transform: translateX(-50%) translateY(0); }
-    .lab-bar:active { transform: translateX(-50%) translateY(0) scale(0.985); }
-    body.sheet-open .lab-bar { transform: translateX(-50%) translateY(140%); }
-    .lab-mark {
-      width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0;
-      display: grid; place-items: center;
-      background: linear-gradient(140deg, var(--crema-2), var(--crema)); color: var(--espresso);
-      font-family: "Instrument Serif", serif; font-style: italic; font-size: 24px; line-height: 1;
-    }
-    .lab-mark svg { width: 22px; height: 22px; }
-    .lab-copy { display: flex; flex-direction: column; min-width: 0; }
-    .lab-copy small {
-      font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 600;
-      letter-spacing: 0.14em; text-transform: uppercase; color: var(--crema);
-    }
-    .lab-copy b { font-size: 16px; letter-spacing: -0.02em; }
-    .lab-go {
-      margin-left: auto; width: 34px; height: 34px; border-radius: 12px; flex-shrink: 0;
-      display: grid; place-items: center; background: rgba(255,240,225,0.08); color: var(--crema);
-    }
-    .lab-go svg { width: 16px; height: 16px; }
-
-    .sheet-root { position: fixed; inset: 0; z-index: 50; }
-    .sheet-root[hidden] { display: none; }
-    .sheet-scrim {
-      position: absolute; inset: 0; border: 0; padding: 0;
-      background: rgba(8, 4, 2, 0.66); opacity: 0; transition: opacity 0.35s var(--ease);
-    }
-    .sheet {
-      position: absolute; left: 50%; bottom: 0; width: min(100%, 520px);
-      transform: translateX(-50%) translateY(110%);
-      max-height: min(88vh, 640px); overflow: auto;
-      padding: 10px 18px calc(22px + var(--safe-b));
-      border-radius: 28px 28px 0 0;
-      background: linear-gradient(180deg, #2a1b13 0%, #1a100b 40%, #140b07 100%);
-      border: 1px solid var(--glass-line); border-bottom: 0;
-      box-shadow: 0 -24px 60px rgba(0,0,0,0.45);
-      transition: transform 0.45s var(--ease);
-    }
-    .sheet-root.open .sheet-scrim { opacity: 1; }
-    .sheet-root.open .sheet { transform: translateX(-50%) translateY(0); }
-    body.sheet-open { overflow: hidden; }
-    .sheet-handle {
-      width: 42px; height: 4px; border-radius: 999px; margin: 4px auto 16px;
-      background: rgba(251, 244, 236, 0.22);
-    }
-    .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .sheet h2 {
-      font-family: "Instrument Serif", serif; font-weight: 400;
-      font-size: clamp(34px, 9vw, 46px); line-height: 0.95; letter-spacing: -0.03em; margin-top: 8px;
-    }
-    .sheet h2 em { color: var(--crema); }
-    .sheet-lead { margin: 10px 0 18px; color: var(--muted); font-size: 14px; max-width: 36ch; }
-    .sheet-close {
-      width: 36px; height: 36px; border-radius: 12px; flex-shrink: 0; margin-top: 4px;
-      display: grid; place-items: center; background: rgba(255,240,225,0.08); color: var(--text);
-    }
-    .sheet-close svg { width: 16px; height: 16px; }
-    .sheet-option {
-      display: flex; align-items: center; gap: 12px; width: 100%;
-      padding: 14px; margin-top: 10px; border-radius: 18px; text-align: left;
-      background: rgba(255, 240, 225, 0.05); border: 1px solid var(--glass-line);
-    }
-    .sheet-option:active { transform: scale(0.985); }
-    .sheet-no {
-      width: 42px; height: 42px; border-radius: 14px; flex-shrink: 0;
-      display: grid; place-items: center;
-      font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 600; color: var(--espresso);
-      background: linear-gradient(140deg, var(--crema-2), var(--crema));
-    }
-    .sheet-option:nth-of-type(2) .sheet-no { background: rgba(139, 227, 196, 0.9); }
-    .sheet-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-    .sheet-copy b { font-size: 15px; letter-spacing: -0.02em; line-height: 1.25; }
-    .sheet-copy b em { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; color: var(--crema); }
-    .sheet-copy small { color: var(--muted); font-size: 12px; font-weight: 600; line-height: 1.4; }
-    .sheet-arrow { margin-left: auto; color: var(--crema); flex-shrink: 0; }
-    .sheet-arrow svg { width: 18px; height: 18px; display: block; }
 
     .toast {
       position: fixed; left: 50%; top: calc(18px + env(safe-area-inset-top, 0px)); z-index: 40;
@@ -581,7 +517,6 @@
     }
 
     /* Desktop: split layout */    @media (min-width: 980px) {
-      body { padding-bottom: calc(96px + var(--safe-b)); }
       .shell { max-width: 1180px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 500px); gap: clamp(28px, 4vw, 72px); padding: 0 clamp(24px, 3vw, 48px); }
       .left, .right { min-width: 0; }
       .left { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; padding-bottom: 30px; }
@@ -591,7 +526,7 @@
       .brand-logo { width: 132px; }
       .stage { height: 320px; }
       .qr-block { display: block; margin-top: 18px; }
-      .right { padding-top: 24px; }
+      .right { padding-top: 24px; display: flex; flex-direction: column; }
       .nav-wrap { margin: 0 0 0; padding: 14px 0; }
     }
 
@@ -649,13 +584,7 @@
             <span class="dot">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>
             </span>
-            <span><small>Serve</small>Chilled</span>
-          </div>
-          <div class="float-chip c2">
-            <span class="dot">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6v4l2 3v11a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3V9l2-3V2z"/><path d="M9 6h6"/></svg>
-            </span>
-            <span><small>Glass</small>280 ml</span>
+            <span>Served chilled</span>
           </div>
         </div>
       </div>
@@ -837,7 +766,7 @@
             </div>
             <a class="contact mail" href="mailto:customer.offscript@gmail.com">
               <span class="ci mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 7l-10 6L2 7"/></svg></span>
-              <span class="txt"><small>Email</small><b>customer.offscript@gmail.com</b></span>
+              <span class="txt"><small>Email</small><b>customer.offscript@<wbr>gmail.com</b></span>
               <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
             </a>
             <a class="contact insta" href="https://www.instagram.com/go_offscript.business/" target="_blank" rel="noopener noreferrer">
@@ -861,52 +790,6 @@
         <p class="credit">Site by <a href="https://wa.me/919350854915?text=Hi%20Sachin%2C%20I%20saw%20your%20work%20and%20wanted%20to%20connect." target="_blank" rel="noopener noreferrer">Sachin Sabbarwal</a></p>
       </footer>
     </main>
-  </div>
-
-  <button class="lab-bar" type="button" id="lab-open" aria-haspopup="dialog" aria-expanded="false" aria-controls="lab-sheet">
-    <span class="lab-mark" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l1.2 4.2L17.5 8.5 13.2 9.7 12 14l-1.2-4.3L6.5 8.5l4.3-1.3z"/><path d="M18 14.5l.6 2 2 .6-2 .6-.6 2-.6-2-2-.6 2-.6z"/></svg>
-    </span>
-    <span class="lab-copy">
-      <small>Play it your way</small>
-      <b>OFFSCRIPT Lab</b>
-    </span>
-    <span class="lab-go" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/></svg>
-    </span>
-  </button>
-
-  <div class="sheet-root" id="lab-root" hidden>
-    <button class="sheet-scrim" type="button" id="lab-scrim" aria-label="Close OFFSCRIPT Lab"></button>
-    <div class="sheet" id="lab-sheet" role="dialog" aria-modal="true" aria-labelledby="lab-title">
-      <div class="sheet-handle" aria-hidden="true"></div>
-      <div class="sheet-head">
-        <div>
-          <span class="eyebrow">Play it your way</span>
-          <h2 id="lab-title">The OFFSCRIPT <em>Lab.</em></h2>
-        </div>
-        <button class="sheet-close" type="button" id="lab-close" aria-label="Close">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-      </div>
-      <p class="sheet-lead">Two ways to take a break from the expected. Pick one and play it on its own page.</p>
-      <a class="sheet-option" href="../lab/alter-ego/">
-        <span class="sheet-no">01</span>
-        <span class="sheet-copy">
-          <b>What's your coffee <em>alter ego?</em></b>
-          <small>Six oddly specific moments. One very particular version of you.</small>
-        </span>
-        <span class="sheet-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
-      </a>
-      <a class="sheet-option" href="../lab/studio/">
-        <span class="sheet-no">02</span>
-        <span class="sheet-copy">
-          <b>Make it <em>your kind of cold.</em></b>
-          <small>Build a drink that plays by your rules.</small>
-        </span>
-        <span class="sheet-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
-      </a>
-    </div>
   </div>
 
   <div class="toast" role="status" aria-live="polite">
@@ -974,43 +857,12 @@
       if (current) placePill(current.getAttribute("href").slice(1), false);
     });
 
-    const labBar = document.querySelector(".lab-bar");
     const nav = document.querySelector(".nav-wrap");
     const onScroll = () => {
-      const top = nav.getBoundingClientRect().top;
-      labBar.classList.toggle("show", top < 80);
-      nav.classList.toggle("stuck", top <= 0);
+      nav.classList.toggle("stuck", nav.getBoundingClientRect().top <= 0);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
-
-    const labRoot = document.getElementById("lab-root");
-    const labOpen = document.getElementById("lab-open");
-    const labClose = document.getElementById("lab-close");
-    let labTimer;
-    const openLab = () => {
-      clearTimeout(labTimer);
-      labRoot.hidden = false;
-      labOpen.setAttribute("aria-expanded", "true");
-      requestAnimationFrame(() => {
-        labRoot.classList.add("open");
-        document.body.classList.add("sheet-open");
-        labClose.focus();
-      });
-    };
-    const closeLab = () => {
-      labRoot.classList.remove("open");
-      document.body.classList.remove("sheet-open");
-      labOpen.setAttribute("aria-expanded", "false");
-      labTimer = setTimeout(() => { labRoot.hidden = true; }, 360);
-      labOpen.focus();
-    };
-    labOpen.addEventListener("click", openLab);
-    labClose.addEventListener("click", closeLab);
-    document.getElementById("lab-scrim").addEventListener("click", closeLab);
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !labRoot.hidden) closeLab();
-    });
 
     const toast = document.querySelector(".toast");
     let toastTimer;
