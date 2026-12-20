@@ -352,26 +352,26 @@
     }
     .fortune-card.scratching .share-preview,
     .fortune-card.revealed .share-preview {
-      width: min(100%, 228px);
+      width: min(100%, 340px);
     }
-    .fortune-card.scratching .scratch-hint { margin-top: 8px; }
-    .fortune-card.scratching .coupon { margin-top: 10px; padding: 10px 10px 9px; }
-    .fortune-card.scratching .coupon-code { font-size: 18px; padding: 5px 12px; }
+    .fortune-card.scratching .scratch-hint { margin-top: 6px; font-size: 11px; }
+    .fortune-card.scratching .coupon { margin-top: 8px; padding: 8px 10px 7px; }
+    .fortune-card.scratching .coupon-code { font-size: 16px; padding: 4px 10px; }
     .coupon-split {
-      display: none; width: min(100%, 228px); height: 1px; margin: 16px auto 0;
+      display: none; width: min(100%, 300px); height: 1px; margin: 10px auto 0;
       background: #ffffff28; border: 0;
     }
     .fortune-card.revealed .coupon.show ~ .coupon-split { display: block; }
     .fortune-card.revealed .coupon {
-      width: min(100%, 228px); margin-top: 12px; padding: 0;
+      width: min(100%, 300px); margin-top: 8px; padding: 0;
       background: transparent; color: #d4c2b1;
     }
-    .fortune-card.revealed .coupon-note { color: #c8b5a2; margin-bottom: 6px; font-size: 11px; }
+    .fortune-card.revealed .coupon-note { color: #c8b5a2; margin-bottom: 4px; font-size: 10px; }
     .fortune-card.revealed .coupon-code {
-      font-size: 16px; padding: 5px 12px; color: #f4eddf;
+      font-size: 14px; padding: 4px 10px; color: #f4eddf;
       border-color: #ffffff55; background: transparent;
     }
-    .fortune-card.revealed .coupon-caption { color: #b8a491; }
+    .fortune-card.revealed .coupon-caption { color: #b8a491; font-size: 7.5px; margin-top: 4px; }
     .fortune-kicker { font: 10px "DM Mono", monospace; letter-spacing: 0.18em; color: #e99a70; text-transform: uppercase; }
     .cookie-stage { height: 170px; width: 240px; display: grid; place-items: center; position: relative; margin: 8px auto 4px; overflow: visible; }
     .cookie {
@@ -477,8 +477,9 @@
       font: 700 22px "DM Mono", monospace; letter-spacing: 0.08em; color: #56351f; background: #fff0cf88;
     }
     .coupon-caption { font: 8px "DM Mono", monospace; letter-spacing: 0.13em; color: #8b6540; margin-top: 7px; }
-    .fortune-actions { display: none; gap: 9px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+    .fortune-actions { display: none; gap: 7px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
     .fortune-actions.show { display: flex; }
+    .fortune-actions .btn { padding: 9px 14px; font-size: 11px; letter-spacing: 0.08em; }
     .fortune-actions .secondary { background: transparent; border: 1px solid #ffffff55; color: #f4eddf; }
     .fortune-actions label.secondary { display: inline-flex; align-items: center; cursor: pointer; }
     .insta-card {
@@ -488,6 +489,15 @@
       text-decoration: none;
     }
     .fortune-card.revealed .insta-card, .ended .insta-card { display: flex; }
+    .fortune-card .insta-card {
+      margin-top: 10px; padding: 8px 10px; border-radius: 12px; gap: 8px;
+    }
+    .fortune-card .insta-card .ci { width: 32px; height: 32px; border-radius: 10px; }
+    .fortune-card .insta-card .ci svg { width: 16px; height: 16px; }
+    .fortune-card .insta-card small { font-size: 9px; }
+    .fortune-card .insta-card b { font-size: 12px; margin-top: 1px; }
+    .fortune-card .insta-card .go { width: 26px; height: 26px; }
+    .fortune-card .insta-card .go svg { width: 13px; height: 13px; }
     .insta-card .ci {
       width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px;
       display: grid; place-items: center; background: #ff5c7a22; color: #ff7a90;
@@ -510,15 +520,15 @@
     .insta-card:active { transform: scale(0.98); }
     .share-photo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     .share-preview {
-      display: none; position: relative; width: min(100%, 228px); aspect-ratio: 4 / 5; margin: 8px auto 0;
+      display: none; position: relative; width: min(100%, 340px); aspect-ratio: 4 / 5; margin: 4px auto 0;
       border-radius: 14px; overflow: hidden; box-shadow: 0 10px 24px #09050385; background: #1b120e;
     }
     .share-preview.show { display: block; }
     .share-preview canvas { width: 100%; height: 100%; display: block; }
     .share-preview .powder { border-radius: 14px; }
-    .share-note { display: none; margin: 8px 0 0; font: 11px "DM Sans", sans-serif; color: #d4c2b1; }
+    .share-note { display: none; margin: 5px 0 0; font: 10px "DM Sans", sans-serif; color: #d4c2b1; }
     .share-note.show { display: block; }
-    .shake-panel, .whisper-stage { width: min(100%, 340px); }
+    .shake-panel, .whisper-stage { width: min(100%, 380px); }
     .shake-panel p { color: #f6e9d8; margin: 0 0 8px; }
     .shake-title { font: clamp(28px, 7vw, 40px) / 1.05 "Instrument Serif", serif; }
     .shake-copy { font-size: 15px; line-height: 1.5; color: #d4c2b1; white-space: pre-line; }

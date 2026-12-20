@@ -13,6 +13,8 @@
   const style = document.createElement("style");
   style.textContent = `
     .story { margin-top: 22px; }
+    .story.story-inline { margin-top: 14px; }
+    .story-frame[hidden] { display: none; }
     .story-label {
       font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 600;
       letter-spacing: 0.16em; text-transform: uppercase; color: #e8c39a; margin-bottom: 12px;
@@ -319,12 +321,15 @@
   window.createShareCard = function (container, options) {
     const opts = options || {};
     const onToast = opts.onToast || function () {};
+    const showPreview = opts.showPreview !== false;
+    const shareLabel = opts.shareLabel || "Share card";
+    const onImageChange = opts.onImageChange || function () {};
     container.innerHTML = `
-      <div class="story">
-        <p class="story-label">Instagram story</p>
-        <div class="story-frame"><canvas width="${W}" height="${H}" aria-label="Story card preview"></canvas></div>
+      <div class="story${showPreview ? "" : " story-inline"}">
+        ${showPreview ? '<p class="story-label">Instagram story</p>' : ""}
+        <div class="story-frame"${showPreview ? "" : " hidden"}><canvas width="${W}" height="${H}" aria-label="Story card preview"></canvas></div>
         <div class="story-actions">
-          <button class="story-btn" type="button" data-share>Share card</button>
+          <button class="story-btn" type="button" data-share>${shareLabel}</button>
           <label class="story-btn ghost">Change background
             <input class="story-file" type="file" accept="image/*" data-file />
           </label>
@@ -397,6 +402,7 @@
         userUrl = url;
         userImage = img;
         clearBtn.hidden = false;
+        onImageChange(url);
         draw();
       }).catch(() => {
         URL.revokeObjectURL(url);
@@ -409,6 +415,7 @@
       userUrl = "";
       userImage = null;
       clearBtn.hidden = true;
+      onImageChange("");
       draw();
     });
 
